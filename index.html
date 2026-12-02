@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <meta name="description" content="盛岡市都南つどいの森は、キャンプ・テニス・グラウンドゴルフ・バーベキュー・木工体験が楽しめる自然体験型の森林公園です。お花見の春から紅葉の秋まで、家族で四季を遊びつくせます。">
 <title>盛岡市都南つどいの森</title>
-<link rel="stylesheet" href="css/style.css?v=20261126">
+<link rel="stylesheet" href="css/style.css?v=20261202">
 </head>
 <!-- 冬期間の仕様（2026年12月〜）：class="winter" で配色を冬の紺にし、定点観測の写真を大きく、
      施設案内・料金・予約のカードを小さくする（css/style.css の「冬期間の仕様」）。
@@ -62,26 +62,24 @@
   <div class="hero-inner">
     <div class="hero-copy">
       <span class="eyebrow on-dark"><span class="dot"></span>MORIOKA TSUDOI NO MORI PARK</span>
-      <h1 class="fit-2lines">初雪をまとい、森に冬が来た。<br>ものがたりは雪の上につづく。</h1>
+      <h1 class="fit-2lines">暖冬なら、雪は少ないのか？<br>いや、降れば重たい雪でしょう。</h1>
       <p class="lead"><span class="lead-first">紅葉が終わり冬の装いで春を静かに待ちます。</span>12月〜4月中頃はキャンプ場施設をお休みします。イベント情報と「森遊びの、その先へ」で、春までお届けします。</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="price.html">料金・予約を見る</a>
-        <a class="btn btn-outline" href="facility.html">施設をさがす</a>
-      </div>
+      <!-- この冬の見通し：気象庁のエルニーニョ監視速報（2026年11月10日）と東北地方の3か月予報（11月24日）から -->
+      <p class="hero-note">盛岡は、気象庁の予報では東北太平洋側に区分されます。1949年以降で最も強いエルニーニョ現象が続くなか、3か月予報では、この冬の東北は暖かめで、太平洋側の雨や雪は平年並か多めとされています。そうなると、0℃近くで降る水分の多い雪の日が増えそうです。積もっても解けやすく、11月20日の雪が12月2日にはすっかり消えていたのと同じことが、冬のあいだに何度か起きるでしょう。一方で湿った雪は重く、11月21日のように倒木の心配があります。</p>
       <span class="season-badge"><svg style="width:14px;height:14px"><use href="#i-tree"/></svg>キャンプ場の営業期間は4月〜11月です</span>
     </div>
     <!-- 森の定点観測：場所ごとにタブを1つ、写真の欄（teiten-row）を1つ。
-         欄の写真は新しいものを左（先頭）に足す（2〜3枚は横に並び、入りきらないときは横にスクロール）。
+         欄の写真は新しいものを左（先頭）に足す（PCでは2枚を大きく並べ、3枚目からは横にスクロール）。
          横長の写真は figure に class="landscape" をつける。最初に開くタブは aria-selected="true" で、ほかの欄は hidden -->
     <div class="teiten" id="teiten">
-      <p class="teiten-head"><span class="teiten-tag">森の定点観測</span>毎週2〜3回、園内の2〜3か所を巡って撮った定点写真を、ここに載せていきます。</p>
+      <p class="teiten-head"><span class="teiten-tag">森の定点観測</span>毎週2〜3回、園内数か所を巡って撮った定点写真をここに載せていきます。</p>
       <div class="teiten-tabs" role="tablist" aria-label="定点観測の場所">
-        <button type="button" role="tab" id="teiten-tab-sonro" aria-controls="teiten-sonro" aria-selected="true">森の園路</button>
+        <button type="button" role="tab" id="teiten-tab-sonro" aria-controls="teiten-sonro" aria-selected="true">園路</button>
         <button type="button" role="tab" id="teiten-tab-komorebi" aria-controls="teiten-komorebi" aria-selected="false" tabindex="-1">こもれび広場</button>
         <button type="button" role="tab" id="teiten-tab-kanritou" aria-controls="teiten-kanritou" aria-selected="false" tabindex="-1">管理棟</button>
-        <button type="button" role="tab" id="teiten-tab-cottage" aria-controls="teiten-cottage" aria-selected="false" tabindex="-1">コテージ棟</button>
+        <button type="button" role="tab" id="teiten-tab-cottage" aria-controls="teiten-cottage" aria-selected="false" tabindex="-1">コテージ</button>
         <button type="button" role="tab" id="teiten-tab-access" aria-controls="teiten-access" aria-selected="false" tabindex="-1">アクセス路</button>
-        <button type="button" role="tab" id="teiten-tab-fukei" aria-controls="teiten-fukei" aria-selected="false" tabindex="-1">非定点風景写真</button>
+        <button type="button" role="tab" id="teiten-tab-fukei" aria-controls="teiten-fukei" aria-selected="false" tabindex="-1">非定点写真</button>
       </div>
       <div class="teiten-row" role="tabpanel" id="teiten-sonro" aria-labelledby="teiten-tab-sonro">
         <figure>
