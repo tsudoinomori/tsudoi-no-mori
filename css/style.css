@@ -1008,12 +1008,12 @@ a.photo-card:hover .cap-tag{background:var(--amber-500);color:#fff;}
 
 /* ============ Map download ============ */
 .map-dl{display:flex;align-items:center;gap:26px;margin-top:30px;padding:20px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-card);box-shadow:var(--shadow);}
-.map-dl-thumb{flex:0 0 150px;display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);transition:transform .15s ease;}
+.map-dl-thumb{flex:0 0 90px;display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);transition:transform .15s ease;}
 .map-dl-thumb:hover{transform:translateY(-2px);}
 .map-dl-thumb img{display:block;width:100%;height:auto;}
 .map-dl-body h3{font-size:1.1rem;color:var(--forest-900);}
 .map-dl-body p{margin:8px 0 14px;color:var(--ink-soft);font-size:.9rem;}
 @media (max-width:520px){
   .map-dl{flex-direction:column;text-align:center;}
-  .map-dl-thumb{flex-basis:auto;width:150px;}
+  .map-dl-thumb{flex-basis:auto;width:90px;}
 }
