@@ -1017,3 +1017,24 @@ a.photo-card:hover .cap-tag{background:var(--amber-500);color:#fff;}
   .map-dl{flex-direction:column;text-align:center;}
   .map-dl-thumb{flex-basis:auto;width:90px;}
 }
+
+/* ============ 参加者募集（項目別の一覧） ============ */
+.news-sub{font-size:1.15rem;color:var(--forest-900);margin:0 0 12px;padding-left:12px;border-left:5px solid var(--amber-500);}
+.recruit-lead{font-size:.85rem;color:var(--ink-soft);margin-bottom:16px;}
+.recruit-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:18px;}
+@media (max-width:760px){.recruit-list{grid-template-columns:minmax(0,1fr);}}
+.recruit-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;background:var(--paper);padding:20px 22px;box-shadow:var(--shadow);scroll-margin-top:96px;}
+.recruit-card .rc-series{font-size:.8rem;font-weight:700;color:var(--ink-soft);}
+.recruit-card h3{font-size:1.1rem;color:var(--forest-900);margin-top:2px;}
+.recruit-card .rc-text{margin-top:10px;font-size:.9rem;}
+.recruit-card dl{margin-top:14px;display:grid;grid-template-columns:5em minmax(0,1fr);font-size:.9rem;border-top:1px solid var(--line);}
+.recruit-card dt,.recruit-card dd{margin:0;padding:7px 0;border-bottom:1px solid var(--line);}
+.recruit-card dt{font-weight:700;color:var(--forest-700);}
+.recruit-card dd small{color:var(--ink-soft);}
+.recruit-card dd a{color:var(--forest-500);font-weight:700;white-space:nowrap;}
+.recruit-card .rc-actions{margin-top:auto;padding-top:16px;display:flex;gap:10px;flex-wrap:wrap;}
+.recruit-note,.recruit-none{font-size:.9rem;background:var(--paper-2);border-radius:12px;padding:12px 16px;margin-bottom:32px;}
+#boshu .recruit-note,#boshu .recruit-none{margin-bottom:0;}
+.news-sub,.recruit-card h3{text-wrap:wrap;word-break:auto-phrase;}
+.past-head{padding-bottom:0;}
+.past-head .section-head{margin-bottom:0;}
