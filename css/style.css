@@ -127,7 +127,7 @@ button{font-family:inherit;}
   .tel-pill .num{display:none;}
 }
 
-@media (max-width:1060px){
+@media (max-width:1240px){
   .main-nav{
     position:absolute;top:100%;left:0;right:0;
     background:var(--paper);border-bottom:1px solid var(--line);
@@ -1036,5 +1036,7 @@ a.photo-card:hover .cap-tag{background:var(--amber-500);color:#fff;}
 .recruit-note,.recruit-none{font-size:.9rem;background:var(--paper-2);border-radius:12px;padding:12px 16px;margin-bottom:32px;}
 #boshu .recruit-note,#boshu .recruit-none{margin-bottom:0;}
 .news-sub,.recruit-card h3{text-wrap:wrap;word-break:auto-phrase;}
+.recruit-note+.recruit-note{margin-top:12px;}
+.main-nav .nav-btn,.brand-text .main,.brand-text .sub{white-space:nowrap;}
 .past-head{padding-bottom:0;}
 .past-head .section-head{margin-bottom:0;}
