@@ -1038,5 +1038,6 @@ a.photo-card:hover .cap-tag{background:var(--amber-500);color:#fff;}
 .news-sub,.recruit-card h3{text-wrap:wrap;word-break:auto-phrase;}
 .recruit-note+.recruit-note{margin-top:12px;}
 .main-nav .nav-btn,.brand-text .main,.brand-text .sub{white-space:nowrap;}
+.page-hero .lead a{color:var(--amber-500);text-decoration:underline;text-underline-offset:3px;}
 .past-head{padding-bottom:0;}
 .past-head .section-head{margin-bottom:0;}
