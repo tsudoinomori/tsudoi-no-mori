@@ -1052,5 +1052,9 @@ a.photo-card:hover .cap-tag{background:var(--amber-500);color:#fff;}
 .rc-head{display:flex;gap:14px;align-items:center;}
 .rc-head img{flex:none;width:112px;height:112px;object-fit:cover;border-radius:12px;}
 @media (max-width:420px){.rc-head{gap:12px;}.rc-head img{width:92px;height:92px;}}
+.yokoku ul{list-style:none;margin:6px 0 0;padding:0;}
+.yokoku li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid var(--line);}
+.yokoku .yk-date{font-weight:700;color:var(--forest-700);white-space:nowrap;}
+.yokoku p{margin-top:6px;font-size:.82rem;color:var(--ink-soft);}
 .past-head{padding-bottom:0;}
 .past-head .section-head{margin-bottom:0;}
