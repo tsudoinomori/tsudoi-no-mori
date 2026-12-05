@@ -1049,5 +1049,8 @@ a.photo-card:hover .cap-tag{background:var(--amber-500);color:#fff;}
 .mini-card dd{margin:0;}
 .mini-card .go{font-size:.78rem;font-weight:700;color:var(--forest-500);}
 @media (max-width:420px){.mini-card{grid-template-columns:68px minmax(0,1fr);column-gap:10px;padding:10px;}.mini-card img{width:68px;height:68px;}.mini-card dl{column-gap:6px;font-size:.78rem;}}
+.rc-head{display:flex;gap:14px;align-items:center;}
+.rc-head img{flex:none;width:112px;height:112px;object-fit:cover;border-radius:12px;}
+@media (max-width:420px){.rc-head{gap:12px;}.rc-head img{width:92px;height:92px;}}
 .past-head{padding-bottom:0;}
 .past-head .section-head{margin-bottom:0;}
