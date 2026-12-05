@@ -1039,5 +1039,15 @@ a.photo-card:hover .cap-tag{background:var(--amber-500);color:#fff;}
 .recruit-note+.recruit-note{margin-top:12px;}
 .main-nav .nav-btn,.brand-text .main,.brand-text .sub{white-space:nowrap;}
 .page-hero .lead a{color:var(--amber-500);text-decoration:underline;text-underline-offset:3px;}
+.mini-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px;}
+@media (max-width:760px){.mini-list{grid-template-columns:minmax(0,1fr);}}
+.mini-card{display:grid;grid-template-columns:84px minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:14px;row-gap:4px;border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:12px 14px;text-decoration:none;color:inherit;}
+.mini-card img{grid-row:1 / -1;width:84px;height:84px;object-fit:cover;border-radius:10px;align-self:start;}
+.mini-card h4{font-size:.95rem;line-height:1.4;color:var(--forest-900);word-break:auto-phrase;}
+.mini-card dl{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;font-size:.8rem;line-height:1.55;margin:0;}
+.mini-card dt{font-weight:700;color:var(--forest-700);}
+.mini-card dd{margin:0;}
+.mini-card .go{font-size:.78rem;font-weight:700;color:var(--forest-500);}
+@media (max-width:420px){.mini-card{grid-template-columns:68px minmax(0,1fr);column-gap:10px;padding:10px;}.mini-card img{width:68px;height:68px;}.mini-card dl{column-gap:6px;font-size:.78rem;}}
 .past-head{padding-bottom:0;}
 .past-head .section-head{margin-bottom:0;}
