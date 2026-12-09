@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="ヒマワリの種、松ぼっくり、キクイモの花。自然の中に隠れたフィボナッチ数列を数えてみます。2016年のヒマワリ市民科学の結果や、黄金角をめぐる最近の議論も紹介します。">
+<title>自然界に潜む、フィボナッチ数列 | 森遊びの、その先へ | 盛岡市都南つどいの森</title>
+<link rel="stylesheet" href="css/style.css?v=20261209b">
+<style>
+.fig-narrow{max-width:420px;margin-left:auto;margin-right:auto;}
+.fig-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0;}
+.fig-pair figure{margin:0;}
+.fig-pair img{width:100%;height:auto;border-radius:12px;display:block;}
+.fib-seq{font-size:1.15rem;font-weight:800;color:var(--forest-900);text-align:center;line-height:1.9;padding:12px 8px;border-top:2px solid var(--amber-500);border-bottom:2px solid var(--amber-500);overflow-wrap:anywhere;}
+.pull{font-size:1.2rem;font-weight:800;line-height:1.5;text-align:center;color:var(--forest-900);padding:14px 8px;border-top:2px solid var(--amber-500);border-bottom:2px solid var(--amber-500);}
+@media (max-width:560px){.fig-pair{grid-template-columns:minmax(0,1fr);}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4c0 1-1 2-2 2C10 21 3 14 3 6c0-1 1-2 2-2z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-7.2 7-12a7 7 0 0 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.4"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-blog" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="M14.5 6.5l3 3"/></symbol>
+<symbol id="i-logo" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="var(--amber-500)"/><path d="M20 8 13 21h5l-6 9h8v6h4v-6h8l-6-9h5z" fill="var(--forest-900)"/></symbol>
+</defs>
+</svg>
+
+<div class="sns-bar">
+  <div class="sns-bar-inner">
+    <a class="sns-link" href="https://www.instagram.com/tonan_tudoinomori/" target="_blank" rel="noopener" aria-label="つどいの森の公式インスタグラム（別タブで開きます）"><svg aria-hidden="true"><use href="#i-instagram"/></svg><span>公式インスタグラム</span></a>
+    <a class="sns-link" href="https://tsudoinomori.hatenablog.com/" target="_blank" rel="noopener" aria-label="つどいの森のはてなブログ（別タブで開きます）"><svg aria-hidden="true"><use href="#i-blog"/></svg><span>はてなブログ</span></a>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="header-row">
+    <a class="brand" href="index.html">
+      <svg><use href="#i-logo"/></svg>
+      <span class="brand-text"><span class="main">都南つどいの森</span><span class="sub">MORIOKA TSUDOI NO MORI</span></span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="メインメニュー">
+      <a class="nav-btn" href="index.html">トップ</a>
+      <a class="nav-btn" href="facility.html">施設案内</a>
+      <a class="nav-btn" href="price.html">料金・予約</a>
+      <a class="nav-btn" href="event.html">イベント情報</a>
+      <a class="nav-btn" href="akabayashi.html">あかばやし探検隊</a>
+      <a class="nav-btn" href="column.html" aria-current="page">森遊びの、その先へ</a>
+    </nav>
+    <div class="header-actions">
+      <a class="tel-pill" href="tel:0196382270" aria-label="電話でお問い合わせ 019-638-2270"><svg><use href="#i-phone"/></svg><span class="label">電話で予約</span><span class="num">019-638-2270</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="メニューを開く" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<div class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow on-dark"><span class="dot"></span>FOREST PLAY COLUMN</span>
+    <h1>自然界に潜む、フィボナッチ数列</h1>
+    <p class="page-subtitle">— ヒマワリも松ぼっくりも、らせんの数を数えてみよう</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <article class="article">
+
+      <p class="byline"><span class="chip">樹木と森</span><span>文：川村晃寛（カメさん）</span></p>
+
+      <p class="lead">ヒマワリの花の真ん中を、じっと眺めたことはあるでしょうか。種が、左回りと右回りの二つのらせんになって並んでいます。そのらせんの本数を数えると、<strong>34本と55本</strong>。どちらも、<strong>フィボナッチ数</strong>と呼ばれる数の仲間です。松ぼっくりでも、キクイモの花でも、同じことが起きています。このコラムでは、自然の中に隠れた数の並びを、写真に線を引きながら数えてみます。</p>
+
+      <figure class="fig-narrow">
+        <a href="img/column/fibo-himawari.jpg" target="_blank" rel="noopener"><img src="img/column/fibo-himawari.jpg" alt="真ん中に小さな種が渦を巻いて並ぶ、ヒマワリの花の中心部。まわりに黄色い花びら" width="900" height="900" loading="lazy"></a>
+        <figcaption>ヒマワリの花の中心。種が、渦を巻くように並んでいます。</figcaption>
+      </figure>
+
+      <div class="callout-box">
+        <h3>先に、答え</h3>
+        <ul>
+          <li><strong>フィボナッチ数列って、何？</strong><br>0、1、1、2、3、5、8、13、21、34、55、89……と、前の二つを足して次の数をつくる数の並びです。</li>
+          <li><strong>自然のどこに潜んでいる？</strong><br>ヒマワリの種のらせん（34本と55本）、松ぼっくりのらせん（5本と8本、または8本と13本）、キクイモの花（21本と34本）などです。パイナップルのらせんも、8本と13本です。</li>
+          <li><strong>いつも、きれいに当てはまる？</strong><br>いいえ。2016年、イギリスで657個のヒマワリを数えた市民参加の研究では、大半はフィボナッチ数でしたが、ルーカス数や、きれいに数えられない花も見つかりました。</li>
+          <li><strong>オウムガイの殻は、黄金比？</strong><br>よく例に出されますが、実は黄金比とは関係ない成長のしかたをしています。言われていることは、自分で確かめるのが一番です。</li>
+        </ul>
+      </div>
+
+      <div class="glossary">
+        <h3>ことばのメモ</h3>
+        <dl>
+          <dt>フィボナッチ数列</dt><dd>0と1から始めて、前の二つの数を足して並べた数列。1、1、2、3、5、8、13、21、34、55、89……</dd>
+          <dt>黄金比（おうごんひ）</dt><dd>約1.618（φ、ファイ）。フィボナッチ数列で隣り合う二つの数の比（たとえば 55÷34＝1.6176…）は、数が大きくなるほど、これに近づきます</dd>
+          <dt>らせん列（パラスティキー）</dt><dd>花や松ぼっくりの中心から外へ向かって、種やうろこが並ぶ渦巻きの列。右回りと左回りの二組があり、それぞれの本数を数えます</dd>
+          <dt>葉序（ようじょ）</dt><dd>葉や種などが、茎や花の上にどんな順序と角度で並ぶかということ。英語では phyllotaxis（フィロタキシス）</dd>
+          <dt>フラクタル</dt><dd>全体の形が、部分の形とそっくりな「自己相似」になっている図形。海岸線、雲、川の支流、木の枝などに見られます</dd>
+          <dt>ルーカス数列</dt><dd>1、3、4、7、11……と、フィボナッチ数列と同じ足し方で、出発の数だけが違う数列</dd>
+        </dl>
+      </div>
+
+      <h2>数の並びと、黄金比</h2>
+      <p>フィボナッチ数列は、次のような数の並びです。</p>
+      <p class="fib-seq">0、1、1、2、3、5、8、13、21、34、55、89、144、233、377、610、987、1597、……</p>
+      <p>0と1から始めて、前の二つの数を足していきます。0＋1＝1、1＋1＝2、1＋2＝3、2＋3＝5、3＋5＝8、5＋8＝13……という具合です。</p>
+      <p>面白いのは、隣り合う二つの数の比です。たとえば 55÷34＝1.6176…。数を先へ進めるほど、<strong>黄金比 1.618…</strong> に限りなく近づいていきます。</p>
+      <p>この数が、植物のらせんの本数として、あちこちに顔を出します。</p>
+
+      <h2>ヒマワリの種を数える</h2>
+      <p>ヒマワリの花の種は、らせん状に並んでいます。これを左回り、右回りに数えると、それぞれ<strong>34本、55本</strong>とはっきり数えられます。下の写真は、矢巾町の煙山種苗さんの小型のヒマワリです。数えた線を重ねてみました。</p>
+      <figure>
+        <a href="img/column/fibo-himawari-label.jpg" target="_blank" rel="noopener"><img src="img/column/fibo-himawari-label.jpg" alt="ヒマワリの種のらせんに、左回りの白い線（1〜55）と右回りの赤い線（1〜34）を重ねた図" width="900" height="900" loading="lazy"></a>
+        <figcaption>煙山種苗（矢巾町）の小型のヒマワリ。左回りのらせんが34本、右回りが55本。数が乱れず、きれいに並んでいます。</figcaption>
+      </figure>
+      <p>ところが、花が大きくなると事情が変わります。種の数が増えるにつれて、らせんの中心が数か所にできたり、すき間を埋めるように別の並びが加わったりして、きれいなフィボナッチ螺旋は作りにくくなるといわれています。種が増えれば、秩序を崩さないと全体がまとまらないのかもしれません。人間社会にも通じる話です。</p>
+
+      <h2>松ぼっくりとキクイモ</h2>
+      <p>松ぼっくりも見てみましょう。アカマツやクロマツは、<strong>5本と8本</strong>のらせんでできています。ときには13本のらせんも見つかります。</p>
+      <figure class="fig-narrow">
+        <a href="img/column/fibo-matsu-aka.jpg" target="_blank" rel="noopener"><img src="img/column/fibo-matsu-aka.jpg" alt="アカマツの松ぼっくりを底から見た写真。水色の線（1〜8）と桃色の線（1〜5）の二つのらせんが重ねてある" width="600" height="600" loading="lazy"></a>
+        <figcaption>アカマツの松ぼっくり。5本と8本のらせんです。</figcaption>
+      </figure>
+      <p>ダイオウショウやリギダマツのような大きめの松ぼっくりでは、<strong>8本と13本</strong>になります。パイナップルも、同じ8本と13本です。</p>
+      <figure class="fig-narrow">
+        <a href="img/column/fibo-matsu-rigida.jpg" target="_blank" rel="noopener"><img src="img/column/fibo-matsu-rigida.jpg" alt="リギダマツの松ぼっくりを底から見た図。青い線（1〜13）と赤い線（1〜8）の二つのらせんが重ねてある" width="700" height="700" loading="lazy"></a>
+        <figcaption>リギダマツの松ぼっくり。8本と13本のらせんです。</figcaption>
+      </figure>
+      <p>野原に咲くキクイモの花には、<strong>21本と34本</strong>のらせんが潜んでいました。</p>
+      <figure>
+        <a href="img/column/fibo-kikuimo.jpg" target="_blank" rel="noopener"><img src="img/column/fibo-kikuimo.jpg" alt="キクイモの黄色い花の中心部。桃色の線（1〜34）と水色の線（1〜21）の二つのらせんが重ねてある" width="900" height="900" loading="lazy"></a>
+        <figcaption>キクイモの花の中心に潜む、21本と34本のらせん。</figcaption>
+      </figure>
+
+      <h2>ロマネスコは、らせんで、フラクタル</h2>
+      <p>カリフラワーの一種、ロマネスコも有名です。つぼみの塔がらせんに並び、その塔の一つひとつが、全体と同じ形をした小さな塔でできています。らせん（フィボナッチ）と、<strong>フラクタル</strong>の両方を併せ持つ野菜です。</p>
+      <figure>
+        <a href="img/column/fibo-romanesco.jpg" target="_blank" rel="noopener"><img src="img/column/fibo-romanesco.jpg" alt="小鉢に盛られた、黄緑色のロマネスコ。小さな円錐形のつぼみが、らせん状に並んでいる" width="900" height="598" loading="lazy"></a>
+        <figcaption>ロマネスコ。小さな塔が、全体と同じ形をしています。ただし、実物は、らせんが乱れているものも結構あります。</figcaption>
+      </figure>
+      <p>フラクタルは、フランスの数学者マンデルブロがつくった言葉で、ラテン語の「破片」にあたる fractus が語源です。リアス式海岸の海岸線、空に浮かぶ雲、川の本流と支流、血管の分布、木の枝の形などにも見られます。どこを拡大しても、全体とよく似た形が現れるのが特徴です。</p>
+
+      <h2>ほかにも、潜んでいる</h2>
+      <p>葉や花の並びにも、フィボナッチ数が潜んでいるものがあります。</p>
+      <div class="fig-pair">
+      <figure>
+        <a href="img/column/fibo-mullein.jpg" target="_blank" rel="noopener"><img src="img/column/fibo-mullein.jpg" alt="ビロードモウズイカの細長い花穂。緑のつぼみが、らせん状に並び、ところどころに黄色い花が咲いている" width="450" height="600" loading="lazy"></a>
+        <figcaption>ビロードモウズイカの花穂にも、フィボナッチ螺旋が潜んでいます。</figcaption>
+      </figure>
+      <figure>
+        <a href="img/column/fibo-yurinoki.jpg" target="_blank" rel="noopener"><img src="img/column/fibo-yurinoki.jpg" alt="ユリノキの花の中心を上から見た写真。中央のめしべのまわりに、黄色い雄しべがぐるりと並ぶ" width="600" height="600" loading="lazy"></a>
+        <figcaption>ユリノキの雄しべは、34個の花が多いといわれます。</figcaption>
+      </figure>
+      </div>
+
+      <h2>新しい知見：ヒマワリを、みんなで数えた</h2>
+      <p>ここからは、ブログを書いた2022年以降に知った話です。</p>
+      <p>「ヒマワリの種は、フィボナッチ数のらせんに並ぶ」。よく言われますが、どのくらいの花で本当に確かめられているのでしょうか。2016年、イギリスのスウィントンさんたちは、<strong>数学者チューリングの未完の研究</strong>を引き継ぐ形で、市民参加の実験を行いました。大勢の人が育てたヒマワリのらせんを、みんなで数えたのです。</p>
+      <p>集まったのは、657個のヒマワリのデータです。その中でも信頼できるものに絞って、768のらせんの本数を調べると、<strong>565がフィボナッチ数でした</strong>。つまり、およそ4分の3です。</p>
+      <p>注目されたのは、残りの方です。<strong>ルーカス数</strong>（1、3、4、7、11……）や、フィボナッチ数の2倍になるものが、はっきり見つかりました。フィボナッチ数より1だけ少ない数のほうが、1だけ多い数より多いという偏りもありました。らせんの本数が決められないような、乱れた花もありました。</p>
+      <p>ブログで書いた「花が大きくなると秩序が破綻する」ことを、たくさんの花で確かめた研究といえます。そして、<strong>きれいなフィボナッチの花が多数派だが、例外もふつうにある</strong>ことが、数字で示されました。</p>
+
+      <h2>新しい知見：なぜ、この数になるのか</h2>
+      <p>植物は、新しい種や葉を、前のものから約137.5度（<strong>黄金角</strong>）ずらして出していくと、フィボナッチ数のらせんができる、と説明されてきました。では、植物はなぜその角度を選ぶのでしょう。</p>
+      <p>以前は「葉が重ならず、光をたくさん受けられるから」という説明がよく聞かれました。しかし、光の受けやすさでは説明がつかないとする研究が出ています。そのほか、茎のねじれや、並び方が切りかわるときのエネルギーで説明する研究もあります。</p>
+      <p>さらに、<strong>黄金角そのものが要らない</strong>かもしれない、という研究もあります。2022年には、新しい芽が、となりの芽とのやりとりだけで、フィボナッチ螺旋をつくれるという考えが発表されました。2026年には、黄金角は、芽が次々にできる手順から数学的に出てくる結果だ、という論文も出ています。ヒマワリのように、たくさんの芽が一度にできる花では、黄金角ははっきり見えないといいます。</p>
+      <p>今のところ、一つの説明に決まってはいません。数が並ぶ仕組みは、まだ研究の最前線にあるようです。</p>
+
+      <div class="callout-box">
+        <h3>オウムガイは、黄金比ではありません</h3>
+        <p>フィボナッチ数列や黄金比の話では、オウムガイの殻が、よく引き合いに出されます。ところが、オウムガイの殻の渦は、黄金比とは違う成長率でできているので、黄金比とは関係ない、といわれています。</p>
+        <p>森遊びの世界にも、こうした言い伝えは、数えきれないほどあります。言われていることを信じずに、自分で確かめる癖をつけましょう。</p>
+      </div>
+
+      <h2>数えてみよう</h2>
+      <p>松ぼっくりを拾ったら、底（枝についていた側）を上にして、らせんを数えてみてください。色のついたペンやシールで、1本ずつ印をつけながら数えると、数え間違えません。右回りと左回りで、数が違うはずです。</p>
+      <p>ヒマワリやキクイモの花なら、写真を撮って、画面の上から線を描くと数えやすくなります。5と8、8と13、21と34のように、隣り合うフィボナッチ数が出たら、当たりです。</p>
+      <p>数が合わなかったら、それも大事な発見です。2016年の研究のように、あなたの花が、例外の一つかもしれません。</p>
+
+      <h2>参考にした資料</h2>
+      <ul class="source-list">
+        <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4892450" target="_blank" rel="noopener">Swinton ほか（2016）Novel Fibonacci and non-Fibonacci structure in the sunflower: results of a citizen science experiment（Royal Society Open Science）</a>｜657個のヒマワリのらせんの数え上げ</li>
+        <li><a href="https://www.manchester.ac.uk/discover/news/turings-sunflowers-growing-alan-turings-legacy" target="_blank" rel="noopener">Turing's Sunflowers（マンチェスター大学）</a>｜チューリングの研究を引き継ぐ市民参加の実験</li>
+        <li><a href="https://jic.ac.uk/research-impact/publications/phyllotaxis-is-the-golden-angle-optimal-for-light-capture/" target="_blank" rel="noopener">Phyllotaxis: is the golden angle optimal for light capture?（ジョン・イネス・センター）</a>｜黄金角と光の受けやすさ</li>
+        <li><a href="https://algorithmicbotany.org/papers/GoldenAngle2026.html" target="_blank" rel="noopener">Emergence of the Golden Angle in Flower Heads（Prusinkiewicz、2026）</a>｜黄金角は、芽ができる手順から出てくる</li>
+        <li><a href="https://agris.fao.org/search/en/records/68d2884cb3b40a20d618053d" target="_blank" rel="noopener">Fibonacci spirals may not need the Golden Angle（2022）</a>｜芽どうしのやりとりによるらせんの形成</li>
+      </ul>
+      <p class="note">※ このコラムは、ブログ「つどいの森のブログ」の記事「自然界に潜むフィボナッチ数列（管理人が愛する数学その１）」（2022年10月25日）をもとに、言葉の説明と新しい知見を加えて書き直したものです。「新しい知見」の二つの節は、上の資料の要旨をもとにまとめています。</p>
+
+      <div class="article-back">
+        <a class="btn btn-ghost" href="column.html">←「森遊びの、その先へ」一覧へ</a>
+      </div>
+
+    </article>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><svg><use href="#i-logo"/></svg><span>盛岡市都南つどいの森</span></div>
+        <p style="font-size:.86rem;color:color-mix(in srgb, var(--paper) 78%, transparent);max-width:36ch">自然豊かな敷地でキャンプやスポーツ、バーベキューを楽しめる体験型学習施設です。</p>
+      </div>
+      <div>
+        <h5>ページ</h5>
+        <ul>
+          <li><a href="facility.html">施設案内</a></li>
+          <li><a href="price.html">料金・予約</a></li>
+          <li><a href="event.html">イベント情報</a></li>
+          <li><a href="akabayashi.html">あかばやし探検隊</a></li>
+          <li><a href="column.html">森遊びの、その先へ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>アクセス・お問い合わせ</h5>
+        <ul>
+          <li style="display:flex;gap:8px;align-items:flex-start"><svg style="width:15px;height:15px;flex:none;margin-top:3px"><use href="#i-pin"/></svg>〒020-0842<br>岩手県盛岡市湯沢1-88</li>
+          <li style="display:flex;gap:8px;align-items:center"><svg style="width:15px;height:15px;flex:none"><use href="#i-phone"/></svg>019-638-2270</li>
+          <li style="font-size:.82rem;color:color-mix(in srgb, var(--paper) 65%, transparent)">東北自動車道 盛岡南ICから車で10分・盛岡駅から車で30分・岩手飯岡駅から15分</li>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=%E7%9B%9B%E5%B2%A1%E5%B8%82%E6%B9%AF%E6%B2%A21-88" target="_blank" rel="noopener">Googleマップで見る →</a></li>
+          <li style="display:flex;gap:8px;align-items:center"><svg style="width:15px;height:15px;flex:none"><use href="#i-instagram"/></svg><a href="https://www.instagram.com/tonan_tudoinomori/" target="_blank" rel="noopener">公式インスタグラム @tonan_tudoinomori</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Copyright (C) （公財）盛岡市都南自治振興公社 All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+var navMain = document.getElementById('mainNav');
+var menuToggle = document.getElementById('menuToggle');
+menuToggle.addEventListener('click', function(){
+  var open = navMain.classList.toggle('open');
+  menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+</script>
+</body>
+</html>
