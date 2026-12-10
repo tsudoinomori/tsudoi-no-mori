@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <meta name="description" content="盛岡市都南つどいの森は、キャンプ・テニス・グラウンドゴルフ・バーベキュー・木工体験が楽しめる自然体験型の森林公園です。お花見の春から紅葉の秋まで、家族で四季を遊びつくせます。">
 <title>盛岡市都南つどいの森</title>
-<link rel="stylesheet" href="css/style.css?v=20261210a">
+<link rel="stylesheet" href="css/style.css?v=20261210b">
 </head>
 <!-- 冬期間の仕様（2026年12月〜）：class="winter" で配色を冬の紺にし、定点観測の写真を大きく、
      施設案内・料金・予約のカードを小さくする（css/style.css の「冬期間の仕様」）。
@@ -73,8 +73,9 @@
     <!-- 森の定点観測：場所ごとにタブを1つ、写真の欄（teiten-row）を1つ。
          欄の写真は新しいものを左（先頭）に足す（PCでは2枚を大きく並べ、3枚目からは横にスクロール）。
          横長の写真は figure に class="landscape" をつける。最初に開くタブは aria-selected="true" で、ほかの欄は hidden -->
+    <div class="hero-side">
     <div class="teiten" id="teiten" data-fold="teiten">
-      <p class="teiten-head"><span class="teiten-tag">森の定点観測</span>毎週2〜3回、園内数か所を巡って撮った定点写真をここに載せていきます。</p>
+      <p class="teiten-head"><span class="teiten-tag">森の定点観測</span>毎週2〜3回、園内を巡って撮った定点写真をここに載せていきます。</p>
       <div class="teiten-tabs" role="tablist" aria-label="定点観測の場所">
         <button type="button" role="tab" id="teiten-tab-sonro" aria-controls="teiten-sonro" aria-selected="false" tabindex="-1">園路</button>
         <button type="button" role="tab" id="teiten-tab-komorebi" aria-controls="teiten-komorebi" aria-selected="false" tabindex="-1">こもれび広場</button>
@@ -84,6 +85,10 @@
         <button type="button" role="tab" id="teiten-tab-fukei" aria-controls="teiten-fukei" aria-selected="false" tabindex="-1">非定点写真</button>
       </div>
       <div class="teiten-row" role="tabpanel" id="teiten-sonro" aria-labelledby="teiten-tab-sonro" hidden>
+        <figure>
+          <a class="hero-photo" href="img/teiten/20261210-1034.jpg" target="_blank" rel="noopener"><img src="img/teiten/20261210-1034.jpg" alt="葉を落とした広葉樹と松のあいだをのびる園路。正面から日が差し、落ち葉の道に木の影が長くのびる" width="1125" height="1500" loading="lazy"></a>
+          <figcaption>2026年12月10日 10:34AM撮影 日が差し、木の影が長くのびる森の園路です</figcaption>
+        </figure>
         <figure>
           <a class="hero-photo" href="img/teiten/20261205-1441.jpg" target="_blank" rel="noopener"><img src="img/teiten/20261205-1441.jpg" alt="葉を落とした広葉樹と松のあいだをのびる園路。雪はなく、落ち葉の積もった道の向こうに薄い青空が広がる" width="480" height="640" loading="lazy"></a>
           <figcaption>2026年12月5日 2:41PM撮影 雪のない、落ち葉の積もった森の園路です</figcaption>
@@ -103,6 +108,10 @@
       </div>
       <div class="teiten-row" role="tabpanel" id="teiten-komorebi" aria-labelledby="teiten-tab-komorebi" hidden>
         <figure class="landscape">
+          <a class="hero-photo" href="img/teiten/20261210-1042.jpg" target="_blank" rel="noopener"><img src="img/teiten/20261210-1042.jpg" alt="高台から見下ろしたこもれび広場。雪はなく、すじ状の雲が広がる青空の下、松林の向こうに遠くの山並みが見える" width="1500" height="1125" loading="lazy"></a>
+          <figcaption>2026年12月10日 10:42AM撮影 すじ雲の広がる青空の下の、こもれび広場です</figcaption>
+        </figure>
+        <figure class="landscape">
           <a class="hero-photo" href="img/teiten/20261205-1453.jpg" target="_blank" rel="noopener"><img src="img/teiten/20261205-1453.jpg" alt="高台から見下ろしたこもれび広場。雪はなく、青空の下に砂利の広場と松林が広がる" width="640" height="480" loading="lazy"></a>
           <figcaption>2026年12月5日 2:53PM撮影 雪がなく、青空の広がる午後のこもれび広場です</figcaption>
         </figure>
@@ -121,6 +130,10 @@
       </div>
       <div class="teiten-row" role="tabpanel" id="teiten-kanritou" aria-labelledby="teiten-tab-kanritou" hidden>
         <figure class="landscape">
+          <a class="hero-photo" href="img/teiten/20261210-1044.jpg" target="_blank" rel="noopener"><img src="img/teiten/20261210-1044.jpg" alt="松の木々の奥に建つ赤い屋根の管理棟。屋根にも地面にも雪はなく、松の落ち葉に覆われた地面に日が差す" width="1500" height="1125" loading="lazy"></a>
+          <figcaption>2026年12月10日 10:44AM撮影 雪のない、晴れた朝のつどいの森管理棟です</figcaption>
+        </figure>
+        <figure class="landscape">
           <a class="hero-photo" href="img/teiten/20261205-1450.jpg" target="_blank" rel="noopener"><img src="img/teiten/20261205-1450.jpg" alt="松の木々を背に建つ赤い屋根の管理棟。屋根にも地面にも雪はない" width="640" height="480" loading="lazy"></a>
           <figcaption>2026年12月5日 2:50PM撮影 雪のない、午後のつどいの森管理棟です</figcaption>
         </figure>
@@ -138,6 +151,10 @@
         </figure>
       </div>
       <div class="teiten-row" role="tabpanel" id="teiten-cottage" aria-labelledby="teiten-tab-cottage">
+        <figure class="landscape">
+          <a class="hero-photo" href="img/teiten/20261210-1039.jpg" target="_blank" rel="noopener"><img src="img/teiten/20261210-1039.jpg" alt="松林の中に建ち並ぶ赤い屋根のコテージ棟。松の落ち葉に覆われた地面に日が差し、手前に黄色いコーンが立つ" width="1500" height="1125"></a>
+          <figcaption>2026年12月10日 10:39AM撮影 晴れた朝の、松林の中のコテージ棟です</figcaption>
+        </figure>
         <figure class="landscape">
           <a class="hero-photo" href="img/teiten/20261205-1447.jpg" target="_blank" rel="noopener"><img src="img/teiten/20261205-1447.jpg" alt="松の落ち葉に覆われた地面と、赤い屋根のコテージ棟。奥へのびる道の手前に黄色いコーンが立つ" width="640" height="480"></a>
           <figcaption>2026年12月5日 2:47PM撮影 松の落ち葉が地面を覆うコテージ棟です</figcaption>
@@ -242,6 +259,22 @@
           </figure>
         </div>
       </div>
+    </div>
+    <!-- 季節のトピック写真：その季節ならではの空や森の写真。写真は img/topic/ に、名前は撮影日時。
+         新しいものを左（先頭）に足す。横長の写真は figure に class="landscape" -->
+    <div class="teiten teiten-topic" id="topic" data-fold="topic">
+      <p class="teiten-head"><span class="teiten-tag">季節のトピック写真</span>つどいの森内外で見つけた季節のトピック写真です</p>
+      <div class="teiten-row">
+        <figure class="landscape">
+          <a class="hero-photo" href="img/topic/20261210-0904.jpg" target="_blank" rel="noopener"><img src="img/topic/20261210-0904.jpg" alt="葉の黄色くなった果樹園の上の青空。白いすじ雲の上側に、砕ける波のような小さな渦が横一列に並ぶ" width="1500" height="1125" loading="lazy"></a>
+          <figcaption>2026年12月10日 9:04AM撮影 雲の上側に、砕ける波のような渦が並ぶ「フラクタス」です。上と下で速さのちがう風の境目に生じる、ケルビン・ヘルムホルツ不安定性の雲です</figcaption>
+        </figure>
+        <figure class="landscape">
+          <a class="hero-photo" href="img/topic/20261210-0904b.jpg" target="_blank" rel="noopener"><img src="img/topic/20261210-0904b.jpg" alt="同じ空を少し寄って撮った一枚。横にのびる白い雲の上側に、巻きこむ波の形が規則正しく並ぶ" width="1500" height="1125" loading="lazy"></a>
+          <figcaption>2026年12月10日 9:04AM撮影 同じフラクタスを、少し寄って撮りました。しくみはコラム<a href="column-fluctus.html">「空に、波が立つ」</a>で</figcaption>
+        </figure>
+      </div>
+    </div>
     </div>
   </div>
 
@@ -503,15 +536,16 @@
     </div>
     <!-- 新しい順に5件まで。6件目以降は下の「過去の更新情報」へ移す -->
     <div class="update-list">
+      <div class="update-item"><time>2026.12.10</time><span>定点写真を4か所で更新。トップに季節のトピック写真を追加。項目を開閉式に</span></div>
       <div class="update-item"><time>2026.12.9</time><span>コラム「自然界に潜む、フィボナッチ数列」を掲載。トップページを整理</span></div>
       <div class="update-item"><time>2026.12.5</time><span>あかばやし探検隊のページを新設。定点写真と1月の予告を追加</span></div>
       <div class="update-item"><time>2026.12.4</time><span>お知らせを、これから開催するイベントが上の並びに変更</span></div>
       <div class="update-item"><time>2026.12.2</time><span>コラム「浜を歩いて、我に返る」を掲載</span></div>
-      <div class="update-item"><time>2026.12.2</time><span>定点観測にコテージ棟を追加。トップに自然観察マップを追加</span></div>
     </div>
     <details class="update-archive">
       <summary>過去の更新情報</summary>
       <div class="update-list">
+        <div class="update-item"><time>2026.12.2</time><span>定点観測にコテージ棟を追加。トップに自然観察マップを追加</span></div>
         <div class="update-item"><time>2026.11.30</time><span>イベント情報に「リース・スワッグつくり その2」の開催報告を掲載</span></div>
         <div class="update-item"><time>2026.11.26</time><span>コラム「タイサンボクを、拾い歩く」を掲載。非定点写真を追加</span></div>
         <div class="update-item"><time>2026.11.25</time><span>トップページを冬期の構成に変更。定点観測の写真を大きく</span></div>
