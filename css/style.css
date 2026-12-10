@@ -1114,3 +1114,35 @@ a.photo-card:hover .cap-tag{background:var(--amber-500);color:#fff;}
 .mini-list.col-list{grid-template-columns:repeat(3,minmax(0,1fr));}
 @media (max-width:900px){.mini-list.col-list{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media (max-width:640px){.mini-list.col-list{grid-template-columns:minmax(0,1fr);}}
+
+/* トップの項目の開閉（index.html の data-fold）。見出しがボタンになり、閉じると見出しだけ残す。
+   スクリプトが動かないときは、ボタンも付かず全部開いたまま */
+.fold-btn{
+  font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;
+  text-align:left;display:inline;line-height:inherit;
+}
+.fold-btn:focus-visible{outline:2px solid var(--amber-500);outline-offset:3px;border-radius:6px;}
+.fold-icon{
+  display:inline-block;width:.42em;height:.42em;margin:0 .15em 0 .5em;
+  border-right:2.5px solid var(--amber-600);border-bottom:2.5px solid var(--amber-600);
+  transform:translateY(-.12em) rotate(-135deg);transition:transform .2s ease;vertical-align:middle;
+}
+.is-folded .fold-icon{transform:translateY(-.3em) rotate(45deg);}
+.fold-btn:hover .fold-icon{border-color:var(--forest-700);}
+.fold-new{
+  display:inline-block;margin-left:10px;padding:3px 10px;border-radius:999px;vertical-align:middle;
+  font-size:.72rem;font-weight:800;line-height:1.5;white-space:nowrap;
+  background:var(--amber-500);color:var(--forest-900);
+}
+.fold-new[hidden]{display:none;}
+[data-fold].is-folded > .wrap > :not(.section-head),
+[data-fold].is-folded .section-head > :not(.eyebrow):not(h2),
+#teiten.is-folded > :not(.teiten-head){display:none !important;}
+section[data-fold].is-folded{padding:16px 0;}
+section[data-fold].is-folded .section-head{margin-bottom:0;}
+/* 定点観測（紺の地）：黄色いタグの中に印を入れる */
+.teiten .fold-btn{font-size:inherit;}
+.teiten .fold-icon{border-color:var(--forest-900);width:.5em;height:.5em;border-width:2px;margin:0 .1em 0 .55em;}
+.teiten .fold-btn:hover .teiten-tag{background:var(--paper);}
+.teiten .fold-new{margin-left:0;margin-right:8px;background:var(--paper);font-size:.82em;padding:2px 9px;}
+#teiten.is-folded .teiten-head{margin-bottom:0;}

@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <meta name="description" content="盛岡市都南つどいの森は、キャンプ・テニス・グラウンドゴルフ・バーベキュー・木工体験が楽しめる自然体験型の森林公園です。お花見の春から紅葉の秋まで、家族で四季を遊びつくせます。">
 <title>盛岡市都南つどいの森</title>
-<link rel="stylesheet" href="css/style.css?v=20261209b">
+<link rel="stylesheet" href="css/style.css?v=20261210a">
 </head>
 <!-- 冬期間の仕様（2026年12月〜）：class="winter" で配色を冬の紺にし、定点観測の写真を大きく、
      施設案内・料金・予約のカードを小さくする（css/style.css の「冬期間の仕様」）。
@@ -73,7 +73,7 @@
     <!-- 森の定点観測：場所ごとにタブを1つ、写真の欄（teiten-row）を1つ。
          欄の写真は新しいものを左（先頭）に足す（PCでは2枚を大きく並べ、3枚目からは横にスクロール）。
          横長の写真は figure に class="landscape" をつける。最初に開くタブは aria-selected="true" で、ほかの欄は hidden -->
-    <div class="teiten" id="teiten">
+    <div class="teiten" id="teiten" data-fold="teiten">
       <p class="teiten-head"><span class="teiten-tag">森の定点観測</span>毎週2〜3回、園内数か所を巡って撮った定点写真をここに載せていきます。</p>
       <div class="teiten-tabs" role="tablist" aria-label="定点観測の場所">
         <button type="button" role="tab" id="teiten-tab-sonro" aria-controls="teiten-sonro" aria-selected="false" tabindex="-1">園路</button>
@@ -281,7 +281,7 @@
   </div>
 </div>
 
-<section>
+<section data-fold="news">
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow"><span class="dot"></span>お知らせ</span>
@@ -367,7 +367,7 @@
   </div>
 </section>
 
-<section class="band-leaf compact">
+<section class="band-leaf compact" data-fold="column">
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow"><span class="dot"></span>森遊びの、その先へ</span>
@@ -408,7 +408,7 @@
   </div>
 </section>
 
-<section class="band-paper2 compact">
+<section class="band-paper2 compact" data-fold="steps">
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow"><span class="dot"></span>はじめての方へ</span>
@@ -432,7 +432,7 @@
   </div>
 </section>
 
-<section class="compact">
+<section class="compact" data-fold="season">
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow"><span class="dot"></span>つどいの森の風景</span>
@@ -460,7 +460,7 @@
   </div>
 </section>
 
-<section class="band-paper2 compact">
+<section class="band-paper2 compact" data-fold="facility">
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow"><span class="dot"></span>つどいの森の施設</span>
@@ -495,7 +495,7 @@
   </div>
 </section>
 
-<section class="tight compact">
+<section class="tight compact" data-fold="updates">
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow"><span class="dot"></span>サイト更新情報</span>
@@ -713,6 +713,106 @@ var COUNTER_API = '';
     var id = a.getAttribute('href').slice(1);
     if (id && !document.getElementById(id)) a.setAttribute('href', 'event.html');
   });
+})();
+
+/* 項目の開閉（data-fold="名前" の付いた7項目）
+   ・見出しを押すと、その項目を開く／閉じる。初めての人には全部開いて見せる
+   ・開閉の状態は、閲覧者のブラウザ（localStorage の tsudoi-fold）にだけ残し、次に来たときに戻す
+   ・閉じている項目に、前に開いて見たときになかった写真・リンク・見出しが加わっていたら、
+     見出しの横に「新着あり」を出す。項目を開くと消える。消えたものは新着に数えない
+   ・掲載期間の管理（上）の後に動かすので、期限切れで消えたものは数えず、data-from で現れたものは新着になる */
+(function(){
+  var KEY = 'tsudoi-fold';
+  var folds = [].slice.call(document.querySelectorAll('[data-fold]'));
+  if (!folds.length) return;
+  var store = {};
+  try { store = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { store = {}; }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+
+  /* 項目の中身を、写真・リンク・見出し・箇条ごとの短い符号の一覧にする */
+  function hash(s){
+    var h = 5381;
+    for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
+    return (h >>> 0).toString(36);
+  }
+  function units(box){
+    var out = [];
+    box.querySelectorAll('img[src], a[href], h3, h4, li, .update-item, figcaption').forEach(function(el){
+      var v = el.tagName === 'IMG' ? el.getAttribute('src')
+            : el.tagName === 'A' ? el.getAttribute('href')
+            : el.textContent.replace(/\s+/g, ' ').trim();
+      if (v) out.push(hash(el.tagName + ':' + v));
+    });
+    return out;
+  }
+
+  folds.forEach(function(box){
+    var name = box.getAttribute('data-fold');
+    var rec = store[name] || (store[name] = {});
+    var now = units(box);
+    var title = box.querySelector('.section-head h2') || box.querySelector('.teiten-tag');
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'fold-btn';
+    var badge = document.createElement('span');
+    badge.className = 'fold-new';
+    badge.textContent = '新着あり';
+    badge.hidden = true;
+    var icon = document.createElement('span');
+    icon.className = 'fold-icon';
+    icon.setAttribute('aria-hidden', 'true');
+    if (title.tagName === 'H2') {
+      while (title.firstChild) btn.appendChild(title.firstChild);
+      btn.appendChild(icon);
+      title.appendChild(btn);
+      title.appendChild(badge);
+    } else {
+      /* 定点観測は、黄色いタグそのものをボタンにする */
+      title.parentNode.insertBefore(btn, title);
+      btn.appendChild(title);
+      title.appendChild(icon);
+      btn.parentNode.insertBefore(badge, btn.nextSibling);
+    }
+
+    function setOpen(open, remember){
+      box.classList.toggle('is-folded', !open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) {
+        rec.seen = now.join(' ');
+        badge.hidden = true;
+        /* 定点観測のアルバムは、見えてから枚数を数え直す */
+        box.querySelectorAll('[role="tabpanel"]:not([hidden])').forEach(function(p){
+          p.dispatchEvent(new CustomEvent('teiten-show'));
+        });
+      } else {
+        var seen = (rec.seen || '').split(' ');
+        badge.hidden = !now.some(function(u){ return seen.indexOf(u) < 0; });
+      }
+      if (remember) rec.open = open;
+      save();
+    }
+    box.foldOpen = function(){ if (box.classList.contains('is-folded')) setOpen(true, true); };
+    btn.addEventListener('click', function(){
+      setOpen(box.classList.contains('is-folded'), true);
+    });
+
+    if (!rec.seen) rec.seen = now.join(' ');   /* 初めての項目は、いまの中身を見たことにする */
+    setOpen(rec.open !== false, false);
+  });
+
+  /* ページ内リンク（#…）の行き先が閉じた項目の中なら、開いてから見せる */
+  function openForHash(scroll){
+    var id = decodeURIComponent(location.hash.slice(1));
+    var target = id && document.getElementById(id);
+    if (!target) return;
+    var box = target.closest('[data-fold]');
+    if (box && box.classList.contains('is-folded')) {
+      box.foldOpen();
+      if (scroll) target.scrollIntoView();
+    }
+  }
+  openForHash(true);
+  window.addEventListener('hashchange', function(){ openForHash(true); });
 })();
 
 </script>
