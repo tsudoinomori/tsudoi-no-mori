@@ -1210,3 +1210,19 @@ section[data-fold].is-folded .section-head{margin-bottom:0;}
 .photo-grid.three{grid-template-columns:repeat(3,minmax(0,1fr));}
 @media (max-width:520px){.photo-grid.three.compact-photos{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}.photo-grid.three.compact-photos .cap{font-size:.72rem;padding:6px 7px;}}
 @media (min-width:1101px){.winter .quick-grid .quick-card.compact .icon-badge{display:none;}.winter .quick-grid .quick-card.compact{padding:11px 14px;}}
+
+/* サイトマップのページ */
+.sitemap-top{margin-bottom:18px;font-weight:700;}
+.sitemap-top a{color:var(--forest-700);}
+.sitemap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;}
+@media (max-width:900px){.sitemap{grid-template-columns:minmax(0,1fr);}}
+.sm-group{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 22px;}
+.sm-group h2{font-size:1.1rem;color:var(--forest-900);margin-bottom:10px;}
+.sm-group h3{font-size:.82rem;letter-spacing:.06em;color:var(--forest-700);margin:18px 0 6px;}
+.sm-group ul{list-style:none;margin:0;padding:0;}
+.sm-group li{padding:5px 0;font-size:.92rem;line-height:1.5;}
+.sm-group li ul{margin:4px 0 0 1em;}
+.sm-group li ul li{font-size:.84rem;padding:3px 0;}
+.sm-group li ul li::before{content:"└ ";color:var(--ink-soft);}
+.sm-group a{color:var(--ink);text-decoration:none;}
+.sm-group a:hover{color:var(--forest-700);text-decoration:underline;}
