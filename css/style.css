@@ -1226,3 +1226,12 @@ section[data-fold].is-folded .section-head{margin-bottom:0;}
 .sm-group li ul li::before{content:"└ ";color:var(--ink-soft);}
 .sm-group a{color:var(--ink);text-decoration:none;}
 .sm-group a:hover{color:var(--forest-700);text-decoration:underline;}
+
+/* 読みもの → コラムの下の「子ども版」（2026-12-11） */
+.nav-sub a.nav-child{padding-left:28px;font-size:.84rem;}
+.nav-sub a.nav-child::before{content:"└ ";color:var(--ink-soft);}
+.news-line .news-new{display:inline-block;margin-right:8px;padding:1px 9px;border-radius:999px;background:#C1552B;color:#fff;font-size:.74rem;font-weight:800;vertical-align:1px;}
+.news-line a{color:var(--forest-700);font-weight:700;}
+@media (max-width:900px){
+  .nav-sub a.nav-child{grid-column:2;padding-top:2px;}
+}
