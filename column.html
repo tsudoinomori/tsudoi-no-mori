@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <meta name="description" content="都南つどいの森「森遊びの、その先へ」。自然のふしぎ、人の営みをたどるコラム。森で遊び、気づき、調べ、考える。好奇心から生まれた一話完結の読みものです。">
 <title>森遊びの、その先へ | 盛岡市都南つどいの森</title>
-<link rel="stylesheet" href="css/style.css?v=20261211e">
+<link rel="stylesheet" href="css/style.css?v=20261211f">
 </head>
 <body>
 
@@ -86,6 +86,7 @@
   <div class="wrap">
     <div class="filter-row" role="group" aria-label="カテゴリで絞り込み" id="filterRow">
       <button class="filter-chip is-active" data-filter="all">すべて</button>
+      <button class="filter-chip" data-filter="new" data-until="2027-01-11">新着</button>
       <button class="filter-chip" data-filter="geo">地形と地質</button>
       <button class="filter-chip" data-filter="tree">樹木と森</button>
       <button class="filter-chip" data-filter="sky">空と気象</button>
@@ -106,7 +107,7 @@
       <a class="column-card" data-cat="tree" href="column-nansho-kids.html" style="text-decoration:none">
         <div class="thumb"><img src="img/column/nansho2-thumb.jpg" alt="南昌山で観察した広葉樹の葉" loading="lazy"></div>
         <div class="body">
-          <div class="tagrow"><span class="chip">樹木と森</span><span class="chip">子ども版</span></div>
+          <div class="tagrow"><span class="new-badge" data-until="2027-01-11">新着</span><span class="chip">樹木と森</span><span class="chip">子ども版</span></div>
           <h4>葉っぱに4つ質問しよう</h4>
           <p>1枚か分かれているか、向かい合わせかたがいちがいか、ふちはつるりかギザギザか、葉脈はどんな形か。4つの質問で、名前がわからなくても木をなかま分けできます。小学校高学年の人に向けて書き直した、子ども版です。</p>
           <div class="meta"><span>2026.12.11 ・「葉っぱ4つの質問で、森を読む」の子ども版</span><span>記事を読む →</span></div>
@@ -116,7 +117,7 @@
       <a class="column-card" data-cat="geo" href="column-kasen-kids.html" style="text-decoration:none">
         <div class="thumb"><img src="img/column/akudo-relief.jpg" alt="西和賀町、錦秋湖の南の山と谷を色分けした地図" style="object-position:50% 45%" loading="lazy"></div>
         <div class="body">
-          <div class="tagrow"><span class="chip">地形と地質</span><span class="chip">子ども版</span></div>
+          <div class="tagrow"><span class="new-badge" data-until="2027-01-11">新着</span><span class="chip">地形と地質</span><span class="chip">子ども版</span></div>
           <h4>川の水の横取り事件</h4>
           <p>西和賀町の山の中で、川がとなりの川の水を横取りしていました。水が少ないのに広すぎる谷と、70mの段差を証拠に、地図で事件を解きます。小学校高学年の人に向けて書き直した、子ども版です。</p>
           <div class="meta"><span>2026.12.11 ・「奪われた谷に、道が通る」「川が、川を奪う」の子ども版</span><span>記事を読む →</span></div>
@@ -136,7 +137,7 @@
       <a class="column-card" data-cat="tree" href="column-fibonacci-kids.html" style="text-decoration:none">
         <div class="thumb"><img src="img/column/fibo-matsu-aka.jpg" alt="アカマツの松ぼっくりを底から見た写真。二通りのらせんに色の線が引いてある" loading="lazy"></div>
         <div class="body">
-          <div class="tagrow"><span class="chip">樹木と森</span><span class="chip">子ども版</span></div>
+          <div class="tagrow"><span class="new-badge" data-until="2027-01-11">新着</span><span class="chip">樹木と森</span><span class="chip">子ども版</span></div>
           <h4>らせんを数えてみよう</h4>
           <p>松ぼっくりは5本と8本、ヒマワリは34本と55本。足し算だけでできる数の並び「フィボナッチ数列」を、写真に線を引きながら数えます。小学校高学年の人に向けて書き直した、子ども版です。</p>
           <div class="meta"><span>2026.12.11 ・「自然界に潜む、フィボナッチ数列」の子ども版</span><span>記事を読む →</span></div>
@@ -488,7 +489,8 @@ chips.forEach(function(chip){
     chip.classList.add('is-active');
     var f = chip.getAttribute('data-filter');
     cards.forEach(function(card){
-      card.style.display = (f === 'all' || card.getAttribute('data-cat') === f) ? '' : 'none';
+      var hit = f === 'all' || (f === 'new' ? !!card.querySelector('.new-badge') : card.getAttribute('data-cat') === f);
+      card.style.display = hit ? '' : 'none';
     });
   });
 });

@@ -1235,3 +1235,9 @@ section[data-fold].is-folded .section-head{margin-bottom:0;}
 @media (max-width:900px){
   .nav-sub a.nav-child{grid-column:2;padding-top:2px;}
 }
+
+/* 新着の印（data-until を過ぎると消える） */
+.new-badge{display:inline-block;margin:0 6px;padding:1px 9px;border-radius:999px;background:#C1552B;color:#fff;font-size:.72rem;font-weight:800;line-height:1.7;vertical-align:2px;letter-spacing:.04em;}
+.column-card .tagrow .new-badge{margin:0;vertical-align:0;}
+.filter-chip[data-filter="new"]{border-color:#C1552B;color:#C1552B;}
+.filter-chip[data-filter="new"].is-active{background:#C1552B;color:#fff;}
