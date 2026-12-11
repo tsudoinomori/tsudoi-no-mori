@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <meta name="description" content="単葉か複葉か、対生か互生か、全縁か鋸歯か、葉脈はどう走るか。4つの質問で南昌山の広葉樹60種を見分けます。12種の葉の形の図、まぎらわしい3組、代表11種の観察ポイントつき。">
 <title>葉っぱ4つの質問で、森を読む | 森遊びの、その先へ | 盛岡市都南つどいの森</title>
-<link rel="stylesheet" href="css/style.css?v=20261211b">
+<link rel="stylesheet" href="css/style.css?v=20261211c">
 </head>
 <body>
 
@@ -36,11 +36,30 @@
     </a>
     <nav class="main-nav" id="mainNav" aria-label="メインメニュー">
       <a class="nav-btn" href="index.html">トップ</a>
-      <a class="nav-btn" href="facility.html">施設案内</a>
-      <a class="nav-btn" href="price.html">料金・予約</a>
-      <a class="nav-btn" href="event.html">イベント情報</a>
-      <a class="nav-btn" href="akabayashi.html">あかばやし探検隊</a>
-      <a class="nav-btn" href="column.html" aria-current="page">森遊びの、その先へ</a>
+      <div class="nav-group">
+        <button class="nav-btn nav-head" type="button" aria-expanded="false">ご利用案内</button>
+        <div class="nav-sub">
+          <a href="facility.html#hajimete">はじめての方へ</a>
+          <a href="facility.html">施設案内</a>
+          <a href="price.html">料金・予約</a>
+          <a href="#access">アクセス</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-btn nav-head" type="button" aria-expanded="false">イベント</button>
+        <div class="nav-sub">
+          <a href="event.html#boshu">これから開催</a>
+          <a href="event.html#kaisai">開催報告</a>
+        </div>
+      </div>
+      <div class="nav-group is-current">
+        <button class="nav-btn nav-head" type="button" aria-expanded="false">読みもの</button>
+        <div class="nav-sub">
+          <a href="torisetsu.html">森遊びの取説</a>
+          <a href="column.html">コラム</a>
+          <a href="akabayashi.html">あかばやし探検隊</a>
+        </div>
+      </div>
     </nav>
     <div class="header-actions">
       <a class="tel-pill" href="tel:0196382270" aria-label="電話でお問い合わせ 019-638-2270"><svg><use href="#i-phone"/></svg><span class="label">電話で予約</span><span class="num">019-638-2270</span></a>
@@ -274,16 +293,15 @@
         <p style="font-size:.86rem;color:color-mix(in srgb, var(--paper) 78%, transparent);max-width:36ch">自然豊かな敷地でキャンプやスポーツ、バーベキューを楽しめる体験型学習施設です。</p>
       </div>
       <div>
-        <h5>ページ</h5>
-        <ul>
-          <li><a href="facility.html">施設案内</a></li>
-          <li><a href="price.html">料金・予約</a></li>
-          <li><a href="event.html">イベント情報</a></li>
-          <li><a href="akabayashi.html">あかばやし探検隊</a></li>
-          <li><a href="column.html">森遊びの、その先へ</a></li>
+        <h5>サイトマップ</h5>
+        <ul class="footer-map">
+          <li><a href="index.html">トップ</a></li>
+          <li class="fm-group"><span class="fm-head">ご利用案内</span><a href="facility.html#hajimete">はじめての方へ</a><a href="facility.html">施設案内</a><a href="price.html">料金・予約</a><a href="#access">アクセス</a></li>
+          <li class="fm-group"><span class="fm-head">イベント</span><a href="event.html#boshu">これから開催</a><a href="event.html#kaisai">開催報告</a></li>
+          <li class="fm-group"><span class="fm-head">読みもの</span><a href="torisetsu.html">森遊びの取説</a><a href="column.html">コラム</a><a href="akabayashi.html">あかばやし探検隊</a></li>
         </ul>
       </div>
-      <div>
+      <div id="access">
         <h5>アクセス・お問い合わせ</h5>
         <ul>
           <li style="display:flex;gap:8px;align-items:flex-start"><svg style="width:15px;height:15px;flex:none;margin-top:3px"><use href="#i-pin"/></svg>〒020-0842<br>岩手県盛岡市湯沢1-88</li>
@@ -308,5 +326,6 @@ menuToggle.addEventListener('click', function(){
   menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
 });
 </script>
+<script src="js/nav.js?v=20261211"></script>
 </body>
 </html>
