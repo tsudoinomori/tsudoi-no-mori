@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <meta name="description" content="盛岡市都南つどいの森は、キャンプ・テニス・グラウンドゴルフ・バーベキュー・木工体験が楽しめる自然体験型の森林公園です。お花見の春から紅葉の秋まで、家族で四季を遊びつくせます。">
 <title>盛岡市都南つどいの森</title>
-<link rel="stylesheet" href="css/style.css?v=20261210b">
+<link rel="stylesheet" href="css/style.css?v=20261211b">
 </head>
 <!-- 冬期間の仕様（2026年12月〜）：class="winter" で配色を冬の紺にし、定点観測の写真を大きく、
      施設案内・料金・予約のカードを小さくする（css/style.css の「冬期間の仕様」）。
@@ -262,7 +262,7 @@
     </div>
     <!-- 季節のトピック写真：その季節ならではの空や森の写真。写真は img/topic/ に、名前は撮影日時。
          新しいものを左（先頭）に足す。横長の写真は figure に class="landscape" -->
-    <div class="teiten teiten-topic" id="topic" data-fold="topic">
+    <div class="teiten teiten-topic" id="topic" data-fold="topic" data-fold-default="closed">
       <p class="teiten-head"><span class="teiten-tag">季節のトピック写真</span>つどいの森内外で見つけた季節のトピック写真です</p>
       <div class="teiten-row">
         <figure class="landscape">
@@ -310,6 +310,13 @@
           <p><span class="closed-tag">冬期閉鎖</span><span class="nw">2026年12月1日から</span><span class="nw">2027年4月中頃まで</span></p>
         </div>
       </a>
+      <a class="quick-card compact" href="#access">
+        <span class="icon-badge"><svg><use href="#i-pin"/></svg></span>
+        <div>
+          <h3>アクセス<span class="qc-arrow" aria-hidden="true">→</span></h3>
+          <p>盛岡市湯沢1-88、盛岡南ICから車で10分</p>
+        </div>
+      </a>
     </div>
   </div>
 </div>
@@ -320,17 +327,19 @@
       <span class="eyebrow"><span class="dot"></span>お知らせ</span>
       <h2>つどいの森からのお知らせ</h2>
     </div>
+    <!-- 1行のお知らせ：料金の改定、倒木、臨時休園など、イベント以外のお知らせ。
+         <li data-until="YYYY-MM-DD"><time>12月11日</time>お知らせの文</li> の形で足す。
+         li が1つも無いときは、この欄ごと表示されない -->
+    <ul class="news-line">
+    </ul>
     <h3 class="news-sub">これから開催するイベント（参加者募集）</h3>
-    <p class="recruit-lead">募集期間の終わりの日は、応募が定員を超える場合の締切日です（超えたら抽選）。</p>
+    <p class="recruit-lead">料金・定員・募集期間と申し込みの方法は、カードを押すとイベント情報で見られます。</p>
     <div class="mini-list">
       <a class="mini-card" href="event.html#ev-1212" data-until="2026-12-12">
         <img src="img/event/boshu2612/etegami.jpg" alt="色鉛筆と、枝を見て描いたスケッチ" width="400" height="400" loading="lazy">
         <h4>絵手紙の描き方</h4>
         <dl>
           <dt>開催日時</dt><dd>12月12日(土) 10:00〜12:00</dd>
-          <dt>料金</dt><dd>500円</dd>
-          <dt>定員</dt><dd>15名</dd>
-          <dt>募集期間</dt><dd>11月25日(水)〜12月5日(土)</dd>
         </dl>
       </a>
       <a class="mini-card" href="event.html#ev-1219" data-until="2026-12-19">
@@ -338,9 +347,6 @@
         <h4>葉っぱアート（刺繍・パッチワーク）</h4>
         <dl>
           <dt>開催日時</dt><dd>12月19日(土) 10:00〜12:00</dd>
-          <dt>料金</dt><dd>500円</dd>
-          <dt>定員</dt><dd>20名</dd>
-          <dt>募集期間</dt><dd>11月25日(水)〜12月12日(土)</dd>
         </dl>
       </a>
       <a class="mini-card" href="event.html#ev-1220" data-until="2026-12-20">
@@ -348,9 +354,6 @@
         <h4>正月飾り（しめ飾り）づくり</h4>
         <dl>
           <dt>開催日時</dt><dd>12月20日(日) 10:00〜12:00</dd>
-          <dt>料金</dt><dd>1,000円</dd>
-          <dt>定員</dt><dd>10名</dd>
-          <dt>募集期間</dt><dd>12月6日(日)〜12月13日(日)</dd>
         </dl>
       </a>
       <a class="mini-card" href="event.html#ev-1226" data-until="2026-12-26">
@@ -358,9 +361,6 @@
         <h4>小型門松づくり</h4>
         <dl>
           <dt>開催日時</dt><dd>12月26日(土) 10:00〜12:00</dd>
-          <dt>料金</dt><dd>2,000円</dd>
-          <dt>定員</dt><dd>10名</dd>
-          <dt>募集期間</dt><dd>12月13日(日)〜12月19日(土)</dd>
         </dl>
       </a>
     </div>
@@ -384,7 +384,6 @@
         <dl>
           <dt>開催日</dt><dd>11月29日(日)</dd>
           <dt>種別</dt><dd>森愉ワークショップ</dd>
-          <dt>公開中</dt><dd>動画・素材・作品の写真</dd>
         </dl>
       </a>
       <a class="mini-card" href="event-wreath-swag-1.html">
@@ -393,14 +392,13 @@
         <dl>
           <dt>開催日</dt><dd>11月22日(日)</dd>
           <dt>種別</dt><dd>森愉ワークショップ</dd>
-          <dt>公開中</dt><dd>当日の様子・作品の写真</dd>
         </dl>
       </a>
     </div>
   </div>
 </section>
 
-<section class="band-leaf compact" data-fold="column">
+<section class="band-leaf compact" data-fold="column" data-fold-default="closed">
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow"><span class="dot"></span>森遊びの、その先へ</span>
@@ -441,11 +439,12 @@
   </div>
 </section>
 
-<section class="band-paper2 compact" data-fold="steps">
+<section class="band-paper2 compact" data-fold="steps" data-fold-default="closed">
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow"><span class="dot"></span>はじめての方へ</span>
       <h2>つどいの森であそぶ、3つのステップ</h2>
+      <p>施設案内のページにも同じものがあります。</p>
     </div>
     <div class="step-grid compact">
       <div class="step"><span class="num">STEP 1</span><h4>あそびを決める</h4><p>キャンプ、BBQ、日帰り、体験学習。施設案内から探せます。</p></div>
@@ -465,41 +464,13 @@
   </div>
 </section>
 
-<section class="compact" data-fold="season">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow"><span class="dot"></span>つどいの森の風景</span>
-      <h2>四季の楽しみ方</h2>
-      <p>体験活動は一年を通して行っています。季節ごとの楽しみ方をご覧ください。</p>
-    </div>
-    <div class="photo-grid four facility-links compact-photos">
-      <a class="photo-card" href="torisetsu-sansai.html">
-        <img src="img/top/season-spring.jpg" alt="林道わきで山菜を手にとって観察する子どもたち" loading="lazy">
-        <p class="cap">春｜山わさびなど山菜採り<span class="cap-tag">取説を見る</span></p>
-      </a>
-      <a class="photo-card" href="torisetsu-soumen.html">
-        <img src="img/top/season-summer.jpg" alt="沢ぞいに渡した竹の樋で流しそうめんを食べる子どもたち" loading="lazy">
-        <p class="cap">夏｜竹の樋で流しそうめん<span class="cap-tag">取説を見る</span></p>
-      </a>
-      <a class="photo-card" href="https://youtu.be/boPPe3T1FCw" target="_blank" rel="noopener" aria-label="秋｜直火でバウムクーヘン ― 動画「ウリハダカエデのメープルシロップでバウムクーヘンを喰らう」をYouTubeの別タブで開きます">
-        <img src="img/top/season-autumn.jpg" alt="炭火の上で竹に生地を巻きつけてバウムクーヘンを焼く子どもたち" loading="lazy">
-        <p class="cap">秋｜直火でバウムクーヘン<span class="cap-tag">動画を見る</span></p>
-      </a>
-      <a class="photo-card" href="torisetsu-igloo.html">
-        <img src="img/top/season-winter.jpg" alt="雪の中に作ったイグルーの前に並ぶ参加者たち" loading="lazy">
-        <p class="cap">冬｜雪の中イグルーづくり<span class="cap-tag">取説を見る</span></p>
-      </a>
-    </div>
-  </div>
-</section>
-
-<section class="band-paper2 compact" data-fold="facility">
+<section class="band-paper2 compact" data-fold="facility" data-fold-default="closed">
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow"><span class="dot"></span>つどいの森の施設</span>
       <h2>キャンプから様々な野外アクティビティまで</h2>
     </div>
-    <div class="photo-grid facility-links compact-photos">
+    <div class="photo-grid three facility-links compact-photos">
       <a class="photo-card" href="price.html#price-sports">
         <img src="img/top/fac-tennis.jpg" alt="松林に囲まれたテニスコートでプレーする人たち" loading="lazy">
         <p class="cap">テニスコート<span class="cap-tag">料金表を見る</span></p>
@@ -512,23 +483,11 @@
         <img src="img/top/fac-autocamp.jpg" alt="松林の中に区画されたオートキャンプサイト" loading="lazy">
         <p class="cap">オートキャンプサイト<span class="cap-tag">料金表を見る</span></p>
       </a>
-      <div class="photo-card">
-        <img src="img/top/fac-suiji.jpg" alt="炊事棟のそばで青竹を担いで運ぶ親子連れ" loading="lazy">
-        <p class="cap">野外調理用炊事棟<span class="cap-tag free">無料・詳細準備中</span></p>
-      </div>
-      <div class="photo-card">
-        <img src="img/top/fac-shibafu.jpg" alt="青空の下、芝生広場に集まって体を動かす人たち" loading="lazy">
-        <p class="cap">芝生広場<span class="cap-tag free">無料・詳細準備中</span></p>
-      </div>
-      <div class="photo-card">
-        <img src="img/top/fac-komorebi.jpg" alt="整備された多目的広場（こもれび広場）" loading="lazy">
-        <p class="cap">多目的広場（こもれび広場）<span class="cap-tag paid">有料・詳細準備中</span></p>
-      </div>
     </div>
   </div>
 </section>
 
-<section class="tight compact" data-fold="updates">
+<section class="tight compact" data-fold="updates" data-fold-default="closed">
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow"><span class="dot"></span>サイト更新情報</span>
@@ -536,15 +495,16 @@
     </div>
     <!-- 新しい順に5件まで。6件目以降は下の「過去の更新情報」へ移す -->
     <div class="update-list">
+      <div class="update-item"><time>2026.12.11</time><span>トップにアクセスの入口を追加。四季の写真はあかばやし探検隊へ</span></div>
       <div class="update-item"><time>2026.12.10</time><span>定点写真を4か所で更新。トップに季節のトピック写真を追加。項目を開閉式に</span></div>
       <div class="update-item"><time>2026.12.9</time><span>コラム「自然界に潜む、フィボナッチ数列」を掲載。トップページを整理</span></div>
       <div class="update-item"><time>2026.12.5</time><span>あかばやし探検隊のページを新設。定点写真と1月の予告を追加</span></div>
       <div class="update-item"><time>2026.12.4</time><span>お知らせを、これから開催するイベントが上の並びに変更</span></div>
-      <div class="update-item"><time>2026.12.2</time><span>コラム「浜を歩いて、我に返る」を掲載</span></div>
     </div>
     <details class="update-archive">
       <summary>過去の更新情報</summary>
       <div class="update-list">
+        <div class="update-item"><time>2026.12.2</time><span>コラム「浜を歩いて、我に返る」を掲載</span></div>
         <div class="update-item"><time>2026.12.2</time><span>定点観測にコテージ棟を追加。トップに自然観察マップを追加</span></div>
         <div class="update-item"><time>2026.11.30</time><span>イベント情報に「リース・スワッグつくり その2」の開催報告を掲載</span></div>
         <div class="update-item"><time>2026.11.26</time><span>コラム「タイサンボクを、拾い歩く」を掲載。非定点写真を追加</span></div>
@@ -599,7 +559,7 @@
           <li><a href="column.html">森遊びの、その先へ</a></li>
         </ul>
       </div>
-      <div>
+      <div id="access">
         <h5>アクセス・お問い合わせ</h5>
         <ul>
           <li style="display:flex;gap:8px;align-items:flex-start"><svg style="width:15px;height:15px;flex:none;margin-top:3px"><use href="#i-pin"/></svg>〒020-0842<br>岩手県盛岡市湯沢1-88</li>
@@ -750,7 +710,7 @@ var COUNTER_API = '';
 })();
 
 /* 項目の開閉（data-fold="名前" の付いた7項目）
-   ・見出しを押すと、その項目を開く／閉じる。初めての人には全部開いて見せる
+   ・見出しを押すと、その項目を開く／閉じる。初めての人には、定点観測とお知らせだけを開いて見せる（data-fold-default="closed" は閉じる）
    ・開閉の状態は、閲覧者のブラウザ（localStorage の tsudoi-fold）にだけ残し、次に来たときに戻す
    ・閉じている項目に、前に開いて見たときになかった写真・リンク・見出しが加わっていたら、
      見出しの横に「新着あり」を出す。項目を開くと消える。消えたものは新着に数えない
@@ -831,7 +791,9 @@ var COUNTER_API = '';
     });
 
     if (!rec.seen) rec.seen = now.join(' ');   /* 初めての項目は、いまの中身を見たことにする */
-    setOpen(rec.open !== false, false);
+    /* 一度も開け閉めしていない人には、data-fold-default="closed" の項目を閉じて見せる */
+    var first = box.getAttribute('data-fold-default') === 'closed' ? false : true;
+    setOpen(typeof rec.open === 'boolean' ? rec.open : first, false);
   });
 
   /* ページ内リンク（#…）の行き先が閉じた項目の中なら、開いてから見せる */
