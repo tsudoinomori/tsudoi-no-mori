@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="松ぼっくりやヒマワリのらせんを数えると、足し算でできる数の並び「フィボナッチ数列」が見つかります。小学校高学年向けの子ども版です。">
+<title>らせんを数えてみよう（子ども版） | 森遊びの、その先へ | 盛岡市都南つどいの森</title>
+<link rel="stylesheet" href="css/style.css?v=20261211d">
+<style>
+.fig-narrow{max-width:420px;margin-left:auto;margin-right:auto;}
+.fig-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0;}
+.fig-pair figure{margin:0;}
+.fig-pair img{width:100%;height:auto;border-radius:12px;display:block;}
+.fib-seq{font-size:1.15rem;font-weight:800;color:var(--forest-900);text-align:center;line-height:1.9;padding:12px 8px;border-top:2px solid var(--amber-500);border-bottom:2px solid var(--amber-500);overflow-wrap:anywhere;}
+.pull{font-size:1.2rem;font-weight:800;line-height:1.5;text-align:center;color:var(--forest-900);padding:14px 8px;border-top:2px solid var(--amber-500);border-bottom:2px solid var(--amber-500);}
+.article.kids p,.article.kids li{font-size:1.06rem;line-height:2;}
+.article.kids rt{font-size:.55em;}
+.chip-kids{background:var(--amber-500);color:var(--forest-900);}
+.fib-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0;}
+.fib-steps div{background:#fff;border:2px solid var(--amber-500);border-radius:10px;padding:8px 4px;text-align:center;font-weight:700;color:var(--forest-900);}
+.fib-steps b{color:#c2410c;font-size:1.15em;}
+.quiz{margin:8px 0 22px;border:2px dashed var(--forest-700);border-radius:12px;padding:10px 14px;}
+.quiz summary{cursor:pointer;font-weight:800;color:var(--forest-700);}
+.quiz p{margin:10px 0 0;}
+.howto{padding-left:1.4em;}
+.howto li{margin-bottom:8px;}
+.ratio-table{margin:12px auto;border-collapse:collapse;min-width:240px;}
+.ratio-table th,.ratio-table td{border:1px solid color-mix(in srgb, var(--forest-700) 30%, transparent);padding:6px 18px;text-align:center;}
+@media (max-width:560px){.fib-steps{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width:560px){.fig-pair{grid-template-columns:minmax(0,1fr);}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4c0 1-1 2-2 2C10 21 3 14 3 6c0-1 1-2 2-2z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-7.2 7-12a7 7 0 0 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.4"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-blog" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="M14.5 6.5l3 3"/></symbol>
+<symbol id="i-logo" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="var(--amber-500)"/><path d="M20 8 13 21h5l-6 9h8v6h4v-6h8l-6-9h5z" fill="var(--forest-900)"/></symbol>
+</defs>
+</svg>
+
+<div class="sns-bar">
+  <div class="sns-bar-inner">
+    <a class="sns-link" href="https://www.instagram.com/tonan_tudoinomori/" target="_blank" rel="noopener" aria-label="つどいの森の公式インスタグラム（別タブで開きます）"><svg aria-hidden="true"><use href="#i-instagram"/></svg><span>公式インスタグラム</span></a>
+    <a class="sns-link" href="https://tsudoinomori.hatenablog.com/" target="_blank" rel="noopener" aria-label="つどいの森のはてなブログ（別タブで開きます）"><svg aria-hidden="true"><use href="#i-blog"/></svg><span>はてなブログ</span></a>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="header-row">
+    <a class="brand" href="index.html">
+      <svg><use href="#i-logo"/></svg>
+      <span class="brand-text"><span class="main">都南つどいの森</span><span class="sub">MORIOKA TSUDOI NO MORI</span></span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="メインメニュー">
+      <a class="nav-btn" href="index.html">トップ</a>
+      <div class="nav-group">
+        <button class="nav-btn nav-head" type="button" aria-expanded="false">ご利用案内</button>
+        <div class="nav-sub">
+          <a href="facility.html#hajimete">はじめての方へ</a>
+          <a href="facility.html">施設案内</a>
+          <a href="price.html">料金・予約</a>
+          <a href="#access">アクセス</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-btn nav-head" type="button" aria-expanded="false">イベント</button>
+        <div class="nav-sub">
+          <a href="event.html#boshu">これから開催</a>
+          <a href="event.html#kaisai">開催報告</a>
+        </div>
+      </div>
+      <div class="nav-group is-current">
+        <button class="nav-btn nav-head" type="button" aria-expanded="false">読みもの</button>
+        <div class="nav-sub">
+          <a href="torisetsu.html">森遊びの取説</a>
+          <a href="column.html">コラム</a>
+          <a href="akabayashi.html">あかばやし探検隊</a>
+        </div>
+      </div>
+    </nav>
+    <div class="header-actions">
+      <a class="tel-pill" href="tel:0196382270" aria-label="電話でお問い合わせ 019-638-2270"><svg><use href="#i-phone"/></svg><span class="label">電話で予約</span><span class="num">019-638-2270</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="メニューを開く" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<div class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow on-dark"><span class="dot"></span>FOREST PLAY COLUMN</span>
+    <h1>らせんを数えてみよう</h1>
+    <p class="page-subtitle">— 松ぼっくりとヒマワリにかくれた、フィボナッチ数列（子ども版）</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <article class="article kids">
+
+      <p class="byline"><span class="chip">樹木と森</span><span class="chip chip-kids">子ども版</span><span>文：川村晃寛（カメさん）</span></p>
+
+      <p class="lead">松ぼっくりを拾ったら、ひっくり返して、おしりのほうを見てください。うろこが、うずまきのように<ruby>並<rt>なら</rt></ruby>んでいます。このうずまきを「らせん」といいます。らせんの数を数えると、<strong>5本と8本</strong>。ヒマワリの花の真ん中で数えると、<strong>34本と55本</strong>。じつはこの数には、ある決まりがあります。このページでは、写真に線を引きながら、自然の中にかくれた数を数えてみます。</p>
+
+      <figure class="fig-narrow">
+        <a href="img/column/fibo-himawari.jpg" target="_blank" rel="noopener"><img src="img/column/fibo-himawari.jpg" alt="真ん中に小さな種がうずを巻いて並ぶ、ヒマワリの花の中心部。まわりに黄色い花びら" width="900" height="900" loading="lazy"></a>
+        <figcaption>ヒマワリの花の真ん中。種が、うずを巻くように<ruby>並<rt>なら</rt></ruby>んでいます。</figcaption>
+      </figure>
+
+      <div class="callout-box">
+        <h3>先に、答え</h3>
+        <ul>
+          <li><strong>どんな決まり？</strong><br>1、1、2、3、5、8、13、21、34、55……。前の二つの数を足すと、次の数になります。この数の<ruby>並<rt>なら</rt></ruby>びを<strong>フィボナッチ数列</strong>といいます。</li>
+          <li><strong>どこで見つかる？</strong><br>松ぼっくり（5本と8本）、キクイモの花（21本と34本）、ヒマワリの種（34本と55本）などです。</li>
+          <li><strong>いつも、ぴったり当たる？</strong><br>いいえ。イギリスでたくさんのヒマワリを数えたら、当たったのは4つに3つくらいでした。</li>
+        </ul>
+      </div>
+
+      <div class="glossary">
+        <h3>ことばのメモ</h3>
+        <dl>
+          <dt>らせん</dt><dd>真ん中からぐるぐると外へ広がっていく、うずまきの線のこと</dd>
+          <dt>フィボナッチ数列</dt><dd>前の二つの数を足して、次の数をつくっていく数の<ruby>並<rt>なら</rt></ruby>び。フィボナッチは、この数を本に書いた、800年ほど前のイタリアの数学者の名前です</dd>
+          <dt>フィボナッチ数</dt><dd>フィボナッチ数列に出てくる数。1、2、3、5、8、13、21、34、55、89……</dd>
+        </dl>
+      </div>
+
+      <h2>足し算だけで、できる数</h2>
+      <p>まず、1と1をならべます。あとは、前の二つの数を足して、次の数をつくっていきます。</p>
+      <div class="fib-steps" role="list">
+        <div role="listitem">1 ＋ 1 ＝ <b>2</b></div>
+        <div role="listitem">1 ＋ 2 ＝ <b>3</b></div>
+        <div role="listitem">2 ＋ 3 ＝ <b>5</b></div>
+        <div role="listitem">3 ＋ 5 ＝ <b>8</b></div>
+        <div role="listitem">5 ＋ 8 ＝ <b>13</b></div>
+        <div role="listitem">8 ＋ 13 ＝ <b>21</b></div>
+      </div>
+      <p>できた数をならべると、こうなります。</p>
+      <p class="fib-seq">1、1、2、3、5、8、13、21、□、□、□……</p>
+      <details class="quiz">
+        <summary>□に入る数は？（考えてから、ここをおして答えを見る）</summary>
+        <p>13＋21＝<b>34</b>、21＋34＝<b>55</b>、34＋55＝<b>89</b>。この34と55は、ヒマワリのらせんの数と同じです。</p>
+      </details>
+      <p>この数が、植物のらせんの本数として、あちこちに顔を出します。</p>
+
+      <h2>松ぼっくりを数える</h2>
+      <p>アカマツの松ぼっくりを、おしりのほうから見ました。右回りと左回り、二通りのらせんがあります。1本ずつ色の線を引いて数えると、<strong>5本と8本</strong>でした。どちらもフィボナッチ数です。</p>
+      <figure class="fig-narrow">
+        <a href="img/column/fibo-matsu-aka.jpg" target="_blank" rel="noopener"><img src="img/column/fibo-matsu-aka.jpg" alt="アカマツの松ぼっくりを底から見た写真。水色の線（1〜8）と桃色の線（1〜5）の二つのらせんが重ねてある" width="600" height="600" loading="lazy"></a>
+        <figcaption>アカマツの松ぼっくり。桃色の線が5本、水色の線が8本。</figcaption>
+      </figure>
+      <p>もっと大きなリギダマツの松ぼっくりでは、<strong>8本と13本</strong>になります。数が一つ先へ進みました。パイナップルの皮のもようも、8本と13本です。</p>
+      <figure class="fig-narrow">
+        <a href="img/column/fibo-matsu-rigida.jpg" target="_blank" rel="noopener"><img src="img/column/fibo-matsu-rigida.jpg" alt="リギダマツの松ぼっくりを底から見た図。青い線（1〜13）と赤い線（1〜8）の二つのらせんが重ねてある" width="700" height="700" loading="lazy"></a>
+        <figcaption>リギダマツの松ぼっくり。赤い線が8本、青い線が13本。</figcaption>
+      </figure>
+
+      <h2>花の真ん中を数える</h2>
+      <p>野原にさく、キクイモという黄色い花の真ん中にも、らせんがありました。<strong>21本と34本</strong>です。</p>
+      <figure>
+        <a href="img/column/fibo-kikuimo.jpg" target="_blank" rel="noopener"><img src="img/column/fibo-kikuimo.jpg" alt="キクイモの黄色い花の中心部。桃色の線（1〜34）と水色の線（1〜21）の二つのらせんが重ねてある" width="900" height="900" loading="lazy"></a>
+        <figcaption>キクイモの花の真ん中。水色の線が21本、桃色の線が34本。</figcaption>
+      </figure>
+      <p>ヒマワリは、さらに先へ進んで<strong>34本と55本</strong>です。下の写真は、<ruby>矢巾<rt>やはば</rt></ruby>町の<ruby>煙山<rt>けむやま</rt></ruby>種<ruby>苗<rt>びょう</rt></ruby>さんの、小さめのヒマワリです。</p>
+      <figure>
+        <a href="img/column/fibo-himawari-label.jpg" target="_blank" rel="noopener"><img src="img/column/fibo-himawari-label.jpg" alt="ヒマワリの種のらせんに、左回りの白い線（1〜55）と右回りの赤い線（1〜34）を重ねた図" width="900" height="900" loading="lazy"></a>
+        <figcaption>赤い線が34本、白い線が55本。種がきれいに<ruby>並<rt>なら</rt></ruby>んでいます。</figcaption>
+      </figure>
+      <p>松ぼっくりは5と8、キクイモは21と34、ヒマワリは34と55。どれも、フィボナッチ数列の<strong>となり合った二つの数</strong>になっています。</p>
+
+      <h2>いつも、ぴったり当たるの？</h2>
+      <p>「ヒマワリの種は、フィボナッチ数のらせんに<ruby>並<rt>なら</rt></ruby>ぶ」。よく言われることですが、本当でしょうか。</p>
+      <p>2016年、イギリスで、たくさんの人が育てたヒマワリを、みんなで数える研究がありました。集まったヒマワリは657個。らせんの本数を調べると、フィボナッチ数だったのは、<strong>4つに3つくらい</strong>でした。</p>
+      <p>のこりの花は、フィボナッチ数ではありませんでした。らせんが<ruby>乱<rt>みだ</rt></ruby>れて、数えられない花もありました。大きな花で種が多くなると、らせんの真ん中がいくつもできたりして、きれいに<ruby>並<rt>なら</rt></ruby>びにくくなるようです。</p>
+      <p class="pull">フィボナッチ数の花が多い。<br>でも、そうでない花も、ふつうにある。</p>
+      <p>植物がなぜこんな<ruby>並<rt>なら</rt></ruby>び方をするのかは、いまも世界中の研究者が考えていて、まだ答えが一つに決まっていません。</p>
+
+      <div class="callout-box">
+        <h3>オウムガイは、フィボナッチではありません</h3>
+        <p>フィボナッチ数の話をする本では、オウムガイという貝のからのうずまきが、よく例に出てきます。ところが、オウムガイのうずまきは、じつはフィボナッチ数とは関係のない育ち方をしているそうです。</p>
+        <p>言われていることを、そのまま信じなくてもかまいません。自分で数えて、確かめてみるのがいちばんです。</p>
+      </div>
+
+      <h2>数えてみよう</h2>
+      <ol class="howto">
+        <li><strong>松ぼっくりを拾う</strong>　かさがよく開いたものが数えやすいです。</li>
+        <li><strong>おしりを上にする</strong>　枝についていたほうが「おしり」です。真ん中から外へ、うろこのらせんが見えます。</li>
+        <li><strong>印をつけながら数える</strong>　1本のらせんに、色のペンや小さなシールで印をつけます。印をつけたところから数えはじめると、どこまで数えたかわからなくならずにすみます。</li>
+        <li><strong>反対回りも数える</strong>　右回りと左回りで、数がちがうはずです。</li>
+      </ol>
+      <p>花なら、写真をとって、画面の上から線をかくと数えやすくなります。5と8、8と13、21と34のように、フィボナッチ数列のとなり合った二つの数が出たら、当たりです。</p>
+      <p>数が合わなくても、がっかりしないでください。それも大事な発見です。イギリスの研究のように、あなたの花が、めずらしい例の一つかもしれません。</p>
+
+      <h2>おまけ：おうちの人と、わり算</h2>
+      <p>フィボナッチ数列のとなり合った数で、大きいほうを小さいほうでわってみましょう。電たくを使ってもかまいません。</p>
+      <div class="table-wrap">
+        <table class="ratio-table">
+          <thead><tr><th>わり算</th><th>答え</th></tr></thead>
+          <tbody>
+            <tr><td>8 ÷ 5</td><td>1.6</td></tr>
+            <tr><td>13 ÷ 8</td><td>1.625</td></tr>
+            <tr><td>21 ÷ 13</td><td>1.615…</td></tr>
+            <tr><td>34 ÷ 21</td><td>1.619…</td></tr>
+            <tr><td>55 ÷ 34</td><td>1.617…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>答えは大きくなったり小さくなったりしながら、<strong>1.618</strong>というひとつの数に近づいていきます。この数は「<ruby>黄金比<rt>おうごんひ</rt></ruby>」とよばれ、中学生や高校生になると、また出会うことになります。</p>
+
+      <p class="note">※ このページは、コラム「<a href="column-fibonacci.html">自然界に潜む、フィボナッチ数列</a>」を、小学校高学年の人に読んでもらえるように書き直したものです。ロマネスコやフラクタルの話、研究の出典は、もとのコラムにあります。</p>
+
+
+      <div class="article-back">
+        <a class="btn btn-ghost" href="column.html">←「森遊びの、その先へ」一覧へ</a>
+      </div>
+
+    </article>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><svg><use href="#i-logo"/></svg><span>盛岡市都南つどいの森</span></div>
+        <p style="font-size:.86rem;color:color-mix(in srgb, var(--paper) 78%, transparent);max-width:36ch">自然豊かな敷地でキャンプやスポーツ、バーベキューを楽しめる体験型学習施設です。</p>
+      </div>
+      <div>
+        <h5>サイトマップ</h5>
+        <ul class="footer-map">
+          <li><a href="index.html">トップ</a></li>
+          <li class="fm-group"><span class="fm-head">ご利用案内</span><a href="facility.html#hajimete">はじめての方へ</a><a href="facility.html">施設案内</a><a href="price.html">料金・予約</a><a href="#access">アクセス</a></li>
+          <li class="fm-group"><span class="fm-head">イベント</span><a href="event.html#boshu">これから開催</a><a href="event.html#kaisai">開催報告</a></li>
+          <li class="fm-group"><span class="fm-head">読みもの</span><a href="torisetsu.html">森遊びの取説</a><a href="column.html">コラム</a><a href="akabayashi.html">あかばやし探検隊</a></li>
+          <li><a href="sitemap.html">すべてのページの一覧 →</a></li>
+        </ul>
+      </div>
+      <div id="access">
+        <h5>アクセス・お問い合わせ</h5>
+        <ul>
+          <li style="display:flex;gap:8px;align-items:flex-start"><svg style="width:15px;height:15px;flex:none;margin-top:3px"><use href="#i-pin"/></svg>〒020-0842<br>岩手県盛岡市湯沢1-88</li>
+          <li style="display:flex;gap:8px;align-items:center"><svg style="width:15px;height:15px;flex:none"><use href="#i-phone"/></svg>019-638-2270</li>
+          <li style="font-size:.82rem;color:color-mix(in srgb, var(--paper) 65%, transparent)">東北自動車道 盛岡南ICから車で10分・盛岡駅から車で30分・岩手飯岡駅から15分</li>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=%E7%9B%9B%E5%B2%A1%E5%B8%82%E6%B9%AF%E6%B2%A21-88" target="_blank" rel="noopener">Googleマップで見る →</a></li>
+          <li style="display:flex;gap:8px;align-items:center"><svg style="width:15px;height:15px;flex:none"><use href="#i-instagram"/></svg><a href="https://www.instagram.com/tonan_tudoinomori/" target="_blank" rel="noopener">公式インスタグラム @tonan_tudoinomori</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Copyright (C) （公財）盛岡市都南自治振興公社 All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+var navMain = document.getElementById('mainNav');
+var menuToggle = document.getElementById('menuToggle');
+menuToggle.addEventListener('click', function(){
+  var open = navMain.classList.toggle('open');
+  menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+</script>
+<script src="js/nav.js?v=20261211"></script>
+</body>
+</html>
