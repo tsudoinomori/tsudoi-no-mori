@@ -1241,3 +1241,13 @@ section[data-fold].is-folded .section-head{margin-bottom:0;}
 .column-card .tagrow .new-badge{margin:0;vertical-align:0;}
 .filter-chip[data-filter="new"]{border-color:#C1552B;color:#C1552B;}
 .filter-chip[data-filter="new"].is-active{background:#C1552B;color:#fff;}
+
+/* 2026-12-13：定点観測・季節のトピック写真・ギャラリーの3つを、左の文章の高さに合わせる。
+   PCでは定点観測の写真を小さめの 4:3 にそろえる（縦長の写真は切り抜き、押すと全体が見られる） */
+@media (min-width:821px){
+  .winter #teiten .teiten-row figure{flex:0 0 37%;}
+  .winter #teiten .teiten-row .hero-photo img{height:auto;aspect-ratio:4/3;object-position:50% 60%;}
+  .winter .hero-side .teiten-topic{margin-top:16px;}
+  /* 右の項目を開いても、左の文章が下へ動かないように上でそろえる */
+  .winter .hero-inner{align-items:start;}
+}
