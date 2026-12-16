@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="つどいの森とその周りの雪の上に残った、リス、ノウサギ、タヌキ、イノシシ、フクロウ、キツネ、そして冬に歩くツキノワグマの足あと。写真12枚と動画1本から、足あとの並び方、通り道の形、食べ残し、途切れ方で動物を推理するコラムです。">
+<title>雪の上の、足あとを読む | 森遊びの、その先へ | 盛岡市都南つどいの森</title>
+<link rel="stylesheet" href="css/style.css?v=20261213">
+<style>
+.fig-narrow{max-width:420px;margin-left:auto;margin-right:auto;}
+.article .fig-narrow{margin-left:auto;margin-right:auto;}
+.ato-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start;}
+.ato-pair figcaption{text-align:center;font-weight:700;}
+@media (max-width:560px){.ato-pair{grid-template-columns:minmax(0,1fr);}}
+.ato-fig{display:block;width:100%;max-width:420px;height:auto;margin:14px auto 0;border-radius:14px;border:1px solid var(--line);}
+/* 印の色は全部の図でそろえる：つばさ=紫、後ろ足=だいだい、前足=青、通ったあと=緑 */
+.ato-fig ellipse,.ato-fig path{fill:none;stroke-width:8;stroke-linecap:round;}
+.ato-fig ellipse.s{stroke-width:3.4;}
+.ato-fig text{font-size:40px;font-weight:800;stroke:#fff;stroke-width:9;stroke-linejoin:round;paint-order:stroke;}
+.ato-fig text.s{font-size:21px;stroke-width:5;}
+.m-wing{stroke:#7A2E9E;} .t-wing{fill:#7A2E9E;}
+.m-back{stroke:#D2500F;} .t-back{fill:#B8430A;}
+.m-front{stroke:#1668B8;} .t-front{fill:#1668B8;}
+.ato-fig .m-trail{stroke:#1F7A3A;stroke-dasharray:2 20;stroke-width:11;} .t-trail{fill:#1F7A3A;}
+.ato-table{width:100%;min-width:0;border-collapse:collapse;background:#fff;}
+.ato-table th,.ato-table td{white-space:normal;padding:10px 12px;text-align:left;line-height:1.8;border-bottom:1px solid var(--line);}
+.ato-table th{background:var(--paper-2);color:var(--forest-900);}
+.ato-table td:last-child{white-space:nowrap;font-weight:800;color:var(--forest-700);}
+.ato-table tr:last-child td{border-bottom:0;}
+.ato-cap{margin-top:10px;text-align:center;font-size:.82rem;color:var(--ink-soft) !important;}
+.article .ato-pair{margin-top:20px;}
+.ato-pair figcaption{font-weight:400 !important;}
+.article figcaption{text-align:center;}
+.article ol li{line-height:1.9;}
+.article > figure,.article > .ato-fig{margin-top:22px;}
+.article > .ato-fig{margin-left:auto;margin-right:auto;}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4c0 1-1 2-2 2C10 21 3 14 3 6c0-1 1-2 2-2z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-7.2 7-12a7 7 0 0 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.4"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-blog" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="M14.5 6.5l3 3"/></symbol>
+<symbol id="i-logo" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="var(--amber-500)"/><path d="M20 8 13 21h5l-6 9h8v6h4v-6h8l-6-9h5z" fill="var(--forest-900)"/></symbol>
+</defs>
+</svg>
+
+<div class="sns-bar">
+  <div class="sns-bar-inner">
+    <a class="sns-link" href="https://www.instagram.com/tonan_tudoinomori/" target="_blank" rel="noopener" aria-label="つどいの森の公式インスタグラム（別タブで開きます）"><svg aria-hidden="true"><use href="#i-instagram"/></svg><span>公式インスタグラム</span></a>
+    <a class="sns-link" href="https://tsudoinomori.hatenablog.com/" target="_blank" rel="noopener" aria-label="つどいの森のはてなブログ（別タブで開きます）"><svg aria-hidden="true"><use href="#i-blog"/></svg><span>はてなブログ</span></a>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="header-row">
+    <a class="brand" href="index.html">
+      <svg><use href="#i-logo"/></svg>
+      <span class="brand-text"><span class="main">都南つどいの森</span><span class="sub">MORIOKA TSUDOI NO MORI</span></span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="メインメニュー">
+      <a class="nav-btn" href="index.html">トップ</a>
+      <div class="nav-group">
+        <button class="nav-btn nav-head" type="button" aria-expanded="false">ご利用案内</button>
+        <div class="nav-sub">
+          <a href="facility.html#hajimete">はじめての方へ</a>
+          <a href="facility.html">施設案内</a>
+          <a href="price.html">料金・予約</a>
+          <a href="#access">アクセス</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-btn nav-head" type="button" aria-expanded="false">イベント</button>
+        <div class="nav-sub">
+          <a href="event.html#boshu">これから開催</a>
+          <a href="event.html#kaisai">開催報告</a>
+        </div>
+      </div>
+      <div class="nav-group is-current">
+        <button class="nav-btn nav-head" type="button" aria-expanded="false">読みもの</button>
+        <div class="nav-sub">
+          <a href="torisetsu.html">森遊びの取説</a>
+          <a href="column.html">コラム</a>
+          <a class="nav-child" href="column-kids.html">子ども版</a>
+          <a href="akabayashi.html">あかばやし探検隊</a>
+        </div>
+      </div>
+    </nav>
+    <div class="header-actions">
+      <a class="tel-pill" href="tel:0196382270" aria-label="電話でお問い合わせ 019-638-2270"><svg><use href="#i-phone"/></svg><span class="label">電話で予約</span><span class="num">019-638-2270</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="メニューを開く" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<div class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow on-dark"><span class="dot"></span>FOREST PLAY COLUMN</span>
+    <h1>雪の上の、足あとを読む</h1>
+    <p class="page-subtitle">— 写真12枚と動画1本で、冬の森にいた動物を推理する</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <article class="article">
+      <p class="byline"><span class="chip">生きもの</span><span>文：川村晃寛（カメさん）</span></p>
+
+      <p class="lead">冬の森を歩いていて、動物に出くわすことはめったにありません。では、いないのかというと、そうではないのでした。雪の上には、人の来ないあいだに通った者たちの足あとが残っています。ここに並べたのは、そうした跡の写真12枚です。撮影日のわかるものでは2011年1月がいちばん古く、多くはつどいの森とその周りの林で写しました。足あとの主を一つずつ推理していくと、リス、ノウサギ、タヌキ、キツネ、イノシシ、フクロウ、イタチ、そして眠っているはずのクマまで出てきました。</p>
+
+      <p class="note">小学校高学年の人には、同じ写真を使ったクイズ「<a href="column-ashiato-kids.html">雪の上の足あとクイズ</a>」もあります。先に答えを見たくない方は、そちらからどうぞ。</p>
+
+      <div class="callout-box">
+        <h3>先に、結論</h3>
+        <ul>
+          <li><strong>見るところは4つです。</strong><br>足あとの並び方、通り道の形、食べ残し、足あとの途切れ方。足の裏の形がはっきり写っていなくても、この4つで主の見当がつきます。</li>
+          <li><strong>リスとノウサギは、前足の並び方で見分けます。</strong><br>前足が横に並べばリス、縦に並べばノウサギです。</li>
+          <li><strong>雪の季節でも、クマが歩いていることがあります。</strong><br>2024年の1月と2月に、クマの足あとがありました。冬眠から覚めたクマか、冬眠しない「ハグレグマ」と考えられます。</li>
+        </ul>
+      </div>
+
+      <div class="glossary">
+        <h3>ことばのメモ</h3>
+        <dl>
+          <dt>アニマルトラッキング</dt><dd>足あとや食べ跡をたどって、動物が何をしていたのかを読み解く遊び</dd>
+          <dt>フィールドサイン</dt><dd>足あと、食べ跡、ふん、巣など、動物が野外に残した手がかり</dd>
+          <dt>食痕（しょくこん）</dt><dd>食べ跡のこと。何をどう食べたかで、主がわかることがあります</dd>
+          <dt>貯食（ちょしょく）</dt><dd>木の実などを隠しておいて、あとで食べること</dd>
+          <dt>ハグレグマ</dt><dd>この記事では、ほかのクマが冬眠している時期に、眠らずに歩き回っているクマのこと。北海道では、冬ごもりをしないヒグマを「穴持たず」と呼びます</dd>
+        </dl>
+      </div>
+
+      <h2>足あとの並び方を読む（ノウサギ、リス）</h2>
+
+      <p>まずは、雪の上でいちばんなじみのある形から。大きな跡が2つ、小さな跡が2つで、ひと組になっています。</p>
+
+      <figure class="fig-narrow">
+        <a href="img/column/ashiato-08.jpg" target="_blank" rel="noopener"><img src="img/column/ashiato-08.jpg" alt="雪の上に、大きな跡2つと小さな跡2つの組が、手前と奥に1組ずつある" width="1050" height="1400" loading="lazy"></a>
+        <figcaption>⑧ ノウサギの足あと。手前と奥に1組ずつ（2023年1月28日）</figcaption>
+      </figure>
+
+      <p>ノウサギです。ぱっと見ると、小さいほうが前で、大きいほうが後ろのような気がします。ところが、逆なのでした。ノウサギは跳ねるとき、まず前足を縦に1つずつつき、そのあと大きな後ろ足が前足を追い越して、前方に着地します。つまり、<strong>大きな後ろ足の跡があるほうが、進んだ向き</strong>です。この写真のノウサギは、奥へ向かって跳ねていったことになります。</p>
+
+      <svg class="ato-fig" viewBox="330 660 330 290" role="img" aria-label="⑧の手前の足あとを拡大した図。上の大きな2つが後ろ足、下に縦に並ぶ小さな2つが前足">
+        <image href="img/column/ashiato-08.jpg" x="0" y="0" width="1050" height="1400"/>
+        <ellipse class="m-back s" cx="468" cy="765" rx="32" ry="38"/>
+        <ellipse class="m-back s" cx="544" cy="773" rx="36" ry="42"/>
+        <ellipse class="m-front s" cx="481" cy="822" rx="17" ry="19"/>
+        <ellipse class="m-front s" cx="492" cy="866" rx="28" ry="25"/>
+        <text class="t-back s" x="560" y="722">後ろ足</text>
+        <text class="t-front s" x="370" y="872">前足</text>
+      </svg>
+      <p class="ato-cap">⑧の手前のひと組を拡大。ノウサギの前足は、縦に並びます。</p>
+
+      <p>よく似ているのが、リスです。こちらも後ろ足が前足を追い越して、4つでひと組になります。違うのは前足で、<strong>リスは横に並びます</strong>。次の写真では、右上へ進んでいます。</p>
+
+      <svg class="ato-fig" viewBox="350 150 530 520" role="img" aria-label="⑪の足あとを拡大した図。右上の2つが後ろ足、左下に横に並ぶ2つが前足">
+        <image href="img/column/ashiato-11.jpg" x="0" y="0" width="1092" height="1092"/>
+        <ellipse class="m-back" cx="575" cy="282" rx="56" ry="84" transform="rotate(18 575 282)"/>
+        <ellipse class="m-back" cx="738" cy="428" rx="74" ry="76"/>
+        <ellipse class="m-front" cx="475" cy="507" rx="46" ry="70" transform="rotate(16 475 507)"/>
+        <ellipse class="m-front" cx="576" cy="560" rx="42" ry="68" transform="rotate(8 576 560)"/>
+        <text class="t-back" x="670" y="300">後ろ足</text>
+        <text class="t-front" x="640" y="620">前足</text>
+      </svg>
+      <p class="ato-cap">⑪ リスの足あと。前足は、横に並びます。<a href="img/column/ashiato-11.jpg" target="_blank" rel="noopener">印のない写真を見る →</a></p>
+
+      <p>困るのは、同じノウサギでも、いつもこの形とは限らないことです。</p>
+
+      <figure class="fig-narrow">
+        <a href="img/column/ashiato-09.jpg" target="_blank" rel="noopener"><img src="img/column/ashiato-09.jpg" alt="雪の上に、2つずつくっついて並んだ大きな穴が、手前から右奥へ続いている" width="1050" height="1400" loading="lazy"></a>
+        <figcaption>⑨ 穴が2つずつ、右奥へ続いている（2023年1月28日）</figcaption>
+      </figure>
+
+      <p>穴が2つずつ並んで続いています。はて、残りの2本はどこへ行ったのか。じつは、前足をついた場所に後ろ足がぴたりと重なって、4本の足が2つの穴に見えているのです。⑧の写真から、わずか3分後に写した跡です。歩き方が変われば、足あとの形も変わります。</p>
+
+      <h2>通り道の形を読む（タヌキ、イノシシ）</h2>
+
+      <p>雪が深くなると、一つ一つの足あとよりも、通った跡全体の形がものを言います。</p>
+
+      <div class="ato-pair">
+        <figure>
+          <a href="img/column/ashiato-06.jpg" target="_blank" rel="noopener"><img src="img/column/ashiato-06.jpg" alt="雪の上に、左右にずれて並んだ足あとが、1本の細い道のようにつながって奥へ続いている" width="1050" height="1400" loading="lazy"></a>
+          <figcaption>⑥ ホンドタヌキの通った跡（2023年1月28日 10時48分）</figcaption>
+        </figure>
+        <figure>
+          <a href="img/column/ashiato-07.jpg" target="_blank" rel="noopener"><img src="img/column/ashiato-07.jpg" alt="木のあいだをぬって、雪を深く押し分けた溝が、手前から奥まで長く続いている" width="1050" height="1400" loading="lazy"></a>
+          <figcaption>⑦ イノシシの通った跡（2023年1月28日 10時54分）</figcaption>
+        </figure>
+      </div>
+
+      <p>⑥はホンドタヌキです。左右の足を交互に出して歩くので、足あとが少しずつ左右にずれています。足が短いぶん、雪に足や腹がこすれて、足あとどうしがつながり、細い一本道になりました。</p>
+
+      <p>⑦はイノシシです。エサを探して出歩いたのでしょう。体が重くて足が短いので、雪に沈み、腹で雪を押し分けながら進みます。その結果が、この深い溝です。</p>
+
+      <p>2枚の撮影時刻は、6分しか違いません。この日は午後にノウサギの⑧と⑨も写しているので、3時間ほどのあいだに、3種類の動物の跡に出会ったことになります。</p>
+
+      <h3>十数年前には、なかったかもしれない溝</h3>
+
+      <p>イノシシの溝には、もう一つ意味があります。岩手県の資料によると、県内で初めてイノシシが捕獲されたのは、平成23年度（2011年度）でした。それが令和7年度（2025年度）には、県内33市町村で3,072頭。過去最多です。生息数は、令和6年度の時点で6,223頭（中央値）と推定されています。</p>
+
+      <p>あとに出てくる②の写真は、2011年1月に写したものです。県内で初めて捕獲されるより、少し前のことでした。⑦のような溝は、ひと昔前なら、つどいの森の周りの雪には残っていなかったかもしれません。十数年のあいだに、森を歩く動物の顔ぶれが変わったことになります。</p>
+
+      <h2>食べ残しを読む（リス、キツネ）</h2>
+
+      <figure>
+        <a href="img/column/ashiato-01.jpg" target="_blank" rel="noopener"><img src="img/column/ashiato-01.jpg" alt="木の根もとの雪の上に、半分に割れたオニグルミの殻が、いくつも落ちている" width="1400" height="1050" loading="lazy"></a>
+        <figcaption>① 木の根もとに散らばった、オニグルミの殻</figcaption>
+      </figure>
+
+      <p>オニグルミの殻が、どれもきれいに半分になっています。ニホンリスの食べ跡です。秋のうちに隠しておいた実を、雪の中から取り出して食べたのでしょう。リスは殻の合わせ目を前歯で削って、ぱかりと2つに割ります。アカネズミなどの野ネズミなら、殻の横に丸い穴をあけて中身をかき出すので、殻を見ればどちらの食事かがわかります。</p>
+
+      <p>盛岡のリスは、とりわけクルミが好きなようです。岩手大学の西千秋さんたちは、2010年の4月から12月にかけて、高松公園のリスが何を食べているかを調べました。クルミは調べたすべての月で食べられていて、食べた回数はクルミの実が82回、アカマツの松ぼっくりは6回でした。園内のクルミとアカマツの本数は、見たところ同じくらいだったそうですから、選んでクルミを食べていることになります。</p>
+
+      <p>とはいえ、松ぼっくりも食べます。</p>
+
+      <figure>
+        <a href="img/column/ashiato-10.jpg" target="_blank" rel="noopener"><img src="img/column/ashiato-10.jpg" alt="雪の上に、松ぼっくりの鱗片がたくさん散らばり、真ん中に細い芯が残っている" width="1400" height="1050" loading="lazy"></a>
+        <figcaption>⑩ 雪の上で食べられた松ぼっくり</figcaption>
+      </figure>
+
+      <p>リスは松ぼっくりの鱗（うろこ）を1枚ずつかじり取って、内側の種を食べます。最後に残った芯は、形がそっくりなので「森のエビフライ」と呼ばれます（食べられるのは、衣をはがしたほうですが）。高松公園の調査では、松ぼっくりを食べていたのは8月と9月だけでした。ただし、調査に1月から3月は入っていません。雪の上のこの食べ跡は、冬の献立を少しだけ教えてくれているのかもしれません。</p>
+
+      <p>次は、食べ跡というより、狩りの跡です。</p>
+
+      <figure class="fig-narrow">
+        <a href="img/column/ashiato-12.jpg" target="_blank" rel="noopener"><img src="img/column/ashiato-12.jpg" alt="雪が掘られて、下の黒い土と落ち葉が、雪の上にかき出されている" width="640" height="640" loading="lazy"></a>
+        <figcaption>⑫ 雪の下から掘り出された土と落ち葉（2022年2月27日）</figcaption>
+      </figure>
+
+      <p>雪が掘られて、土と落ち葉がかき出されています。キツネが、積もった雪の下にいるネズミを捕らえた跡です。雪の下は外ほど冷え込まないので、ネズミは雪と地面のあいだに通り道を作って、冬も動き回っています。キツネは、その小さな音を聞きつけます。</p>
+
+      <p>このキツネの狩りには、面白い研究があります。チェコで84頭のアカギツネを観察したところ、草むらや雪で獲物が見えないとき、北東寄りに跳びかかった場合の成功率は72.5%でした。反対の南寄りでは60%、それ以外の方角では18%に届きません。研究者たちは、キツネが地磁気を、獲物までの距離を測る物差しに使っているのではないかと考えています。まだ仮説ですが、もし本当なら、キツネは方位磁針を内蔵していることになります。⑫のキツネがどちらを向いていたのかは、残念ながら記録がありません。</p>
+
+      <h2>足あとの途切れた先を読む（フクロウ）</h2>
+
+      <p>足あとは、ふつう、どこまでも続きます。それが何もない雪の真ん中でぷつりと切れていたら、まず空を疑います。</p>
+
+      <svg class="ato-fig wide" viewBox="330 190 820 860" role="img" aria-label="②の写真に印をつけた図。下から続くイタチの足あとと、右上のフクロウの翼の跡">
+        <image href="img/column/ashiato-02.jpg" x="0" y="0" width="1400" height="1050"/>
+        <path class="m-trail" d="M760 1035 C690 930 600 850 590 770 S500 660 470 640"/>
+        <ellipse class="m-wing" cx="1035" cy="297" rx="92" ry="66"/>
+        <ellipse class="m-wing" cx="905" cy="490" rx="140" ry="106" transform="rotate(-28 905 490)"/>
+        <text class="t-trail" x="350" y="880">イタチの</text><text class="t-trail" x="350" y="930">足あと</text>
+        <text class="t-wing" x="620" y="290">フクロウの</text><text class="t-wing" x="620" y="340">翼の跡</text>
+      </svg>
+      <p class="ato-cap">② イタチの足あとと、フクロウの翼の跡（2011年1月14日）。<a href="img/column/ashiato-02.jpg" target="_blank" rel="noopener">印のない写真を見る →</a></p>
+
+      <p>下から続いてきたのは、イタチの足あとです。それが真ん中あたりで終わり、すぐ右上に、扇のようなすじが2つ。フクロウの翼が雪を打った跡です。イタチも、ネズミを追いかけて捕る側の動物です。その狩人が、上から来たもう一人の狩人に捕まったのでした。</p>
+
+      <div class="ato-pair">
+        <figure>
+          <a href="img/column/ashiato-04.jpg" target="_blank" rel="noopener"><img src="img/column/ashiato-04.jpg" alt="雪の上の細い溝が右上へのび、その先に、すじが並んだしま模様が2つある" width="480" height="640" loading="lazy"></a>
+          <figcaption>④ 溝の先にある、翼の跡（2024年2月25日）</figcaption>
+        </figure>
+        <figure>
+          <a href="img/column/ashiato-05.jpg" target="_blank" rel="noopener"><img src="img/column/ashiato-05.jpg" alt="雪の上の細い溝が手前にのびて途切れ、その右下に、すじが5本ほど並んだ模様がある" width="640" height="640" loading="lazy"></a>
+          <figcaption>⑤ 溝の右下に、翼の跡が5すじほど（同じ日）</figcaption>
+        </figure>
+      </div>
+
+      <p>こちらも、フクロウが小さな動物を捕らえた跡と見ています。しま模様の一本一本が、広げた翼の羽です。2枚とも同じ日の午前11時ごろに、すぐ近くで写しました。何を捕らえたのかは、写真だけではわかりません。フクロウの羽はふちがやわらかく、ほとんど音を立てずに飛びます。雪の上の小さな動物は、何が起きたのかわからないまま空へ上がったことでしょう。</p>
+
+      <h2>真冬に歩いた足あとを読む（ハグレグマ）</h2>
+
+      <p>さて、残るは1枚です。</p>
+
+      <figure class="fig-narrow">
+        <a href="img/column/ashiato-03.jpg" target="_blank" rel="noopener"><img src="img/column/ashiato-03.jpg" alt="マツの葉が散らばる雪の上に、大きくて深い穴のような足あとが、奥へ続いている" width="788" height="1400" loading="lazy"></a>
+        <figcaption>③ ツキノワグマの足あと（2024年1月21日）</figcaption>
+      </figure>
+
+      <p>ツキノワグマです。問題は、日付でした。環境省の資料によると、クマは11月下旬から12月ごろに冬眠に入り、3月から5月まで眠ります。1月21日といえば、冬眠のまっただ中です。</p>
+
+      <p>一度きりなら、何かの拍子に起きただけかもしれません。ところが、ひと月後の2月22日、つどいの森の遊歩道にも、クマの足あとがありました。そのとき撮った動画がこちらです。</p>
+
+      <div class="video-embed" style="margin:18px auto 0">
+        <iframe src="https://www.youtube-nocookie.com/embed/YIV7GrCJgE0" title="つどいの森の雪の上に残った、ツキノワグマの足あと（2024年2月22日）" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <p class="pm-note" style="font-size:.84rem;color:var(--ink-soft);text-align:center">ツキノワグマの足あと（2024年2月22日、52秒）。<a href="https://youtube.com/shorts/YIV7GrCJgE0" target="_blank" rel="noopener">YouTubeで開く →</a></p>
+
+      <p>考えられることは、2つあります。</p>
+
+      <h3>考え1　冬眠から覚めた</h3>
+      <p>クマの冬眠は、体温があまり下がらないのが特徴です。いわば、浅い眠りです。しかも、この冬（2023年12月〜2024年2月）の東北は暖かく、平均気温は平年より1.7℃高く、降った雪の量は平年の67%しかありませんでした。暖かさに誘われて、早く目を覚ましたのかもしれません。</p>
+
+      <h3>考え2　はじめから冬眠しなかった</h3>
+      <p>クマは秋に木の実をたっぷり食べ、脂肪をためて冬眠に備えます。ところが前の年、2023年の秋の岩手は、ブナが大凶作でした。東北森林管理局の調べでは、実のなり具合を示す指数が0.0。3.5以上が豊作ですから、ほとんど実がならなかったことになります。食べ物が足りずに冬眠に入れず、雪の中を探し歩いていた。そういうハグレグマです。</p>
+
+      <p>クマの冬眠には、シマリスのように途中で何度も目を覚ます習性がないとされています。それなのに、1月にも2月にも足あとがありました。動画でも、画面には「浅い冬眠から目覚めた」と書きながら、声では冬眠しない個体ではないかと話しています。どちらとも決めかねるのです。それに、1月のクマと2月のクマが同じ1頭かどうかは、足あとだけではわかりません。暖冬やブナの凶作との関わりも、状況から考えた推理です。</p>
+
+      <div class="callout-box">
+        <h3>雪の季節も、クマはいるものとして歩く</h3>
+        <p>雪が積もったからといって、クマがいないとは限りません。2026年には、2月13日に花巻市で70代の男性がクマに襲われて頭や顔にけがをし、3月8日には宮古市の登山コースで、60代の男性が雪穴の中にいたクマに足をかまれたと報じられています。</p>
+        <ul>
+          <li>一人で林に入らない。鈴やラジオ、話し声で、こちらがいることを知らせる。</li>
+          <li><strong>クマの足あとを見つけたら、たどらない。来た道を静かに引き返す。</strong></li>
+          <li>つどいの森の中で見つけたときは、つどいの森の管理部門（<a href="tel:0196370877">019-637-0877</a>）に知らせる。</li>
+          <li>木の根もとの穴や、雪にあいた穴をのぞき込まない。</li>
+        </ul>
+      </div>
+
+      <h2>読み違えることも、ある</h2>
+
+      <p>ここまで、さも見てきたように書いてきましたが、動物が歩くところを見たわけではありません。どれも、残された跡からの推理です。雪はとければ足あとを大きくし、新しく積もれば形をぼかします。数日たったキツネの足あとが、とけて広がり、ずっと大きな動物のものに見えることもあります。</p>
+
+      <p>推理の確かさを上げるには、写真の撮り方にひと工夫いります。</p>
+
+      <ol>
+        <li><strong>大きさのわかるものを横に置く。</strong>手袋でも定規でもかまいません。</li>
+        <li><strong>足あと1つと、並び全体の両方を撮る。</strong>1つだけでは、⑧と⑨が同じノウサギだとは気づけません。</li>
+        <li><strong>日付と時刻を残す。</strong>③の足あとも、日付がわかったからこそ、冬眠の話になりました。</li>
+        <li><strong>始まりと終わりを見に行く。</strong>どこから来て、どこで途切れたか。ただし、クマは別です。</li>
+      </ol>
+
+      <h2>12枚の写真の一覧</h2>
+      <div class="table-wrap">
+        <table class="ato-table">
+          <thead><tr><th>写真</th><th>読み</th><th>撮影日</th></tr></thead>
+          <tbody>
+            <tr><td>①</td><td>ニホンリスが、貯食したオニグルミを取り出して食べた</td><td>不明</td></tr>
+            <tr><td>②</td><td>フクロウがイタチを捕食した</td><td>2011.1.14</td></tr>
+            <tr><td>③</td><td>冬眠から覚めたか、冬眠しないツキノワグマが歩いた</td><td>2024.1.21</td></tr>
+            <tr><td>④⑤</td><td>フクロウが小動物を捕食した</td><td>2024.2.25</td></tr>
+            <tr><td>⑥</td><td>ホンドタヌキが歩いた</td><td>2023.1.28</td></tr>
+            <tr><td>⑦</td><td>イノシシがエサを探して出歩いた</td><td>2023.1.28</td></tr>
+            <tr><td>⑧</td><td>ノウサギが歩いた</td><td>2023.1.28</td></tr>
+            <tr><td>⑨</td><td>ノウサギが、前足と後ろ足を重ねて歩いた</td><td>2023.1.28</td></tr>
+            <tr><td>⑩</td><td>リスが雪の上で松ぼっくりを食べた</td><td>不明</td></tr>
+            <tr><td>⑪</td><td>リスが歩いた</td><td>不明</td></tr>
+            <tr><td>⑫</td><td>キツネが、雪の下のネズミを捕らえた</td><td>2022.2.27</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>続きは、雪の上で</h2>
+
+      <p>つどいの森では、2027年1月31日(日)の10時から12時まで、「スノーシューでアニマルトラッキング」を行います。スノーシューをはいて森の中を歩き、雪の上の足跡をたどります。募集は1月10日(日)の9時からです。くわしくは<a href="event.html#ev-0131">イベント情報</a>をご覧ください。テンなど、この記事に出てこなかった動物の足あとも見つかるかもしれません。</p>
+
+      <h2>参考にした資料</h2>
+      <ul class="source-list">
+        <li><a href="https://www.env.go.jp/nature/choju/effort/effort12/kuma-habitat.pdf" target="_blank" rel="noopener">クマの生態（環境省）</a>｜冬眠の時期、秋の食べ物</li>
+        <li><a href="https://doi.org/10.14943/lowtemsci.81.173" target="_blank" rel="noopener">坪田敏男（2023）クマ類の冬眠：繁殖との関係（低温科学 81、北海道大学）</a>｜体温の下がり方が小さいこと、途中の目覚めがないこと</li>
+        <li><a href="https://www.rinya.maff.go.jp/tohoku/sidou/buna.html" target="_blank" rel="noopener">ブナの開花・結実調査（東北森林管理局）</a>｜令和5年（2023年）の岩手県の指数</li>
+        <li><a href="https://ds.data.jma.go.jp/cpd/longfcst/seasonal/202402/202402sTable.html" target="_blank" rel="noopener">2023年〜2024年の冬の地域平均気候表（気象庁）</a>｜東北の気温と降雪量</li>
+        <li><a href="https://www.nippon.com/ja/japan-data/h02777/" target="_blank" rel="noopener">冬眠明けのクマ出没、東北中心に早くも警戒水準（nippon.com、2026年）</a>｜花巻市と宮古市の事故</li>
+        <li><a href="https://www.newsweekjapan.jp/articles/-/19696" target="_blank" rel="noopener">冬ごもりを忘れたクマが来る（ニューズウィーク日本版、2025年11月10日）</a>｜「穴持たず」という言葉</li>
+        <li><a href="https://www.pref.iwate.jp/_res/projects/default_project/_page_/001/005/486/r8inosisisiteikanrichoujuuhokakutoujissikeikaku.pdf" target="_blank" rel="noopener">岩手県指定管理鳥獣捕獲等事業実施計画（イノシシ）（岩手県、令和8年度）</a>｜初めての捕獲、捕獲数、推定個体数</li>
+        <li><a href="https://iwate-u.repo.nii.ac.jp/record/9042/files/biuf-n45p73-80.pdf" target="_blank" rel="noopener">西千秋ほか（2014）盛岡市の都市近郊林に生息するニホンリスの食性（岩大演報 45）</a>｜高松公園のリスの食べ物</li>
+        <li><a href="https://doi.org/10.1098/rsbl.2010.1145" target="_blank" rel="noopener">Červený ほか（2011）Directional preference may enhance hunting accuracy in foraging foxes（Biology Letters）</a>｜キツネの狩りの方角と成功率</li>
+      </ul>
+
+      <div class="article-back">
+        <a class="btn btn-ghost" href="column.html">←「森遊びの、その先へ」一覧へ</a>
+      </div>
+
+    </article>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><svg><use href="#i-logo"/></svg><span>盛岡市都南つどいの森</span></div>
+        <p style="font-size:.86rem;color:color-mix(in srgb, var(--paper) 78%, transparent);max-width:36ch">自然豊かな敷地でキャンプやスポーツ、バーベキューを楽しめる体験型学習施設です。</p>
+      </div>
+      <div>
+        <h5>サイトマップ</h5>
+        <ul class="footer-map">
+          <li><a href="index.html">トップ</a></li>
+          <li class="fm-group"><span class="fm-head">ご利用案内</span><a href="facility.html#hajimete">はじめての方へ</a><a href="facility.html">施設案内</a><a href="price.html">料金・予約</a><a href="#access">アクセス</a></li>
+          <li class="fm-group"><span class="fm-head">イベント</span><a href="event.html#boshu">これから開催</a><a href="event.html#kaisai">開催報告</a></li>
+          <li class="fm-group"><span class="fm-head">読みもの</span><a href="torisetsu.html">森遊びの取説</a><a href="column.html">コラム</a><a href="column-kids.html">コラム（子ども版）</a><a href="akabayashi.html">あかばやし探検隊</a></li>
+          <li><a href="sitemap.html">すべてのページの一覧 →</a></li>
+        </ul>
+      </div>
+      <div id="access">
+        <h5>アクセス・お問い合わせ</h5>
+        <ul>
+          <li style="display:flex;gap:8px;align-items:flex-start"><svg style="width:15px;height:15px;flex:none;margin-top:3px"><use href="#i-pin"/></svg>〒020-0842<br>岩手県盛岡市湯沢1-88</li>
+          <li style="display:flex;gap:8px;align-items:center"><svg style="width:15px;height:15px;flex:none"><use href="#i-phone"/></svg>019-638-2270</li>
+          <li style="font-size:.82rem;color:color-mix(in srgb, var(--paper) 65%, transparent)">東北自動車道 盛岡南ICから車で10分・盛岡駅から車で30分・岩手飯岡駅から15分</li>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=%E7%9B%9B%E5%B2%A1%E5%B8%82%E6%B9%AF%E6%B2%A21-88" target="_blank" rel="noopener">Googleマップで見る →</a></li>
+          <li style="display:flex;gap:8px;align-items:center"><svg style="width:15px;height:15px;flex:none"><use href="#i-instagram"/></svg><a href="https://www.instagram.com/tonan_tudoinomori/" target="_blank" rel="noopener">公式インスタグラム @tonan_tudoinomori</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Copyright (C) （公財）盛岡市都南自治振興公社 All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+var navMain = document.getElementById('mainNav');
+var menuToggle = document.getElementById('menuToggle');
+menuToggle.addEventListener('click', function(){
+  var open = navMain.classList.toggle('open');
+  menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+</script>
+<script src="js/nav.js?v=20261211"></script>
+</body>
+</html>
