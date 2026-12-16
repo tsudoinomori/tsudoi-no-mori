@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="雪の上に残った足あとや食べあとの写真12枚から、どの動物が何をしたのかを当てるクイズです。リス、ノウサギ、フクロウ、キツネなどの見分け方がわかる、小学校高学年向けの子ども版コラム。">
+<title>雪の上の足あとクイズ（子ども版） | 森遊びの、その先へ | 盛岡市都南つどいの森</title>
+<link rel="stylesheet" href="css/style.css?v=20261213">
+<style>
+.fig-narrow{max-width:420px;margin-left:auto;margin-right:auto;}
+.article.kids p,.article.kids li{font-size:1.06rem;line-height:2;}
+.article.kids rt{font-size:.55em;}
+.chip-kids{background:var(--amber-500);color:var(--forest-900);}
+.howto{padding-left:1.4em;}
+.q-head{display:flex;gap:10px;align-items:baseline;margin-top:30px;color:var(--forest-900);}
+.article .fig-narrow{margin-left:auto;margin-right:auto;}
+.article.kids .q-head + figure,.article.kids .q-head + .ato-pair{margin-top:14px;}
+.article.kids .q-head{margin-top:52px;font-size:1.18rem;scroll-margin-top:90px;}
+.q-head span{flex:none;font-size:.8rem;background:var(--forest-700);color:#fff;border-radius:999px;padding:3px 12px;}
+.quiz{margin:8px 0 22px;border:2px dashed var(--forest-700);border-radius:12px;padding:10px 14px;}
+.quiz summary{cursor:pointer;font-weight:800;color:var(--forest-700);padding:6px 0;}
+.quiz p{margin:12px 0 0;}
+.quiz p.ato-ans{font-size:1.2rem;font-weight:800;line-height:1.7;color:var(--forest-900);background:#fff8e6;border-left:6px solid var(--amber-500);border-radius:8px;padding:10px 14px;}
+.quiz p.ato-warn{background:#fdeee8;border-radius:10px;padding:10px 14px;}
+.callout-box p{margin-top:12px;}
+.article .ato-animals{list-style:none;display:flex;flex-direction:row;flex-wrap:wrap;gap:8px;margin-top:10px;padding:0;}
+.article.kids .ato-animals li{background:#fff;border:2px solid var(--amber-500);border-radius:999px;padding:3px 14px;font-weight:700;line-height:1.7;color:var(--forest-900);}
+.ato-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start;}
+.ato-pair figcaption{text-align:center;font-weight:700;}
+@media (max-width:560px){.ato-pair{grid-template-columns:minmax(0,1fr);}}
+.ato-fig{display:block;width:100%;max-width:420px;height:auto;margin:14px auto 0;border-radius:14px;border:1px solid var(--line);}
+/* 印の色は全部の図でそろえる：つばさ=紫、後ろ足=だいだい、前足=青、通ったあと=緑 */
+.ato-fig ellipse,.ato-fig path{fill:none;stroke-width:8;stroke-linecap:round;}
+.ato-fig ellipse.s{stroke-width:3.4;}
+.ato-fig text{font-size:40px;font-weight:800;stroke:#fff;stroke-width:9;stroke-linejoin:round;paint-order:stroke;}
+.ato-fig text.s{font-size:21px;stroke-width:5;}
+.m-wing{stroke:#7A2E9E;} .t-wing{fill:#7A2E9E;}
+.m-back{stroke:#D2500F;} .t-back{fill:#B8430A;}
+.m-front{stroke:#1668B8;} .t-front{fill:#1668B8;}
+.ato-fig .m-trail{stroke:#1F7A3A;stroke-dasharray:2 20;stroke-width:11;} .t-trail{fill:#1F7A3A;}
+.ato-table{width:100%;min-width:0;border-collapse:collapse;background:#fff;}
+.ato-table th,.ato-table td{white-space:normal;padding:10px 12px;text-align:left;line-height:1.8;border-bottom:1px solid var(--line);}
+.ato-table th{background:var(--paper-2);color:var(--forest-900);}
+.ato-table td:last-child{white-space:nowrap;font-weight:800;color:var(--forest-700);}
+.ato-table tr:last-child td{border-bottom:0;}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4c0 1-1 2-2 2C10 21 3 14 3 6c0-1 1-2 2-2z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-7.2 7-12a7 7 0 0 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.4"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-blog" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="M14.5 6.5l3 3"/></symbol>
+<symbol id="i-logo" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="var(--amber-500)"/><path d="M20 8 13 21h5l-6 9h8v6h4v-6h8l-6-9h5z" fill="var(--forest-900)"/></symbol>
+</defs>
+</svg>
+
+<div class="sns-bar">
+  <div class="sns-bar-inner">
+    <a class="sns-link" href="https://www.instagram.com/tonan_tudoinomori/" target="_blank" rel="noopener" aria-label="つどいの森の公式インスタグラム（別タブで開きます）"><svg aria-hidden="true"><use href="#i-instagram"/></svg><span>公式インスタグラム</span></a>
+    <a class="sns-link" href="https://tsudoinomori.hatenablog.com/" target="_blank" rel="noopener" aria-label="つどいの森のはてなブログ（別タブで開きます）"><svg aria-hidden="true"><use href="#i-blog"/></svg><span>はてなブログ</span></a>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="header-row">
+    <a class="brand" href="index.html">
+      <svg><use href="#i-logo"/></svg>
+      <span class="brand-text"><span class="main">都南つどいの森</span><span class="sub">MORIOKA TSUDOI NO MORI</span></span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="メインメニュー">
+      <a class="nav-btn" href="index.html">トップ</a>
+      <div class="nav-group">
+        <button class="nav-btn nav-head" type="button" aria-expanded="false">ご利用案内</button>
+        <div class="nav-sub">
+          <a href="facility.html#hajimete">はじめての方へ</a>
+          <a href="facility.html">施設案内</a>
+          <a href="price.html">料金・予約</a>
+          <a href="#access">アクセス</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-btn nav-head" type="button" aria-expanded="false">イベント</button>
+        <div class="nav-sub">
+          <a href="event.html#boshu">これから開催</a>
+          <a href="event.html#kaisai">開催報告</a>
+        </div>
+      </div>
+      <div class="nav-group is-current">
+        <button class="nav-btn nav-head" type="button" aria-expanded="false">読みもの</button>
+        <div class="nav-sub">
+          <a href="torisetsu.html">森遊びの取説</a>
+          <a href="column.html">コラム</a>
+          <a class="nav-child" href="column-kids.html">子ども版</a>
+          <a href="akabayashi.html">あかばやし探検隊</a>
+        </div>
+      </div>
+    </nav>
+    <div class="header-actions">
+      <a class="tel-pill" href="tel:0196382270" aria-label="電話でお問い合わせ 019-638-2270"><svg><use href="#i-phone"/></svg><span class="label">電話で予約</span><span class="num">019-638-2270</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="メニューを開く" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<div class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow on-dark"><span class="dot"></span>FOREST PLAY COLUMN</span>
+    <h1>雪の上の足あとクイズ</h1>
+    <p class="page-subtitle">— だれが、何をしたあとでしょう（子ども版）</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <article class="article kids">
+      <p class="byline"><span class="chip">生きもの</span><span class="chip chip-kids">子ども版</span><span>出題：川村晃寛（カメさん）</span></p>
+
+      <p class="lead">雪がつもった森を歩くと、動物に会わなくても、足あとや食べあとがたくさん見つかります。それをたどって、どの動物が何をしていたのかを考える遊びを「<strong>アニマルトラッキング</strong>」といいます。このページには、雪の上で見つけた12<ruby>枚<rt>まい</rt></ruby>の写真があります。写真をよく見て、だれが、何をしたあとなのかを当ててください。</p>
+
+      <div class="callout-box">
+        <h3>クイズの遊び方</h3>
+        <ol class="howto">
+          <li>写真をよく見ます。写真をおすと、大きくなります。</li>
+          <li>ヒントを読んで、答えを決めます。</li>
+          <li>「答えを見る」をおします。</li>
+        </ol>
+        <p>出てくるのは、次の8つの動物です。何回も出てくる動物もいます。</p>
+        <ul class="ato-animals">
+          <li>イタチ</li><li>イノシシ</li><li>キツネ</li><li>タヌキ</li><li>ツキノワグマ</li><li>ノウサギ</li><li>フクロウ</li><li>リス</li>
+        </ul>
+      </div>
+
+      <h2>さっそく、やってみよう</h2>
+
+      <h3 class="q-head" id="q1"><span>問題 1</span>きれいに半分になった、木の実のから</h3>
+      <figure>
+        <a href="img/column/ashiato-01.jpg" target="_blank" rel="noopener"><img src="img/column/ashiato-01.jpg" alt="木の根もとの雪の上に、半分に割れた丸い木の実のからが、いくつも落ちている" width="1400" height="1050"></a>
+      </figure>
+      <p><strong>ヒント</strong>　これは、オニグルミという木の実のからです。とてもかたいのに、つなぎ目のところで、きれいに2つに<ruby>割<rt>わ</rt></ruby>れています。</p>
+      <details class="quiz">
+        <summary>答えを見る</summary>
+        <p class="ato-ans">ニホンリスが、かくしておいたオニグルミを取り出して食べた</p>
+        <p>リスは秋のうちに、木の実をあちこちにかくしておきます。これを「<ruby>貯食<rt>ちょしょく</rt></ruby>」といいます。食べ物が少ない冬になると、それを取り出して食べるのです。</p>
+        <p>リスは、からのつなぎ目を前歯でけずって、2つに<ruby>割<rt>わ</rt></ruby>ります。ネズミがクルミを食べたときは、からの横に丸いあながあきます。からを見れば、どちらが食べたのかがわかります。</p>
+      </details>
+
+      <h3 class="q-head" id="q2"><span>問題 2</span>とちゅうで消えた足あと</h3>
+      <figure>
+        <a href="img/column/ashiato-02.jpg" target="_blank" rel="noopener"><img src="img/column/ashiato-02.jpg" alt="雪の上を下から続いてきた足あとが真ん中で終わり、その右上に、すじが何本もならんだもようが2つある" width="1400" height="1050" loading="lazy"></a>
+      </figure>
+      <p><strong>ヒント</strong>　下から続いてきた足あとが、真ん中あたりで終わっています。右上には、すじがならんだもようがあります。出てくる動物は、2種類です。</p>
+      <details class="quiz">
+        <summary>答えを見る</summary>
+        <p class="ato-ans">フクロウが、イタチをつかまえた</p>
+        <svg class="ato-fig" viewBox="330 190 820 860" role="img" aria-label="問題2の写真に印をつけた図。下から続くイタチの足あとと、右上のフクロウのつばさのあと">
+          <image href="img/column/ashiato-02.jpg" x="0" y="0" width="1400" height="1050"/>
+          <path class="m-trail" d="M760 1035 C690 930 600 850 590 770 S500 660 470 640"/>
+          <ellipse class="m-wing" cx="1035" cy="297" rx="92" ry="66"/>
+          <ellipse class="m-wing" cx="905" cy="490" rx="140" ry="106" transform="rotate(-28 905 490)"/>
+          <text class="t-trail" x="350" y="880">イタチの</text><text class="t-trail" x="350" y="930">足あと</text>
+          <text class="t-wing" x="620" y="290">フクロウの</text><text class="t-wing" x="620" y="340">つばさ</text>
+        </svg>
+        <p>下から続いているのがイタチの足あとで、右上のすじは、フクロウのつばさが雪に当たったあとです。イタチの足あとは、つばさのあとのそばで終わっていて、その先にはありません。ここでつかまって、空へ運ばれたのでしょう。</p>
+      </details>
+
+      <h3 class="q-head" id="q3"><span>問題 3</span>雪にあいた、大きなあな</h3>
+      <figure class="fig-narrow">
+        <a href="img/column/ashiato-03.jpg" target="_blank" rel="noopener"><img src="img/column/ashiato-03.jpg" alt="マツの葉が散らばる雪の上に、大きくて深いあなのような足あとが、奥へ続いている" width="788" height="1400" loading="lazy"></a>
+      </figure>
+      <p><strong>ヒント</strong>　体の大きな動物です。冬のあいだは、木のうろ（<ruby>幹<rt>みき</rt></ruby>にできたあな）や土のあなの中で、ねむってすごします。</p>
+      <details class="quiz">
+        <summary>答えを見る</summary>
+        <p class="ato-ans">冬みんから目をさましたツキノワグマが、さまよい歩いた</p>
+        <p>ツキノワグマは、冬になると何も食べずに冬みんします。この足あとは、冬みんから目をさましたクマが、雪の森を歩き回ったものです。まわりに落ちているマツの葉とくらべると、足の大きさがわかります。</p>
+        <p class="ato-warn"><strong>森でクマの足あとを見つけたら、先へ進んではいけません。</strong>近くにクマがいるかもしれません。あとをたどらず、来た道をしずかにもどって、大人に知らせましょう。</p>
+      </details>
+
+      <h3 class="q-head" id="q4"><span>問題 4・5</span>みぞの先にある、しまもよう</h3>
+      <div class="ato-pair">
+        <figure>
+          <a href="img/column/ashiato-04.jpg" target="_blank" rel="noopener"><img src="img/column/ashiato-04.jpg" alt="雪の上の細いみぞが右上へのび、その先に、すじがならんだしまもようが2つある" width="480" height="640" loading="lazy"></a>
+          <figcaption>問題 4</figcaption>
+        </figure>
+        <figure>
+          <a href="img/column/ashiato-05.jpg" target="_blank" rel="noopener"><img src="img/column/ashiato-05.jpg" alt="雪の上の細いみぞが手前にのびてとぎれ、その右下に、すじが5本ほどならんだもようがある" width="640" height="640" loading="lazy"></a>
+          <figcaption>問題 5</figcaption>
+        </figure>
+      </div>
+      <p><strong>ヒント</strong>　2<ruby>枚<rt>まい</rt></ruby>とも、同じ動物のしわざです。問題 2 のもようと見くらべてみましょう。</p>
+      <details class="quiz">
+        <summary>答えを見る</summary>
+        <p class="ato-ans">フクロウが、何か小さな動物をつかまえた</p>
+        <div class="ato-pair">
+          <svg class="ato-fig" viewBox="80 130 330 250" role="img" aria-label="問題4の写真に印をつけた図。みぞの先に、つばさのあとが2つある">
+            <image href="img/column/ashiato-04.jpg" x="0" y="0" width="480" height="640"/>
+            <ellipse class="m-wing s" cx="283" cy="223" rx="58" ry="32" transform="rotate(-42 283 223)"/>
+            <ellipse class="m-wing s" cx="348" cy="187" rx="40" ry="21" transform="rotate(-55 348 187)"/>
+            <text class="t-wing s" x="292" y="290">つばさ</text>
+          </svg>
+          <svg class="ato-fig" viewBox="170 130 330 330" role="img" aria-label="問題5の写真に印をつけた図。みぞの右下に、つばさのあとがある">
+            <image href="img/column/ashiato-05.jpg" x="0" y="0" width="640" height="640"/>
+            <ellipse class="m-wing s" cx="400" cy="408" rx="50" ry="40"/>
+            <text class="t-wing s" x="372" y="352">つばさ</text>
+          </svg>
+        </div>
+        <p>しまもように見えるのは、つばさの羽が1本ずつ雪に当たったあとです。フクロウの羽はやわらかく、飛ぶときに、ほとんど音がしません。えものは、すぐそばに来るまで気がつかないのです。</p>
+        <p>何をつかまえたのかは、写真だけではわかりません。みなさんは、何だと思いますか。</p>
+      </details>
+
+      <h3 class="q-head" id="q6"><span>問題 6</span>林の中の、細い道</h3>
+      <figure class="fig-narrow">
+        <a href="img/column/ashiato-06.jpg" target="_blank" rel="noopener"><img src="img/column/ashiato-06.jpg" alt="雪の上に、左右にずれてならんだ足あとが、1本の細い道のようにつながって奥へ続いている" width="1050" height="1400" loading="lazy"></a>
+      </figure>
+      <p><strong>ヒント</strong>　イヌのなかまです。目のまわりが黒く、足は短めです。森だけでなく、人の家の近くにもくらしています。</p>
+      <details class="quiz">
+        <summary>答えを見る</summary>
+        <p class="ato-ans">ホンドタヌキが歩いた</p>
+        <p>左の足と右の足を、かわりばんこに出して歩いたので、足あとが少しずつ左右にずれています。タヌキは足が短いので、やわらかい雪では足やおなかが雪をこすって、足あとがつながり、細い道のようになります。</p>
+        <p>ホンドタヌキは、本州、四国、九州にすんでいるタヌキです。</p>
+      </details>
+
+      <h3 class="q-head" id="q7"><span>問題 7</span>雪をおし分けた、深いみぞ</h3>
+      <figure class="fig-narrow">
+        <a href="img/column/ashiato-07.jpg" target="_blank" rel="noopener"><img src="img/column/ashiato-07.jpg" alt="木のあいだをぬって、雪を深くおし分けたみぞが、手前から奥まで長く続いている" width="1050" height="1400" loading="lazy"></a>
+      </figure>
+      <p><strong>ヒント</strong>　体が重くて、足の短い動物です。鼻で土をほり返して、食べ物をさがします。</p>
+      <details class="quiz">
+        <summary>答えを見る</summary>
+        <p class="ato-ans">イノシシが、エサをさがして出歩いた</p>
+        <p>イノシシは体が重いので、雪に深くしずみます。足も短いので、おなかで雪をおし分けながら進むことになり、通ったあとが深いみぞになります。問題 6 のタヌキの道と、見くらべてみましょう。</p>
+      </details>
+
+      <h3 class="q-head" id="q8"><span>問題 8</span>どっちへ進んだ？</h3>
+      <figure class="fig-narrow">
+        <a href="img/column/ashiato-08.jpg" target="_blank" rel="noopener"><img src="img/column/ashiato-08.jpg" alt="雪の上に、大きなあと2つと小さなあと2つの組が、手前と奥に1組ずつある" width="1050" height="1400" loading="lazy"></a>
+      </figure>
+      <p><strong>ヒント</strong>　大きなあと2つと、小さなあと2つで、1組です。この動物は、写真の手前と<ruby>奥<rt>おく</rt></ruby>の、どちらへ進んだのでしょう。そこまで当てられたら、名人です。</p>
+      <details class="quiz">
+        <summary>答えを見る</summary>
+        <p class="ato-ans">ノウサギが、<ruby>奥<rt>おく</rt></ruby>のほうへ歩いた</p>
+        <svg class="ato-fig" viewBox="330 660 330 290" role="img" aria-label="問題8の足あとを大きくした図。上の大きな2つが後ろ足、下に縦にならぶ小さな2つが前足">
+          <image href="img/column/ashiato-08.jpg" x="0" y="0" width="1050" height="1400"/>
+          <ellipse class="m-back s" cx="468" cy="765" rx="32" ry="38"/>
+          <ellipse class="m-back s" cx="544" cy="773" rx="36" ry="42"/>
+          <ellipse class="m-front s" cx="481" cy="822" rx="17" ry="19"/>
+          <ellipse class="m-front s" cx="492" cy="866" rx="28" ry="25"/>
+          <text class="t-back s" x="560" y="722">後ろ足</text>
+          <text class="t-front s" x="370" y="872">前足</text>
+        </svg>
+        <p>ノウサギは、はねて進みます。まず前足を、<ruby>縦<rt>たて</rt></ruby>に1つずつつきます。次に、大きな後ろ足が前足を追いこして、その前に着きます。だから、<strong>大きな後ろ足のあとがあるほうが、進んだ向き</strong>です。</p>
+      </details>
+
+      <h3 class="q-head" id="q9"><span>問題 9</span>足が2本しかない？</h3>
+      <figure class="fig-narrow">
+        <a href="img/column/ashiato-09.jpg" target="_blank" rel="noopener"><img src="img/column/ashiato-09.jpg" alt="雪の上に、2つずつくっついてならんだ大きなあなが、手前から右奥へ続いている" width="1050" height="1400" loading="lazy"></a>
+      </figure>
+      <p><strong>ヒント</strong>　あなが2つずつ、横にならんで続いています。でも、足は4本あるはずです。のこりの2本は、どこへ行ったのでしょう。じつは、もう出てきた動物です。</p>
+      <details class="quiz">
+        <summary>答えを見る</summary>
+        <p class="ato-ans">ノウサギが、前足のあとに後ろ足を重ねて歩いた</p>
+        <svg class="ato-fig" viewBox="380 90 430 910" role="img" aria-label="問題9の写真に印をつけた図。2つずつならんだあなが、4か所続いている">
+          <image href="img/column/ashiato-09.jpg" x="0" y="0" width="1050" height="1400"/>
+          <ellipse class="m-back" cx="526" cy="908" rx="122" ry="72"/>
+          <ellipse class="m-back" cx="630" cy="552" rx="84" ry="52"/>
+          <ellipse class="m-back" cx="697" cy="305" rx="74" ry="50"/>
+          <ellipse class="m-back" cx="736" cy="139" rx="58" ry="42"/>
+          <text class="t-back" x="395" y="740">前足と後ろ足が</text><text class="t-back" x="395" y="785">重なっている</text>
+        </svg>
+        <p>前足をついたところに、後ろ足がぴったり重なったので、4本の足のあとが2つに見えます。問題 8 と同じノウサギでも、歩き方がちがうと、足あとの形も変わるのです。</p>
+      </details>
+
+      <h3 class="q-head" id="q10"><span>問題 10</span>ばらばらの松ぼっくり</h3>
+      <figure>
+        <a href="img/column/ashiato-10.jpg" target="_blank" rel="noopener"><img src="img/column/ashiato-10.jpg" alt="雪の上に、松ぼっくりのうろこがたくさん散らばり、真ん中に細いしんが残っている" width="1400" height="1050" loading="lazy"></a>
+      </figure>
+      <p><strong>ヒント</strong>　ちらばっているのは、松ぼっくりのうろこです。真ん中には、細いしんも残っています。これも、もう出てきた動物です。</p>
+      <details class="quiz">
+        <summary>答えを見る</summary>
+        <p class="ato-ans">リスが、雪の上で松ぼっくりを食べた</p>
+        <p>食べたのは、うろこではなく、うろこの内がわにかくれている小さな種です。リスはうろこを1<ruby>枚<rt>まい</rt></ruby>ずつかじり取って、中の種を食べていきます。最後に残ったしんは、形がエビフライにそっくりなので、「森のエビフライ」とよばれています。</p>
+      </details>
+
+      <h3 class="q-head" id="q11"><span>問題 11</span>小さな足あとが4つ</h3>
+      <figure class="fig-narrow">
+        <a href="img/column/ashiato-11.jpg" target="_blank" rel="noopener"><img src="img/column/ashiato-11.jpg" alt="まっさらな雪の上に、小さな足あとが4つだけついている" width="1092" height="1092" loading="lazy"></a>
+      </figure>
+      <p><strong>ヒント</strong>　4つで1組なのは、問題 8 のノウサギと同じです。でも、前足のならび方がちがいます。</p>
+      <details class="quiz">
+        <summary>答えを見る</summary>
+        <p class="ato-ans">リスが歩いた</p>
+        <svg class="ato-fig" viewBox="350 150 530 520" role="img" aria-label="問題11の足あとを大きくした図。右上の2つが後ろ足、左下に横にならぶ2つが前足">
+          <image href="img/column/ashiato-11.jpg" x="0" y="0" width="1092" height="1092"/>
+          <ellipse class="m-back" cx="575" cy="282" rx="56" ry="84" transform="rotate(18 575 282)"/>
+          <ellipse class="m-back" cx="738" cy="428" rx="74" ry="76"/>
+          <ellipse class="m-front" cx="475" cy="507" rx="46" ry="70" transform="rotate(16 475 507)"/>
+          <ellipse class="m-front" cx="576" cy="560" rx="42" ry="68" transform="rotate(8 576 560)"/>
+          <text class="t-back" x="670" y="300">後ろ足</text>
+          <text class="t-front" x="640" y="620">前足</text>
+        </svg>
+        <p>リスもノウサギと同じように、後ろ足が前足を追いこして、ぴょんぴょんとはねて進みます。この写真では、右上へ進みました。</p>
+        <p>ちがうのは、前足のならび方です。<strong>ノウサギの前足は<ruby>縦<rt>たて</rt></ruby>に、リスの前足は横に</strong>ならびます。</p>
+      </details>
+
+      <h3 class="q-head" id="q12"><span>問題 12</span>ほり出された土</h3>
+      <figure class="fig-narrow">
+        <a href="img/column/ashiato-12.jpg" target="_blank" rel="noopener"><img src="img/column/ashiato-12.jpg" alt="雪がほられて、下の黒い土と落ち葉が、雪の上にかき出されている" width="640" height="640" loading="lazy"></a>
+      </figure>
+      <p><strong>ヒント</strong>　耳がとてもよい動物です。雪の下で動くえものの、小さな音を聞き取ります。</p>
+      <details class="quiz">
+        <summary>答えを見る</summary>
+        <p class="ato-ans">キツネが、雪の下にいるネズミをつかまえた</p>
+        <p>雪の下は、外ほど寒くなりません。ネズミは、雪と地面のあいだに通り道を作って、冬も動き回っています。キツネはその音を聞いて、ここだと決めたところをほり、ネズミをつかまえます。</p>
+      </details>
+
+      <h2>見分け方のまとめ</h2>
+      <div class="table-wrap">
+        <table class="ato-table">
+          <thead><tr><th>見つけたもの</th><th>だれ？</th></tr></thead>
+          <tbody>
+            <tr><td>クルミのからが、きれいに半分</td><td>リス</td></tr>
+            <tr><td>松ぼっくりのしんと、ばらばらのうろこ</td><td>リス</td></tr>
+            <tr><td>4つで1組の足あと。小さな前足が<ruby>縦<rt>たて</rt></ruby>にならぶ</td><td>ノウサギ</td></tr>
+            <tr><td>4つで1組の足あと。小さな前足が横にならぶ</td><td>リス</td></tr>
+            <tr><td>足あとがつながった、細い道</td><td>タヌキ</td></tr>
+            <tr><td>雪をおし分けた、深いみぞ</td><td>イノシシ</td></tr>
+            <tr><td>足あとが消えたところに、羽のすじ</td><td>フクロウ</td></tr>
+            <tr><td>雪の下から、土がほり出されている</td><td>キツネ</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>このクイズの答えは、カメさんが、雪の上に残ったあとから<ruby>推理<rt>すいり</rt></ruby>したものです。雪がとけたり、新しい雪がつもったりすると、足あとの形は変わります。「ほかの動物かもしれない」と思ったら、どうしてそう思ったのかを、おうちの人に話してみてください。それも、りっぱなアニマルトラッキングです。</p>
+
+      <div class="callout-box">
+        <h3>雪の森で足あとをさがすときの、4つの約束</h3>
+        <ul>
+          <li><strong>かならず、大人といっしょに歩きます。</strong></li>
+          <li><strong>クマの足あとを見つけたら、すぐに引き返して、大人に知らせます。</strong></li>
+          <li>食べのこしや、ふんには、手でさわりません。</li>
+          <li>足あとの横に手ぶくろを置いて写真をとると、あとで大きさがわかります。動物を追いかけるのは、やめましょう。</li>
+        </ul>
+      </div>
+
+      <h2>本物を見に行こう</h2>
+      <p>つどいの森では、2027年1月31日(日)の10時から12時まで、「スノーシューでアニマルトラッキング」を行います。スノーシューという、雪にしずみにくい道具をくつにつけて、森の中の足あとをさがしに行きます。申しこみは1月10日(日)の朝9時からです。くわしいことは、おうちの人といっしょに<a href="event.html#ev-0131">イベント情報</a>を見てください。</p>
+
+      <div class="article-back">
+        <a class="btn btn-ghost" href="column-kids.html">← 子ども版コラムの一覧へ</a>
+      </div>
+
+    </article>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><svg><use href="#i-logo"/></svg><span>盛岡市都南つどいの森</span></div>
+        <p style="font-size:.86rem;color:color-mix(in srgb, var(--paper) 78%, transparent);max-width:36ch">自然豊かな敷地でキャンプやスポーツ、バーベキューを楽しめる体験型学習施設です。</p>
+      </div>
+      <div>
+        <h5>サイトマップ</h5>
+        <ul class="footer-map">
+          <li><a href="index.html">トップ</a></li>
+          <li class="fm-group"><span class="fm-head">ご利用案内</span><a href="facility.html#hajimete">はじめての方へ</a><a href="facility.html">施設案内</a><a href="price.html">料金・予約</a><a href="#access">アクセス</a></li>
+          <li class="fm-group"><span class="fm-head">イベント</span><a href="event.html#boshu">これから開催</a><a href="event.html#kaisai">開催報告</a></li>
+          <li class="fm-group"><span class="fm-head">読みもの</span><a href="torisetsu.html">森遊びの取説</a><a href="column.html">コラム</a><a href="column-kids.html">コラム（子ども版）</a><a href="akabayashi.html">あかばやし探検隊</a></li>
+          <li><a href="sitemap.html">すべてのページの一覧 →</a></li>
+        </ul>
+      </div>
+      <div id="access">
+        <h5>アクセス・お問い合わせ</h5>
+        <ul>
+          <li style="display:flex;gap:8px;align-items:flex-start"><svg style="width:15px;height:15px;flex:none;margin-top:3px"><use href="#i-pin"/></svg>〒020-0842<br>岩手県盛岡市湯沢1-88</li>
+          <li style="display:flex;gap:8px;align-items:center"><svg style="width:15px;height:15px;flex:none"><use href="#i-phone"/></svg>019-638-2270</li>
+          <li style="font-size:.82rem;color:color-mix(in srgb, var(--paper) 65%, transparent)">東北自動車道 盛岡南ICから車で10分・盛岡駅から車で30分・岩手飯岡駅から15分</li>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=%E7%9B%9B%E5%B2%A1%E5%B8%82%E6%B9%AF%E6%B2%A21-88" target="_blank" rel="noopener">Googleマップで見る →</a></li>
+          <li style="display:flex;gap:8px;align-items:center"><svg style="width:15px;height:15px;flex:none"><use href="#i-instagram"/></svg><a href="https://www.instagram.com/tonan_tudoinomori/" target="_blank" rel="noopener">公式インスタグラム @tonan_tudoinomori</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Copyright (C) （公財）盛岡市都南自治振興公社 All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+var navMain = document.getElementById('mainNav');
+var menuToggle = document.getElementById('menuToggle');
+menuToggle.addEventListener('click', function(){
+  var open = navMain.classList.toggle('open');
+  menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+</script>
+<script src="js/nav.js?v=20261211"></script>
+</body>
+</html>
