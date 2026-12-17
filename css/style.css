@@ -554,6 +554,22 @@ tbody tr:hover{background:color-mix(in srgb, var(--paper-2) 60%, transparent);}
 }
 .lightbox .lb-caption a{color:var(--amber-500);font-weight:700;}
 
+/* アクセスの案内図（トップのフッター）：小さな地図と、押したときの拡大表示 */
+.access-map{display:inline-block;width:240px;max-width:100%;}
+.access-map img{display:block;width:100%;height:auto;background:#fff;border-radius:8px;transition:transform .15s ease;}
+.access-map:hover img{transform:translateY(-2px);}
+.access-map span{display:block;margin-top:5px;font-size:.82rem;text-decoration:underline;text-underline-offset:3px;}
+.access-lightbox .al-scroll{display:flex;justify-content:center;max-width:100%;}
+.access-lightbox img{width:auto;height:auto;background:#fff;}
+.access-lightbox .lb-caption{display:none;}
+/* スマホの縦向きでは、文字が読める大きさのまま、左右に動かして見る */
+@media (max-width:760px) and (orientation:portrait){
+  .access-lightbox{padding:20px 0;}
+  .access-lightbox .al-scroll{display:block;width:100%;overflow-x:auto;overscroll-behavior:contain;}
+  .access-lightbox img{max-width:none;max-height:none;height:62vh;border-radius:0;}
+  .access-lightbox .lb-caption{display:block;}
+}
+
 /* download card */
 .dl-card{
   display:flex;flex-wrap:wrap;align-items:center;gap:16px;

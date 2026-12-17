@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <meta name="description" content="盛岡市都南つどいの森は、キャンプ・テニス・グラウンドゴルフ・バーベキュー・木工体験が楽しめる自然体験型の森林公園です。お花見の春から紅葉の秋まで、家族で四季を遊びつくせます。">
 <title>盛岡市都南つどいの森</title>
-<link rel="stylesheet" href="css/style.css?v=20261213">
+<link rel="stylesheet" href="css/style.css?v=20261217">
 </head>
 <!-- 冬期間の仕様（2026年12月〜）：class="winter" で配色を冬の紺にし、定点観測の写真を大きく、
      施設案内・料金・予約のカードを小さくする（css/style.css の「冬期間の仕様」）。
@@ -570,15 +570,16 @@
     </div>
     <!-- 新しい順に5件まで。6件目以降は下の「過去の更新情報」へ移す -->
     <div class="update-list">
+      <div class="update-item"><time>2026.12.17</time><span>アクセス欄に案内図を追加（押すと大きく表示）</span></div>
       <div class="update-item"><time>2026.12.16</time><span>コラム「雪の上の、足あとを読む」と、子ども版「雪の上の足あとクイズ」を掲載</span></div>
       <div class="update-item"><time>2026.12.15</time><span>定点写真を5か所で更新（アクセス路を追加）。1月の4つのイベントの募集を掲載</span></div>
       <div class="update-item"><time>2026.12.13</time><span>コラムの子ども版「葉っぱの金継ぎを作ろう」を掲載</span></div>
       <div class="update-item"><time>2026.12.12</time><span>定点写真を2か所で更新。「絵手紙の描き方」の開催報告と作品集を掲載</span></div>
-      <div class="update-item"><time>2026.12.11</time><span>メニューとサイトマップを整理、アクセスの入口を追加。コラムの子ども版3本を掲載</span></div>
     </div>
     <details class="update-archive">
       <summary>過去の更新情報</summary>
       <div class="update-list">
+        <div class="update-item"><time>2026.12.11</time><span>メニューとサイトマップを整理、アクセスの入口を追加。コラムの子ども版3本を掲載</span></div>
         <div class="update-item"><time>2026.12.10</time><span>定点写真を4か所で更新。トップに季節のトピック写真を追加。項目を開閉式に</span></div>
         <div class="update-item"><time>2026.12.9</time><span>コラム「自然界に潜む、フィボナッチ数列」を掲載。トップページを整理</span></div>
         <div class="update-item"><time>2026.12.5</time><span>あかばやし探検隊のページを新設。定点写真と1月の予告を追加</span></div>
@@ -645,6 +646,13 @@
           <li style="display:flex;gap:8px;align-items:flex-start"><svg style="width:15px;height:15px;flex:none;margin-top:3px"><use href="#i-phone"/></svg><span><a href="tel:0196382270">019-638-2270</a><br><span style="font-size:.82rem;color:color-mix(in srgb, var(--paper) 65%, transparent)">キャンプ場、バーベキューハウスなど施設全般について</span></span></li>
           <li style="display:flex;gap:8px;align-items:flex-start"><svg style="width:15px;height:15px;flex:none;margin-top:3px"><use href="#i-phone"/></svg><span><a href="tel:0196370877">019-637-0877</a><br><span style="font-size:.82rem;color:color-mix(in srgb, var(--paper) 65%, transparent)">本サイトおよび管理部門へのご用事</span></span></li>
           <li style="font-size:.82rem;color:color-mix(in srgb, var(--paper) 65%, transparent)">東北自動車道 盛岡南ICから車で10分<br>盛岡駅から車で30分・岩手飯岡駅から15分</li>
+          <li>
+            <!-- 案内図：押すと大きく表示する（下の「アクセスの案内図」の処理）。JavaScript が動かないときは画像がそのまま開く -->
+            <a class="access-map" id="accessMap" href="img/map/access-map.jpg" target="_blank" rel="noopener" aria-haspopup="dialog">
+              <img src="img/map/access-map-thumb.jpg" alt="都南つどいの森への案内図。盛岡南ICから県道13号と羽場小学校のそばの信号を通り、つどいの森まで、車の道すじを赤い線で示している" width="480" height="275" loading="lazy">
+              <span>案内図を大きく見る</span>
+            </a>
+          </li>
           <li><a href="https://www.google.com/maps/search/?api=1&query=%E7%9B%9B%E5%B2%A1%E5%B8%82%E6%B9%AF%E6%B2%A21-88" target="_blank" rel="noopener">Googleマップで見る →</a></li>
           <li style="display:flex;gap:8px;align-items:center"><svg style="width:15px;height:15px;flex:none"><use href="#i-instagram"/></svg><a href="https://www.instagram.com/tonan_tudoinomori/" target="_blank" rel="noopener">公式インスタグラム @tonan_tudoinomori</a></li>
         </ul>
@@ -658,6 +666,13 @@
     </div>
   </div>
 </footer>
+
+<!-- アクセスの案内図の拡大表示 -->
+<div class="lightbox access-lightbox" id="accessLightbox" hidden role="dialog" aria-modal="true" aria-label="都南つどいの森への案内図">
+  <div class="al-scroll"><img id="accessLightboxImg" alt="都南つどいの森への案内図。盛岡南ICから県道13号と羽場小学校のそばの信号を通り、つどいの森まで、車の道すじを赤い線で示している" width="2000" height="1145"></div>
+  <button class="lb-close" id="accessLightboxClose" type="button" aria-label="閉じる">✕</button>
+  <p class="lb-caption">地図を指で左右に動かすと、全体を見られます</p>
+</div>
 
 <script>
 var navMain = document.getElementById('mainNav');
@@ -676,6 +691,35 @@ menuToggle.addEventListener('click', function(){
     var open = note.classList.toggle('is-clamped') === false;
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     btn.textContent = open ? '閉じる' : '続きを読む';
+  });
+})();
+
+/* アクセスの案内図：小さな地図を押すと、画面いっぱいに大きく出す。✕・地図の外・Esc キーで閉じる */
+(function(){
+  var link = document.getElementById('accessMap');
+  var box = document.getElementById('accessLightbox');
+  var img = document.getElementById('accessLightboxImg');
+  var close = document.getElementById('accessLightboxClose');
+  if (!link || !box) return;
+  function hide(){
+    box.hidden = true;
+    document.body.style.overflow = '';
+    link.focus({preventScroll: true});
+  }
+  link.addEventListener('click', function(e){
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;   /* 別のタブで開く操作は、そのまま通す */
+    e.preventDefault();
+    if (!img.getAttribute('src')) img.src = link.getAttribute('href');   /* 大きな画像は、押されてから読み込む */
+    box.hidden = false;
+    document.body.style.overflow = 'hidden';
+    close.focus();
+  });
+  close.addEventListener('click', hide);
+  box.addEventListener('click', function(e){ if (e.target !== img && e.target !== close) hide(); });
+  document.addEventListener('keydown', function(e){
+    if (box.hidden) return;
+    if (e.key === 'Escape') hide();
+    if (e.key === 'Tab') { e.preventDefault(); close.focus(); }
   });
 })();
 
