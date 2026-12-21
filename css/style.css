@@ -1285,3 +1285,17 @@ section[data-fold].is-folded .section-head{margin-bottom:0;}
   .top-illust{border-radius:12px;}
 }
 @media (max-width:520px){.top-illust-wrap{padding-left:12px;padding-right:12px;}}
+
+/* ============ つどいの森 鳥瞰図（2026-12-21）：施設の絵と名前を押すと紹介ページへ ============ */
+.bz-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-bottom:10px;}
+.bz-title{font-size:1.25rem;color:var(--paper);margin:0;}
+.bz-note{margin:0;font-size:.86rem;color:color-mix(in srgb, var(--paper) 80%, transparent);}
+.bz-map{position:relative;}
+.bz-spot{position:absolute;display:block;border-radius:10px;outline:2px solid transparent;transition:background-color .15s ease, outline-color .15s ease;}
+.bz-spot:hover,.bz-spot:focus-visible{background:rgba(255,214,102,.28);outline-color:#ffd666;}
+.bz-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+/* 鳥瞰図から来たときに、行き先の施設カードを目立たせる */
+.fac-card{scroll-margin-top:96px;}
+.fac-card:target{outline:3px solid var(--amber-500);outline-offset:3px;}
+#aruku,#shizen-map{scroll-margin-top:96px;}
+@media (max-width:520px){.bz-title{font-size:1.1rem;}.bz-note{font-size:.8rem;}}

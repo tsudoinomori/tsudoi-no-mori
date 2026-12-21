@@ -92,10 +92,56 @@
 <main>
 
 <div class="hero">
-  <!-- トップの絵：つどいの森の全体図。上から赤林山、芝生広場、オートキャンプ場、キャビン、バンガロー、釣り堀、管理棟、こもれび広場など -->
+  <!-- つどいの森 鳥瞰図：図は img/top/chokanzu.webp（2000×1667）。
+       施設の名前と絵の上に、透明なリンク（bz-spot）を重ねている。位置は図の幅・高さに対する％。
+       名前の枠（bz-label）はキーボードでも選べる。絵の側（bz-spot だけ）は同じ行き先の補助 -->
   <div class="wrap top-illust-wrap">
-    <figure class="top-illust">
-      <img src="img/top/top-map.webp" alt="つどいの森の全景を描いたイラスト。奥に赤林山。中ほどに芝生広場、釣り堀、オートキャンプ場、左にキャビン、右にバンガロー。手前に管理棟、バーベキュー棟、駐車場、こもれび広場があり、こもれび広場では家族連れがテントの下で食事をしたり、ボール遊びをしたりしている" width="2000" height="1333" fetchpriority="high">
+    <div class="bz-head">
+      <h2 class="bz-title">つどいの森 鳥瞰図</h2>
+      <p class="bz-note">図の中の施設の絵や名前を押すと、その施設の紹介ページが開きます。</p>
+    </div>
+    <figure class="top-illust bz-map">
+      <img src="img/top/chokanzu.webp" alt="都南つどいの森の園内鳥瞰図。奥に赤林山と、そこへ登る直登ルートと大沢口ルート。左の谷沿いに遊歩道とあずまや。中ほどにキャビン、芝生広場（西側）、オートキャンプ場、バンガロー、釣り堀、管理棟、バーベキュー棟、こもれび広場、駐車場、テニスコート。手前に森林創作実習館、下の駐車場、炊事棟、第一キャンプ場、芝生広場（東側）、野外ステージがある" width="2000" height="1667" fetchpriority="high">
+      <a class="bz-spot bz-label" href="#shizen-map" style="left:3.50%;top:3.00%;width:7.50%;height:3.12%" title="あずまや → 樹木及び自然観察マップ"><span class="bz-sr">あずまや（樹木及び自然観察マップへ）</span></a>
+      <a class="bz-spot" href="#shizen-map" style="left:12.50%;top:6.00%;width:5.25%;height:4.80%" title="あずまや → 樹木及び自然観察マップ" tabindex="-1" aria-hidden="true"></a>
+      <a class="bz-spot bz-label" href="column-chikei.html#aruku" style="left:33.20%;top:5.52%;width:10.30%;height:3.36%" title="直登ルート（赤林山） → コラム「歩いて、確かめてみる」"><span class="bz-sr">直登ルート（赤林山）（コラム「歩いて、確かめてみる」へ）</span></a>
+      <a class="bz-spot bz-label" href="column-chikei.html#aruku" style="left:61.10%;top:5.16%;width:6.30%;height:3.24%" title="赤林山 → コラム「歩いて、確かめてみる」"><span class="bz-sr">赤林山（コラム「歩いて、確かめてみる」へ）</span></a>
+      <a class="bz-spot" href="column-chikei.html#aruku" style="left:62.00%;top:0.24%;width:4.25%;height:2.16%" title="赤林山 → コラム「歩いて、確かめてみる」" tabindex="-1" aria-hidden="true"></a>
+      <a class="bz-spot bz-label" href="column-chikei.html#aruku" style="left:77.40%;top:3.12%;width:11.90%;height:3.24%" title="大沢口ルート（赤林山） → コラム「歩いて、確かめてみる」"><span class="bz-sr">大沢口ルート（赤林山）（コラム「歩いて、確かめてみる」へ）</span></a>
+      <a class="bz-spot bz-label" href="column-chikei.html#aruku" style="left:20.70%;top:17.16%;width:6.00%;height:3.12%" title="遊歩道 → コラム「歩いて、確かめてみる」"><span class="bz-sr">遊歩道（コラム「歩いて、確かめてみる」へ）</span></a>
+      <a class="bz-spot" href="column-chikei.html#aruku" style="left:8.00%;top:19.80%;width:7.00%;height:4.20%" title="遊歩道 → コラム「歩いて、確かめてみる」" tabindex="-1" aria-hidden="true"></a>
+      <a class="bz-spot bz-label" href="facility.html#fac-cabin" style="left:32.55%;top:17.64%;width:7.40%;height:3.24%" title="キャビン → 施設案内"><span class="bz-sr">キャビン（施設案内へ）</span></a>
+      <a class="bz-spot" href="facility.html#fac-cabin" style="left:37.50%;top:21.30%;width:19.00%;height:9.00%" title="キャビン → 施設案内" tabindex="-1" aria-hidden="true"></a>
+      <a class="bz-spot bz-label" href="facility.html#fac-hiroba" style="left:49.40%;top:12.18%;width:12.95%;height:3.30%" title="芝生広場（西側） → 施設案内"><span class="bz-sr">芝生広場（西側）（施設案内へ）</span></a>
+      <a class="bz-spot" href="facility.html#fac-hiroba" style="left:54.00%;top:15.90%;width:11.00%;height:5.10%" title="芝生広場（西側） → 施設案内" tabindex="-1" aria-hidden="true"></a>
+      <a class="bz-spot bz-label" href="facility.html#fac-autocamp" style="left:76.20%;top:10.86%;width:13.00%;height:3.42%" title="オートキャンプ場 → 施設案内"><span class="bz-sr">オートキャンプ場（施設案内へ）</span></a>
+      <a class="bz-spot" href="facility.html#fac-autocamp" style="left:65.50%;top:15.90%;width:10.50%;height:5.40%" title="オートキャンプ場 → 施設案内" tabindex="-1" aria-hidden="true"></a>
+      <a class="bz-spot bz-label" href="facility.html#fac-bungalow" style="left:84.10%;top:17.16%;width:8.70%;height:3.24%" title="バンガロー → 施設案内"><span class="bz-sr">バンガロー（施設案内へ）</span></a>
+      <a class="bz-spot" href="facility.html#fac-bungalow" style="left:71.50%;top:21.72%;width:13.50%;height:8.10%" title="バンガロー → 施設案内" tabindex="-1" aria-hidden="true"></a>
+      <a class="bz-spot bz-label" href="facility.html#fac-tsuribori" style="left:63.20%;top:26.75%;width:6.00%;height:3.36%" title="釣り堀 → 施設案内"><span class="bz-sr">釣り堀（施設案内へ）</span></a>
+      <a class="bz-spot" href="facility.html#fac-tsuribori" style="left:56.50%;top:22.50%;width:8.00%;height:3.30%" title="釣り堀 → 施設案内" tabindex="-1" aria-hidden="true"></a>
+      <a class="bz-spot bz-label" href="facility.html#fac-kanritou" style="left:27.80%;top:29.15%;width:6.15%;height:3.24%" title="管理棟 → 施設案内"><span class="bz-sr">管理棟（施設案内へ）</span></a>
+      <a class="bz-spot" href="facility.html#fac-kanritou" style="left:36.10%;top:33.29%;width:9.90%;height:4.38%" title="管理棟 → 施設案内" tabindex="-1" aria-hidden="true"></a>
+      <a class="bz-spot bz-label" href="facility.html#fac-bbq" style="left:23.65%;top:38.75%;width:11.55%;height:3.48%" title="バーベキュー棟 → 施設案内"><span class="bz-sr">バーベキュー棟（施設案内へ）</span></a>
+      <a class="bz-spot" href="facility.html#fac-bbq" style="left:37.50%;top:37.79%;width:6.75%;height:4.92%" title="バーベキュー棟 → 施設案内" tabindex="-1" aria-hidden="true"></a>
+      <a class="bz-spot bz-label" href="facility.html#fac-hiroba" style="left:76.05%;top:32.33%;width:10.00%;height:3.30%" title="こもれび広場 → 施設案内"><span class="bz-sr">こもれび広場（施設案内へ）</span></a>
+      <a class="bz-spot" href="facility.html#fac-hiroba" style="left:51.00%;top:39.29%;width:38.00%;height:10.50%" title="こもれび広場 → 施設案内" tabindex="-1" aria-hidden="true"></a>
+      <a class="bz-spot bz-label" href="#access" style="left:27.05%;top:49.91%;width:6.15%;height:3.24%" title="駐車場 → アクセス"><span class="bz-sr">駐車場（アクセスへ）</span></a>
+      <a class="bz-spot" href="#access" style="left:31.80%;top:44.15%;width:17.55%;height:5.16%" title="駐車場 → アクセス" tabindex="-1" aria-hidden="true"></a>
+      <a class="bz-spot bz-label" href="facility.html#fac-tennis" style="left:34.65%;top:61.85%;width:10.05%;height:3.30%" title="テニスコート → 施設案内"><span class="bz-sr">テニスコート（施設案内へ）</span></a>
+      <a class="bz-spot" href="facility.html#fac-tennis" style="left:31.40%;top:50.87%;width:17.45%;height:9.24%" title="テニスコート → 施設案内" tabindex="-1" aria-hidden="true"></a>
+      <a class="bz-spot bz-label" href="facility.html#fac-sousaku" style="left:55.80%;top:54.17%;width:11.50%;height:3.36%" title="森林創作実習館 → 施設案内"><span class="bz-sr">森林創作実習館（施設案内へ）</span></a>
+      <a class="bz-spot" href="facility.html#fac-sousaku" style="left:59.25%;top:63.89%;width:9.35%;height:6.42%" title="森林創作実習館 → 施設案内" tabindex="-1" aria-hidden="true"></a>
+      <a class="bz-spot bz-label" href="#access" style="left:84.65%;top:57.35%;width:8.70%;height:3.18%" title="下の駐車場 → アクセス"><span class="bz-sr">下の駐車場（アクセスへ）</span></a>
+      <a class="bz-spot" href="#access" style="left:70.65%;top:64.07%;width:12.25%;height:6.24%" title="下の駐車場 → アクセス" tabindex="-1" aria-hidden="true"></a>
+      <a class="bz-spot bz-label" href="facility.html#fac-suiji" style="left:72.05%;top:74.15%;width:6.00%;height:3.36%" title="炊事棟 → 施設案内"><span class="bz-sr">炊事棟（施設案内へ）</span></a>
+      <a class="bz-spot" href="facility.html#fac-suiji" style="left:64.40%;top:71.51%;width:7.70%;height:5.64%" title="炊事棟 → 施設案内" tabindex="-1" aria-hidden="true"></a>
+      <a class="bz-spot bz-label" href="facility.html#fac-suiji" style="left:47.05%;top:89.74%;width:11.50%;height:3.36%" title="第一キャンプ場 → 施設案内"><span class="bz-sr">第一キャンプ場（施設案内へ）</span></a>
+      <a class="bz-spot" href="facility.html#fac-suiji" style="left:45.25%;top:70.31%;width:17.25%;height:14.40%" title="第一キャンプ場 → 施設案内" tabindex="-1" aria-hidden="true"></a>
+      <a class="bz-spot bz-label" href="facility.html#fac-hiroba" style="left:84.20%;top:72.47%;width:12.85%;height:3.36%" title="芝生広場（東側） → 施設案内"><span class="bz-sr">芝生広場（東側）（施設案内へ）</span></a>
+      <a class="bz-spot" href="facility.html#fac-hiroba" style="left:76.50%;top:76.90%;width:21.00%;height:11.88%" title="芝生広場（東側） → 施設案内" tabindex="-1" aria-hidden="true"></a>
+      <a class="bz-spot bz-label" href="facility.html#fac-hiroba" style="left:73.80%;top:95.14%;width:10.15%;height:3.36%" title="野外ステージ → 施設案内"><span class="bz-sr">野外ステージ（施設案内へ）</span></a>
+      <a class="bz-spot" href="facility.html#fac-hiroba" style="left:82.60%;top:88.90%;width:7.50%;height:5.40%" title="野外ステージ → 施設案内" tabindex="-1" aria-hidden="true"></a>
     </figure>
   </div>
 
@@ -548,7 +594,7 @@
       <div class="step"><span class="num">STEP 2</span><h4>予約する</h4><p>3日前まで（BBQハウスは5日前まで）に、お電話か直接ご来園で。</p></div>
       <div class="step"><span class="num">STEP 3</span><h4>森へ来園</h4><p>受付は管理棟です。季節に合った服装と持ち物で。</p></div>
     </div>
-    <div class="map-dl compact">
+    <div class="map-dl compact" id="shizen-map">
       <a class="map-dl-thumb" href="img/map/tsudoi-map.jpg" target="_blank" rel="noopener" aria-label="樹木及び自然観察マップの大きな画像を別タブで開きます">
         <img src="img/map/tsudoi-map-thumb.jpg" alt="樹木及び自然観察マップ。園内の園路、道標、樹木の分布を色分けした地図" width="480" height="677" loading="lazy">
       </a>
@@ -592,15 +638,16 @@
     </div>
     <!-- 新しい順に5件まで。6件目以降は下の「過去の更新情報」へ移す -->
     <div class="update-list">
+      <div class="update-item"><time>2026.12.21</time><span>トップの絵を「つどいの森 鳥瞰図」に。図の中の施設を押すと紹介ページが開きます</span></div>
       <div class="update-item"><time>2026.12.20</time><span>トップに、つどいの森の全体図を追加。入口のバナーを定点観測の上へ移動</span></div>
       <div class="update-item"><time>2026.12.20</time><span>「葉っぱアート」と「しめ飾りづくり」の開催報告を掲載。写真とYouTube動画つき</span></div>
       <div class="update-item"><time>2026.12.17</time><span>アクセス欄に案内図を追加（押すと大きく表示）</span></div>
       <div class="update-item"><time>2026.12.16</time><span>コラム「雪の上の、足あとを読む」と、子ども版「雪の上の足あとクイズ」を掲載</span></div>
-      <div class="update-item"><time>2026.12.15</time><span>定点写真を5か所で更新（アクセス路を追加）。1月の4つのイベントの募集を掲載</span></div>
     </div>
     <details class="update-archive">
       <summary>過去の更新情報</summary>
       <div class="update-list">
+        <div class="update-item"><time>2026.12.15</time><span>定点写真を5か所で更新（アクセス路を追加）。1月の4つのイベントの募集を掲載</span></div>
         <div class="update-item"><time>2026.12.13</time><span>コラムの子ども版「葉っぱの金継ぎを作ろう」を掲載</span></div>
         <div class="update-item"><time>2026.12.12</time><span>定点写真を2か所で更新。「絵手紙の描き方」の開催報告と作品集を掲載</span></div>
         <div class="update-item"><time>2026.12.11</time><span>メニューとサイトマップを整理、アクセスの入口を追加。コラムの子ども版3本を掲載</span></div>
