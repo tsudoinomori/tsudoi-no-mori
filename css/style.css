@@ -1299,3 +1299,17 @@ section[data-fold].is-folded .section-head{margin-bottom:0;}
 .fac-card:target{outline:3px solid var(--amber-500);outline-offset:3px;}
 #aruku,#shizen-map{scroll-margin-top:96px;}
 @media (max-width:520px){.bz-title{font-size:1.1rem;}.bz-note{font-size:.8rem;}}
+/* 鳥瞰図の見出しの「→ クリックして紹介ページへ」（2026-12-21） */
+.bz-hint{font-size:.78em;font-weight:700;color:var(--amber-500);white-space:nowrap;}
+.hero-more .lead{margin-top:10px;}
+/* スマホでも、定点観測のタブ5つと、3つの見出しの説明をそれぞれ1行に（2026-12-21） */
+@media (max-width:520px){
+  .teiten-tabs{gap:5px;}
+  .teiten-tabs [role="tab"]{padding:6px 9px;}
+  .teiten-head{font-size:min(.74rem, calc((100cqi - 6px) / 29.5));}
+}
+@media (max-width:520px){
+  .teiten-tabs{flex-wrap:nowrap;}
+  .teiten-tabs [role="tab"]{flex:1 1 auto;padding:6px 4px;white-space:nowrap;}
+  .bz-title{font-size:min(1.1rem, calc((100vw - 24px) / 22.5));}
+}

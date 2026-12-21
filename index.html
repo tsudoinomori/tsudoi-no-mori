@@ -18,7 +18,7 @@
 {"@context":"https://schema.org","@type":"Park","name":"盛岡市都南つどいの森","url":"https://tsudoinomori.iwate.jp/","image":"https://tsudoinomori.iwate.jp/img/top/fac-autocamp.jpg","description":"キャンプ・テニス・グラウンドゴルフ・バーベキュー・木工体験が楽しめる自然体験型の森林公園。","telephone":"+81-19-638-2270","address":{"@type":"PostalAddress","postalCode":"020-0842","addressRegion":"岩手県","addressLocality":"盛岡市","streetAddress":"湯沢1-88","addressCountry":"JP"},"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"オートキャンプ場","value":true},{"@type":"LocationFeatureSpecification","name":"テニスコート","value":true},{"@type":"LocationFeatureSpecification","name":"バーベキューハウス","value":true}]}
 </script>
 <title>盛岡市都南つどいの森｜キャンプ・テニス・バーベキュー・木工体験の森林公園</title>
-<link rel="stylesheet" href="css/style.css?v=20261217">
+<link rel="stylesheet" href="css/style.css?v=20261221">
 </head>
 <!-- 冬期間の仕様（2026年12月〜）：class="winter" で配色を冬の紺にし、定点観測の写真を大きく、
      施設案内・料金・予約のカードを小さくする（css/style.css の「冬期間の仕様」）。
@@ -97,8 +97,7 @@
        名前の枠（bz-label）はキーボードでも選べる。絵の側（bz-spot だけ）は同じ行き先の補助 -->
   <div class="wrap top-illust-wrap">
     <div class="bz-head">
-      <h2 class="bz-title">つどいの森 鳥瞰図</h2>
-      <p class="bz-note">図の中の施設の絵や名前を押すと、その施設の紹介ページが開きます。</p>
+      <h2 class="bz-title">つどいの森 鳥瞰図 <span class="bz-hint">→ クリックして紹介ページへ</span></h2>
     </div>
     <figure class="top-illust bz-map">
       <img src="img/top/chokanzu.webp" alt="都南つどいの森の園内鳥瞰図。奥に赤林山と、そこへ登る直登ルートと大沢口ルート。左の谷沿いに遊歩道とあずまや。中ほどにキャビン、芝生広場（西側）、オートキャンプ場、バンガロー、釣り堀、管理棟、バーベキュー棟、こもれび広場、駐車場、テニスコート。手前に森林創作実習館、下の駐車場、炊事棟、第一キャンプ場、芝生広場（東側）、野外ステージがある" width="2000" height="1667" fetchpriority="high">
@@ -167,14 +166,14 @@
         <span class="icon-badge"><svg><use href="#i-cabin"/></svg></span>
         <div>
           <h3>施設案内<span class="qc-arrow" aria-hidden="true">→</span></h3>
-          <p><span class="closed-tag">冬期閉鎖</span><span class="nw">2026年12月1日から</span><span class="nw">2027年4月中頃まで</span></p>
+          <p><span class="closed-tag">冬期閉鎖</span><span class="nw">12月1日から4月中旬まで</span></p>
         </div>
       </a>
       <a class="quick-card compact" href="price.html">
         <span class="icon-badge"><svg><use href="#i-cal"/></svg></span>
         <div>
           <h3>料金・予約<span class="qc-arrow" aria-hidden="true">→</span></h3>
-          <p><span class="closed-tag">冬期閉鎖</span><span class="nw">2026年12月1日から</span><span class="nw">2027年4月中頃まで</span></p>
+          <p><span class="closed-tag">冬期閉鎖</span><span class="nw">12月1日から4月中旬まで</span></p>
         </div>
       </a>
       <a class="quick-card compact" href="#access">
@@ -190,11 +189,14 @@
   <div class="hero-inner">
     <div class="hero-copy">
       <span class="eyebrow on-dark"><span class="dot"></span>MORIOKA TSUDOI NO MORI PARK</span>
-      <h1 class="fit-2lines">暖冬なら、雪は少ないのか？<br>いや、降れば重たい雪でしょう。</h1>
+      <h1 class="fit-2lines">暖冬なら、雪は少ないのか？</h1>
+      <!-- リード文と冬の見通しは、初めは隠し、「続きを読む」で開く -->
+      <div class="hero-more" id="heroMore" hidden>
       <p class="lead">12月〜4月中頃はキャンプ場施設をお休みします。イベント情報と「森遊びの、その先へ」で、春までお届けします。</p>
       <!-- この冬の見通し：気象庁のエルニーニョ監視速報（2026年11月10日）と東北地方の3か月予報（11月24日）から -->
-      <p class="hero-note is-clamped" id="heroNote">盛岡は、気象庁の予報では東北太平洋側に区分されます。1949年以降で最も強いエルニーニョ現象が続くなか、3か月予報では、この冬の東北は暖かめで、太平洋側の雨や雪は平年並か多めとされています。そうなると、0℃近くで降る水分の多い雪の日が増えそうです。積もっても解けやすく、11月20日の雪が12月2日にはすっかり消えていたのと同じことが、冬のあいだに何度か起きるでしょう。一方で湿った雪は重く、11月21日のように倒木の心配があります。</p>
-      <button type="button" class="note-toggle" aria-expanded="false" aria-controls="heroNote">続きを読む</button>
+      <p class="hero-note">盛岡は、気象庁の予報では東北太平洋側に区分されます。1949年以降で最も強いエルニーニョ現象が続くなか、3か月予報では、この冬の東北は暖かめで、太平洋側の雨や雪は平年並か多めとされています。そうなると、0℃近くで降る水分の多い雪の日が増えそうです。積もっても解けやすく、11月20日の雪が12月2日にはすっかり消えていたのと同じことが、冬のあいだに何度か起きるでしょう。一方で湿った雪は重く、11月21日のように倒木の心配があります。</p>
+      </div>
+      <button type="button" class="note-toggle" aria-expanded="false" aria-controls="heroMore">続きを読む</button>
       <span class="season-badge"><svg style="width:14px;height:14px"><use href="#i-tree"/></svg>キャンプ場の営業期間は4月中旬〜11月です。現在本サイトの構成はオフシーズン型になっています</span>
     </div>
     <!-- 森の定点観測：場所ごとにタブを1つ、写真の欄（teiten-row）を1つ。
@@ -202,15 +204,19 @@
          横長の写真は figure に class="landscape" をつける。最初に開くタブは aria-selected="true" で、ほかの欄は hidden -->
     <div class="hero-side">
     <div class="teiten" id="teiten" data-fold="teiten">
-      <p class="teiten-head"><span class="teiten-tag">森の定点観測</span>毎週2〜3回 園内を巡って撮った定点写真をここに載せていきます</p>
+      <p class="teiten-head"><span class="teiten-tag">森の定点観測</span>園内の定点写真を載せていきます</p>
       <div class="teiten-tabs" role="tablist" aria-label="定点観測の場所">
-        <button type="button" role="tab" id="teiten-tab-sonro" aria-controls="teiten-sonro" aria-selected="false" tabindex="-1">森の園路</button>
+        <button type="button" role="tab" id="teiten-tab-sonro" aria-controls="teiten-sonro" aria-selected="false" tabindex="-1">園路</button>
         <button type="button" role="tab" id="teiten-tab-komorebi" aria-controls="teiten-komorebi" aria-selected="true">こもれび広場</button>
         <button type="button" role="tab" id="teiten-tab-kanritou" aria-controls="teiten-kanritou" aria-selected="false" tabindex="-1">管理棟</button>
-        <button type="button" role="tab" id="teiten-tab-cottage" aria-controls="teiten-cottage" aria-selected="false" tabindex="-1">コテージ棟</button>
-        <button type="button" role="tab" id="teiten-tab-access" aria-controls="teiten-access" aria-selected="false" tabindex="-1">アクセス路</button>
+        <button type="button" role="tab" id="teiten-tab-cottage" aria-controls="teiten-cottage" aria-selected="false" tabindex="-1">コテージ</button>
+        <button type="button" role="tab" id="teiten-tab-access" aria-controls="teiten-access" aria-selected="false" tabindex="-1">車道</button>
       </div>
       <div class="teiten-row" role="tabpanel" id="teiten-sonro" aria-labelledby="teiten-tab-sonro" hidden>
+        <figure>
+          <a class="hero-photo" href="img/teiten/20261221-0915.jpg" target="_blank" rel="noopener"><img src="img/teiten/20261221-0915.jpg" alt="葉を落とした広葉樹のあいだをのびる砂利の園路。左の松林の向こうから朝日が差し、落ち葉の地面に光が広がる" width="1500" height="2000" loading="lazy"></a>
+          <figcaption>2026年12月21日 9:15AM撮影 葉を落とした木々のあいだに朝日が差す、森の園路です</figcaption>
+        </figure>
         <figure>
           <a class="hero-photo" href="img/teiten/20261215-1514.jpg" target="_blank" rel="noopener"><img src="img/teiten/20261215-1514.jpg" alt="うっすらと雪の残る園路。葉を落とした広葉樹のあいだをのびる道が、手前で二つに分かれ、左には松林が暗く続く" width="1125" height="1500" loading="lazy"></a>
           <figcaption>2026年12月15日 3:14PM撮影 雪が薄く残る、午後の森の園路です</figcaption>
@@ -242,6 +248,10 @@
       </div>
       <div class="teiten-row" role="tabpanel" id="teiten-komorebi" aria-labelledby="teiten-tab-komorebi">
         <figure class="landscape">
+          <a class="hero-photo" href="img/teiten/20261221-0907.jpg" target="_blank" rel="noopener"><img src="img/teiten/20261221-0907.jpg" alt="高台から見下ろしたこもれび広場。雪はほとんど消え、雲ひとつない青空の下、松林の向こうに遠くの山並みが見える" width="2000" height="1500"></a>
+          <figcaption>2026年12月21日 9:07AM撮影 雪がほとんど消え、雲ひとつない青空が広がる朝のこもれび広場です</figcaption>
+        </figure>
+        <figure class="landscape">
           <a class="hero-photo" href="img/teiten/20261215-0858.jpg" target="_blank" rel="noopener"><img src="img/teiten/20261215-0858.jpg" alt="高台から見下ろしたこもれび広場。雲ひとつない青空の下、砂利の広場と舗装路に雪がまだらに残る" width="1500" height="1125"></a>
           <figcaption>2026年12月15日 8:58AM撮影 雪がまだらに残る、雲ひとつない朝のこもれび広場です</figcaption>
         </figure>
@@ -272,6 +282,10 @@
       </div>
       <div class="teiten-row" role="tabpanel" id="teiten-kanritou" aria-labelledby="teiten-tab-kanritou" hidden>
         <figure class="landscape">
+          <a class="hero-photo" href="img/teiten/20261221-0910.jpg" target="_blank" rel="noopener"><img src="img/teiten/20261221-0910.jpg" alt="松の木々の奥に建つ管理棟。建物の上から朝日が差しこみ、日陰の地面に雪が少し残る" width="2000" height="1500" loading="lazy"></a>
+          <figcaption>2026年12月21日 9:10AM撮影 朝日を背にした、日陰に雪が少し残る管理棟です</figcaption>
+        </figure>
+        <figure class="landscape">
           <a class="hero-photo" href="img/teiten/20261215-0900.jpg" target="_blank" rel="noopener"><img src="img/teiten/20261215-0900.jpg" alt="松林の中に建つ管理棟。木々のあいだから朝日が差し、屋根と日陰の地面に雪が残る" width="1500" height="1125" loading="lazy"></a>
           <figcaption>2026年12月15日 9:00AM撮影 朝日が差す、雪の残る管理棟です</figcaption>
         </figure>
@@ -298,6 +312,10 @@
       </div>
       <div class="teiten-row" role="tabpanel" id="teiten-cottage" aria-labelledby="teiten-tab-cottage" hidden>
         <figure class="landscape">
+          <a class="hero-photo" href="img/teiten/20261221-0905.jpg" target="_blank" rel="noopener"><img src="img/teiten/20261221-0905.jpg" alt="松林の中に建ち並ぶ赤い屋根のコテージ棟。雪はほとんど消え、松の落ち葉の地面に朝日が差し、手前に黄色いコーンが立つ" width="2000" height="1500" loading="lazy"></a>
+          <figcaption>2026年12月21日 9:05AM撮影 雪がほとんど消えた、朝の松林のコテージ棟です</figcaption>
+        </figure>
+        <figure class="landscape">
           <a class="hero-photo" href="img/teiten/20261215-0903.jpg" target="_blank" rel="noopener"><img src="img/teiten/20261215-0903.jpg" alt="松林の中に建ち並ぶ赤い屋根のコテージ棟。屋根と日陰に雪が残り、手前に黄色いコーンが立つ" width="1500" height="1125" loading="lazy"></a>
           <figcaption>2026年12月15日 9:03AM撮影 雪が少し残る、朝の松林のコテージ棟です</figcaption>
         </figure>
@@ -317,6 +335,10 @@
       <!-- アクセス路：11月21日の写真は倒木のお知らせ（定点ではない）。12月2日からは定点観測 -->
       <div class="teiten-row" role="tabpanel" id="teiten-access" aria-labelledby="teiten-tab-access" hidden>
         <figure class="landscape">
+          <a class="hero-photo" href="img/teiten/20261221-0913.jpg" target="_blank" rel="noopener"><img src="img/teiten/20261221-0913.jpg" alt="見上げるほど高い松林のあいだを、ガードレールに沿ってカーブしてのびる舗装路。青空の下、地面に雪はほとんど無い" width="2000" height="1500" loading="lazy"></a>
+          <figcaption>2026年12月21日 9:13AM撮影 高い松林のあいだをのびる、雪のほぼ消えた車道です</figcaption>
+        </figure>
+        <figure class="landscape">
           <a class="hero-photo" href="img/teiten/20261215-0907.jpg" target="_blank" rel="noopener"><img src="img/teiten/20261215-0907.jpg" alt="青空の下、松林のあいだを左へカーブしてのびる舗装路。道ばたにガードレールがあり、地面に雪が少し残る" width="1500" height="1125" loading="lazy"></a>
           <figcaption>2026年12月15日 9:07AM撮影 雪が少し残る、つどいの森のアクセス路です</figcaption>
         </figure>
@@ -332,7 +354,7 @@
     <!-- 季節のトピック写真：その季節ならではの空や森の写真。写真は img/topic/ に、名前は撮影日時。
          新しいものを左（先頭）に足す。横長の写真は figure に class="landscape" -->
     <div class="teiten teiten-topic" id="topic" data-fold="topic" data-fold-default="closed">
-      <p class="teiten-head"><span class="teiten-tag">季節のトピック写真</span>つどいの森内外で見つけた季節のトピック写真です</p>
+      <p class="teiten-head"><span class="teiten-tag">季節のトピック写真</span>つどいの森内外の季節のトピック写真</p>
       <div class="teiten-row">
         <figure class="landscape">
           <a class="hero-photo" href="img/topic/20261210-0904.jpg" target="_blank" rel="noopener"><img src="img/topic/20261210-0904.jpg" alt="葉の黄色くなった果樹園の上の青空。白いすじ雲の上側に、砕ける波のような小さな渦が横一列に並ぶ" width="1500" height="1125" loading="lazy"></a>
@@ -348,7 +370,7 @@
          原寸（長辺1600pxまで）と、欄に並べる縮小版（幅600px、名前の末尾 -thumb）を置く。
          欄では2枚ずつ（スマホでは1枚ずつ）4:3 に切りそろえて並べ、前後のボタンでめくる。古い順に左から -->
     <div class="teiten teiten-topic" id="gallery" data-fold="gallery" data-fold-default="closed">
-      <p class="teiten-head"><span class="teiten-tag">つどいの森ギャラリー</span>これまで撮ったつどいの森の風景写真</p>
+      <p class="teiten-head"><span class="teiten-tag">つどいの森ギャラリー</span>つどいの森の綺麗な風景写真</p>
       <div class="teiten-album">
         <div class="album-head">
           <p class="album-title">秋の風景<small>2022年11月・17枚</small></p>
@@ -638,7 +660,7 @@
     </div>
     <!-- 新しい順に5件まで。6件目以降は下の「過去の更新情報」へ移す -->
     <div class="update-list">
-      <div class="update-item"><time>2026.12.21</time><span>トップの絵を「つどいの森 鳥瞰図」に。図の中の施設を押すと紹介ページが開きます</span></div>
+      <div class="update-item"><time>2026.12.21</time><span>定点写真を5か所で更新。トップの絵を「つどいの森 鳥瞰図」にし、図の施設から紹介ページへ。トップの文言を短く</span></div>
       <div class="update-item"><time>2026.12.20</time><span>トップに、つどいの森の全体図を追加。入口のバナーを定点観測の上へ移動</span></div>
       <div class="update-item"><time>2026.12.20</time><span>「葉っぱアート」と「しめ飾りづくり」の開催報告を掲載。写真とYouTube動画つき</span></div>
       <div class="update-item"><time>2026.12.17</time><span>アクセス欄に案内図を追加（押すと大きく表示）</span></div>
@@ -753,15 +775,15 @@ menuToggle.addEventListener('click', function(){
   menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
 });
 
-/* 冬の見通し：初めは2〜3行、押すと全文 */
+/* リード文と冬の見通し：初めは隠し、「続きを読む」で開く */
 (function(){
-  var note = document.getElementById('heroNote');
+  var more = document.getElementById('heroMore');
   var btn = document.querySelector('.note-toggle');
-  if (!note || !btn) return;
+  if (!more || !btn) return;
   btn.addEventListener('click', function(){
-    var open = note.classList.toggle('is-clamped') === false;
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    btn.textContent = open ? '閉じる' : '続きを読む';
+    more.hidden = !more.hidden;
+    btn.setAttribute('aria-expanded', more.hidden ? 'false' : 'true');
+    btn.textContent = more.hidden ? '続きを読む' : '閉じる';
   });
 })();
 
