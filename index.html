@@ -18,7 +18,7 @@
 {"@context":"https://schema.org","@type":"Park","name":"盛岡市都南つどいの森","url":"https://tsudoinomori.iwate.jp/","image":"https://tsudoinomori.iwate.jp/img/top/fac-autocamp.jpg","description":"キャンプ・テニス・グラウンドゴルフ・バーベキュー・木工体験が楽しめる自然体験型の森林公園。","telephone":"+81-19-638-2270","address":{"@type":"PostalAddress","postalCode":"020-0842","addressRegion":"岩手県","addressLocality":"盛岡市","streetAddress":"湯沢1-88","addressCountry":"JP"},"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"オートキャンプ場","value":true},{"@type":"LocationFeatureSpecification","name":"テニスコート","value":true},{"@type":"LocationFeatureSpecification","name":"バーベキューハウス","value":true}]}
 </script>
 <title>盛岡市都南つどいの森｜キャンプ・テニス・バーベキュー・木工体験の森林公園</title>
-<link rel="stylesheet" href="css/style.css?v=20261221">
+<link rel="stylesheet" href="css/style.css?v=20261222">
 </head>
 <!-- 冬期間の仕様（2026年12月〜）：class="winter" で配色を冬の紺にし、定点観測の写真を大きく、
      施設案内・料金・予約のカードを小さくする（css/style.css の「冬期間の仕様」）。
@@ -806,16 +806,21 @@ menuToggle.addEventListener('click', function(){
   var open = false;
   /* PC：右の定点観測の高さに合わせて、はみ出す分を折りたたむ。スマホ：最初から全部たたむ */
   function layout(){
-    more.style.maxHeight = '';
-    more.classList.remove('is-clipped', 'is-folded');
+    var kids = [].slice.call(more.children);
+    kids.forEach(function(k){ k.classList.remove('is-cut'); });
+    more.classList.remove('is-folded');
     btn.hidden = false;
     if (open) return;
     if (!pc.matches) { more.classList.add('is-folded'); return; }
+    /* 段落の途中では切らず、入りきらない段落から後ろを隠す */
     var others = copy.offsetHeight - more.offsetHeight;
     var avail = Math.max(side.offsetHeight - others, 160);
-    if (more.scrollHeight <= avail + 4) { btn.hidden = true; return; }
-    more.style.maxHeight = avail + 'px';
-    more.classList.add('is-clipped');
+    var cut = false, shown = 0;
+    kids.forEach(function(k){
+      if (!cut && k.getBoundingClientRect().bottom - more.getBoundingClientRect().top > avail && shown >= 2) cut = true;
+      if (cut) k.classList.add('is-cut'); else shown++;
+    });
+    if (!cut) btn.hidden = true;
   }
   btn.addEventListener('click', function(){
     open = !open;
