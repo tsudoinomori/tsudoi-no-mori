@@ -1313,3 +1313,17 @@ section[data-fold].is-folded .section-head{margin-bottom:0;}
   .teiten-tabs [role="tab"]{flex:1 1 auto;padding:6px 4px;white-space:nowrap;}
   .bz-title{font-size:min(1.1rem, calc((100vw - 24px) / 22.5));}
 }
+
+/* ============ トップの記事「暖冬なら、雪は少ないのか？」の開閉と表（2026-12-22） ============
+   PCでは右の定点観測の高さまで開き、はみ出す分を折りたたむ。スマホ・タブレット幅では最初から折りたたむ（index.html の script） */
+.hero-more.is-folded{display:none;}
+.hero-more.is-clipped{overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 56px),transparent);}
+.hero-more .hero-sub{font-size:1rem;margin:20px 0 0;color:var(--amber-500);}
+.hero-more .hero-note strong{color:var(--paper);}
+.hero-table-wrap{margin-top:12px;overflow-x:auto;}
+.hero-table{width:100%;min-width:0;font-size:.82rem;border-collapse:collapse;color:color-mix(in srgb, var(--paper) 88%, transparent);}
+.hero-table th,.hero-table td{padding:6px 6px;text-align:right;border-bottom:1px solid color-mix(in srgb, var(--paper) 22%, transparent);white-space:nowrap;background:none;color:inherit;}
+.hero-table thead th{font-size:.74rem;font-weight:700;color:color-mix(in srgb, var(--paper) 70%, transparent);}
+.hero-table tbody th{text-align:left;font-weight:700;}
+.hero-table small{display:block;font-size:.72rem;opacity:.75;}
+.hero-table tr.total th,.hero-table tr.total td{font-weight:800;border-top:2px solid color-mix(in srgb, var(--paper) 40%, transparent);}
