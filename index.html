@@ -161,6 +161,11 @@
       <a class="bz-spot bz-label" href="img/top/azumaya-shita.jpg" style="left:1.75%;top:76.17%;width:9.70%;height:3.18%" title="下のあずまや → 写真" target="_blank" rel="noopener"><span class="bz-sr">下のあずまや（写真へ）</span></a>
       <a class="bz-spot bz-label" href="facility.html#fac-hiroba" style="left:74.05%;top:95.26%;width:9.70%;height:3.25%" title="野外ステージ → 施設案内"><span class="bz-sr">野外ステージ（施設案内へ）</span></a>
       <a class="bz-spot bz-label" href="img/top/gouryuten.jpg" style="left:72.50%;top:10.68%;width:12.60%;height:2.90%" title="大沢・悪沢合流点 → 写真" target="_blank" rel="noopener"><span class="bz-sr">大沢・悪沢合流点（写真へ）</span></a>
+      <a class="bz-spot" href="#teiten-tab-sonro" style="left:52.80%;top:63.60%;width:9.90%;height:4.10%" title="園路（定点観測） → 定点写真"><span class="bz-sr">園路の定点写真へ</span></a>
+      <a class="bz-spot" href="#teiten-tab-komorebi" style="left:61.30%;top:34.10%;width:7.30%;height:4.60%" title="こもれび広場（定点観測） → 定点写真"><span class="bz-sr">こもれび広場の定点写真へ</span></a>
+      <a class="bz-spot" href="#teiten-tab-kanritou" style="left:47.40%;top:32.40%;width:4.50%;height:2.20%" title="管理棟（定点観測） → 定点写真"><span class="bz-sr">管理棟の定点写真へ</span></a>
+      <a class="bz-spot" href="#teiten-tab-cottage" style="left:50.50%;top:28.30%;width:5.00%;height:2.80%" title="キャビン（定点観測） → 定点写真"><span class="bz-sr">キャビンの定点写真へ</span></a>
+      <a class="bz-spot" href="#teiten-tab-access" style="left:89.80%;top:70.30%;width:5.30%;height:5.60%" title="車道（定点観測） → 定点写真"><span class="bz-sr">車道の定点写真へ</span></a>
     </figure>
   </div>
 
@@ -979,6 +984,14 @@ var COUNTER_API = '';
       select(tabs[(i + d + tabs.length) % tabs.length], true);
     });
   });
+  /* 鳥瞰図などから #teiten-tab-… で来たら、その場所のタブを開く */
+  function fromHash(){
+    var id = decodeURIComponent(location.hash.slice(1));
+    var tab = id && document.getElementById(id);
+    if (tab && tabs.indexOf(tab) >= 0) select(tab);
+  }
+  fromHash();
+  window.addEventListener('hashchange', fromHash);
 })();
 
 /* 非定点風景写真のアルバム：前後のボタンで1画面ぶん（PCは2枚、スマホは1枚）ずつめくり、何枚目かを出す */
