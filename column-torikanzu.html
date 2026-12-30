@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="つどいの森のトップページの鳥瞰図を、AIに描いてもらい、直してもらいました。赤林山の位置、悪沢と大沢の合流、鉄塔の高さまで。地図をAIに直してもらう3つのコツと、土地を知る人にしか見つけられない間違いの話です。">
+<link rel="canonical" href="https://tsudoinomori.iwate.jp/column-torikanzu.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="盛岡市都南つどいの森">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="鳥瞰図の沢を、AIに描き直してもらう | 森遊びの、その先へ | 盛岡市都南つどいの森">
+<meta property="og:description" content="つどいの森のトップページの鳥瞰図を、AIに描いてもらい、直してもらいました。赤林山の位置、悪沢と大沢の合流、鉄塔の高さまで。地図をAIに直してもらう3つのコツと、土地を知る人にしか見つけられない間違いの話です。">
+<meta property="og:url" content="https://tsudoinomori.iwate.jp/column-torikanzu.html">
+<meta property="og:image" content="https://tsudoinomori.iwate.jp/img/og/column-torikanzu.jpg?v=20261222">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<title>鳥瞰図の沢を、AIに描き直してもらう | 森遊びの、その先へ | 盛岡市都南つどいの森</title>
+<link rel="stylesheet" href="css/style.css?v=20261222">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4c0 1-1 2-2 2C10 21 3 14 3 6c0-1 1-2 2-2z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-7.2 7-12a7 7 0 0 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.4"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-blog" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="M14.5 6.5l3 3"/></symbol>
+<symbol id="i-logo" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="var(--amber-500)"/><path d="M20 8 13 21h5l-6 9h8v6h4v-6h8l-6-9h5z" fill="var(--forest-900)"/></symbol>
+</defs>
+</svg>
+
+<div class="sns-bar">
+  <div class="sns-bar-inner">
+    <a class="sns-link" href="https://www.instagram.com/tonan_tudoinomori/" target="_blank" rel="noopener" aria-label="つどいの森の公式インスタグラム（別タブで開きます）"><svg aria-hidden="true"><use href="#i-instagram"/></svg><span>公式インスタグラム</span></a>
+    <a class="sns-link" href="https://tsudoinomori.hatenablog.com/" target="_blank" rel="noopener" aria-label="つどいの森のはてなブログ（別タブで開きます）"><svg aria-hidden="true"><use href="#i-blog"/></svg><span>はてなブログ</span></a>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="header-row">
+    <a class="brand" href="index.html">
+      <svg><use href="#i-logo"/></svg>
+      <span class="brand-text"><span class="main">都南つどいの森</span><span class="sub">MORIOKA TSUDOI NO MORI</span></span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="メインメニュー">
+      <a class="nav-btn" href="index.html">トップ</a>
+      <div class="nav-group">
+        <button class="nav-btn nav-head" type="button" aria-expanded="false">ご利用案内</button>
+        <div class="nav-sub">
+          <a href="facility.html#hajimete">はじめての方へ</a>
+          <a href="facility.html">施設案内</a>
+          <a href="price.html">料金・予約</a>
+          <a href="#access">アクセス</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-btn nav-head" type="button" aria-expanded="false">イベント</button>
+        <div class="nav-sub">
+          <a href="event.html#boshu">これから開催</a>
+          <a href="event.html#kaisai">開催報告</a>
+        </div>
+      </div>
+      <div class="nav-group is-current">
+        <button class="nav-btn nav-head" type="button" aria-expanded="false">読みもの</button>
+        <div class="nav-sub">
+          <a href="torisetsu.html">森遊びの取説</a>
+          <a href="column.html">コラム</a>
+          <a class="nav-child" href="column-kids.html">子ども版</a>
+          <a href="akabayashi.html">あかばやし探検隊</a>
+        </div>
+      </div>
+    </nav>
+    <div class="header-actions">
+      <a class="tel-pill" href="tel:0196382270" aria-label="電話でお問い合わせ 019-638-2270"><svg><use href="#i-phone"/></svg><span class="label">電話で予約</span><span class="num">019-638-2270</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="メニューを開く" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<div class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow on-dark"><span class="dot"></span>FOREST PLAY COLUMN</span>
+    <h1>鳥瞰図の沢を、AIに描き直してもらう</h1>
+    <p class="page-subtitle">— 「この字の下のあたり」で伝える、地図の直し方</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <article class="article">
+      <p class="byline"><span class="chip">地形と地質</span><span>文：川村晃寛</span></p>
+      
+      <p class="lead">つどいの森のトップページの鳥瞰図（ちょうかんず）を、AIに描いてもらいました。ただし、一発で完成したわけではありません。赤林山の位置を直し、沢の流れを直し、鉄塔まで直して、十数回のやり取りをしました。このコラムは、その直しの記録です。</p>
+      
+      <h2>先に、結論を言います</h2>
+      <div class="callout-box">
+      <p>地図をAIに直してもらうコツは<strong>3つ</strong>でした。<br>
+      <strong>① 図に印刷された文字を「座標」に使う。</strong>「広場」の字のあたり、「オ」の字の下、という言い方です。<br>
+      <strong>② 直してほしいことと同じくらい、やめてほしいことを伝える。</strong><br>
+      <strong>③ 言葉で伝わらないときは、図に色鉛筆で書き込んで添付する。</strong></p>
+      </div>
+      <p>もうひとつ、AIが描いた図の「どこが間違っているか」は、<strong>その土地を知っている人にしか見つけられません</strong>でした。AIは描いてくれますが、赤林山がどこにあるべきかは知りません。</p>
+      
+      <div class="callout-box">
+      <h3>ことばのメモ</h3>
+      <p><strong>鳥瞰図（ちょうかんず）</strong>｜鳥が空から見下ろしたように、斜め上から描いた地図。<br>
+      <strong>旗揚げ（はたあげ）</strong>｜地図の中の場所の名前を、引き出し線の先の枠に書いて示す方法。<br>
+      <strong>合流点</strong>｜2本の沢や川が出会って、1本になるところ。<br>
+      <strong>懸架（けんか）</strong>｜電線が鉄塔にぶら下がっていること。</p>
+      </div>
+      
+      <h2>「広場の『広』の字のあたり」</h2>
+      <p>今回の直しの出発点は、赤林山の位置でした。図はどこも間違っていないように見えます。ところが実際の赤林山は、図のほぼ真ん中にあるのです。</p>
+      <p>そこで、こう伝えました。</p>
+      <p>「頂上直下に刻まれている谷は『悪沢（あくさわ）』と言い、芝生広場（西側）の『広場』の字のあたりで、北に流路を曲げます」</p>
+      <p>「大沢は、オートサイト（北）の『オ』の字のあたりで悪沢と合流し、バンガローの『ガ』の字の方向に東進します」</p>
+      <p>お気づきでしょうか。<strong>場所を、図の中に印刷された文字で指定しています。</strong>緯度と経度のかわりに、「広」と「オ」と「ガ」。AIとのやり取りでは、図に書かれた文字が、そのまま住所になりました。</p>
+      <p>沢の話を整理すると、こうなります。</p>
+      <ul>
+      <li><strong>悪沢</strong>｜赤林山の頂上の少し下から流れ下り、芝生広場（西側）のあたりで北へ向きを変える。</li>
+      <li><strong>大沢</strong>｜北から南へ流れてきて、オートサイト（北）のあたりで悪沢と合流する。</li>
+      <li><strong>大沢本流（湯沢川）</strong>｜合流したあと東へ流れていく。名前は「大沢本流」。下流は湯沢川になる。</li>
+      </ul>
+      <p>沢は上流で枝分かれして、合流するたびに太くなって、名前が変わっていきます。小さな谷の集まりが、やがて1本の川になる。地図のなかでは、ここがいちばん「地質屋の目」の出番でした。</p>
+      <figure class="map-fig"><a href="img/column/torikan-before.jpg" target="_blank" rel="noopener"><img src="img/column/torikan-before.jpg" alt="直す前の鳥瞰図。赤林山の山頂が図の右寄りにあり、沢の名前はない" width="1600" height="1131" loading="lazy"></a><figcaption>直す前の鳥瞰図（クリックで拡大）。赤林山は右寄りにあり、沢の名前もありません。</figcaption></figure>
+      
+      <h2>「改悪されました」</h2>
+      <p>AIは約3分考えて、赤林山を図の中央へ移しました。ところが。</p>
+      <p>「改悪されました」</p>
+      <p>山頂直下の谷を、添付した写真をもとに描き直したのが裏目に出たのです。写真に寄せようとして、図全体の絵のタッチを損ねてしまったのでした。</p>
+      <p>そこで2回目は、伝え方を変えました。<strong>「写真をもとに描き直すのをやめて、前と同じようなタッチで描き直してください。また、水流を水色の細線で描くのもやめてください」。</strong>やってほしいことより、やめてほしいことを先に書いたのです。</p>
+      <p>AIは約2分で、山の樹林を元のタッチに戻し、水色の細線も取り除いてきました。沢の名前だけが残り、谷筋は樹林の陰影で表されています。</p>
+      <p>学んだのは、<strong>AIは、指示にないことを「よかれと」足してしまうことがある</strong>ということです。足された分は、足さないでと頼まないと消えません。</p>
+      
+      <h2>言葉でだめなら、色で</h2>
+      <p>谷の位置は、言葉だけでは限界がありました。「この字の下のあたり」と書いても、数センチずれれば別の場所です。</p>
+      <p>そこで、図に直接、色で書き込みました。<strong>悪沢を青の線、大沢を緑の線、大沢本流（湯沢川）を黄色の線</strong>。それを添付し、「大沢・悪沢合流点を旗揚げして、水線を青色で描いて。邪魔な表示は移動してください」と頼みました。</p>
+      <p>今度はうまくいきました。AIは、書き込みに沿って3本を青い水線でつなぎ、合流点に旗揚げを付け、線のじゃまになる「芝生広場（西側）」「オートサイト（北）」「バンガロー」の表示を動かしてくれました。</p>
+      <p>地図を相手にした指示は、<strong>文章より、図に描いた線のほうが強い</strong>のでした。</p>
+      <figure class="map-fig"><a href="img/column/torikan-after.jpg" target="_blank" rel="noopener"><img src="img/column/torikan-after.jpg" alt="直したあとの鳥瞰図。赤林山が図の中央に移り、悪沢と大沢が合流して大沢本流（湯沢川）になる青い水線と、合流点の旗揚げがある" width="1600" height="1131" loading="lazy"></a><figcaption>直したあとの鳥瞰図（クリックで拡大）。赤林山は中央に、青い水線は悪沢と大沢が合流して大沢本流（湯沢川）になるまでを表しています。定点観測の位置（赤紫の印）や鉄塔も加わっています。</figcaption></figure>
+      
+      <h2>鉄塔は、1.5倍に</h2>
+      <p>沢ばかりではありません。敷地の上を通る高圧線の鉄塔にも、細かい注文を出しました。</p>
+      <ul>
+      <li>鉄塔の色を、もう少しシルバーに。彩度を上げて目立つように。</li>
+      <li>高さを今の1.5倍に。2本束の電線が3組ぶら下がっているのを、2組に。</li>
+      <li>2本束の左右の間隔を詰める。鉄塔のてっぺんを通る線は、消す。</li>
+      </ul>
+      <p>「2本束」「3組から2組」「てっぺんの線」。細部まで言葉にして頼みました。AIは1回1〜2分で応えてくれました。ただ、頼むほうに「鉄塔がどうなっているか」の知識がなければ、この注文は出せません。</p>
+      <p>第2鉄塔を動かしたときは、もうひとつ副作用がありました。橋が西へ動いたので、「第3連絡路の起点も西に動かしてください」と、つながる道を追いかけて直すことになったのです。地図の部品は、どれかを動かすと、つながっているものが全部動きます。（直しは、ドミノ倒しのようでした。）</p>
+      
+      <h2>手書きの字は、読めない</h2>
+      <p>遊歩道と、定点観測の地点を書き込んで頼んだときのことです。AIは、実習館のそばの定点の名前を「判読しにくかった」と言って、「実習館脇」と書いてきました。正解は「園路」。「コテージ」と書いたところも、本当は「キャビン」でした。</p>
+      <p>人が見れば迷わないことでも、AIはときどき読み違えます。読み違いは、<strong>黙って直されるのではなく、AIが「判読しにくかった」と教えてくれた</strong>ので、すぐに直せました。直す側に、「ここは自信がないです」と言ってくれる誠実さがあったことは、救いでした。</p>
+      
+      <h2>やってみて、わかったこと</h2>
+      <p>直しの数は多く、1回に1〜3分。積み重ねると、けっこうな時間になりました。AIは魔法の絵筆ではなく、<strong>「指示を出す人の目」が必要な、とても働き者の描き手</strong>です。</p>
+      <ol>
+      <li>場所は、図の中の文字で伝える。</li>
+      <li>足してほしくないものは、先に断る。</li>
+      <li>伝わらないときは、図に書き込んで見せる。</li>
+      <li>描いたものを、その土地を知る人が確かめる。</li>
+      </ol>
+      <p>4つ目がいちばん大事です。赤林山が図の真ん中にあることは、AIの知識ではなく、森を歩いたことのある人の足が知っていることでした。</p>
+      <p>みなさんも、この鳥瞰図を片手に、森を歩いてみてください。図の青い線は一本ですが、本物の沢は、もっと表情が豊かなはずです。
+      
+      <p class="pm-note" style="font-size:.84rem;color:var(--ink-soft);margin-top:24px">※ 図は、AI（ChatGPT）に描いてもらったものを、筆者が確かめながら直した概略図です。沢や登山道の細かな曲がりは、実際と異なります。</p>
+      
+      <div class="article-back">
+      <a class="btn btn-ghost" href="column.html">←「森遊びの、その先へ」一覧へ</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><svg><use href="#i-logo"/></svg><span>盛岡市都南つどいの森</span></div>
+        <p style="font-size:.86rem;color:color-mix(in srgb, var(--paper) 78%, transparent);max-width:36ch">自然豊かな敷地でキャンプやスポーツ、バーベキューを楽しめる体験型学習施設です。</p>
+      </div>
+      <div>
+        <h5>サイトマップ</h5>
+        <ul class="footer-map">
+          <li><a href="index.html">トップ</a></li>
+          <li class="fm-group"><span class="fm-head">ご利用案内</span><a href="facility.html#hajimete">はじめての方へ</a><a href="facility.html">施設案内</a><a href="price.html">料金・予約</a><a href="#access">アクセス</a></li>
+          <li class="fm-group"><span class="fm-head">イベント</span><a href="event.html#boshu">これから開催</a><a href="event.html#kaisai">開催報告</a></li>
+          <li class="fm-group"><span class="fm-head">読みもの</span><a href="torisetsu.html">森遊びの取説</a><a href="column.html">コラム</a><a href="column-kids.html">コラム（子ども版）</a><a href="akabayashi.html">あかばやし探検隊</a></li>
+          <li><a href="sitemap.html">すべてのページの一覧 →</a></li>
+        </ul>
+      </div>
+      <div id="access">
+        <h5>アクセス・お問い合わせ</h5>
+        <ul>
+          <li style="display:flex;gap:8px;align-items:flex-start"><svg style="width:15px;height:15px;flex:none;margin-top:3px"><use href="#i-pin"/></svg>〒020-0842<br>岩手県盛岡市湯沢1-88</li>
+          <li style="display:flex;gap:8px;align-items:center"><svg style="width:15px;height:15px;flex:none"><use href="#i-phone"/></svg>019-638-2270</li>
+          <li style="font-size:.82rem;color:color-mix(in srgb, var(--paper) 65%, transparent)">東北自動車道 盛岡南ICから車で10分・盛岡駅から車で30分・岩手飯岡駅から15分</li>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=%E7%9B%9B%E5%B2%A1%E5%B8%82%E6%B9%AF%E6%B2%A21-88" target="_blank" rel="noopener">Googleマップで見る →</a></li>
+          <li style="display:flex;gap:8px;align-items:center"><svg style="width:15px;height:15px;flex:none"><use href="#i-instagram"/></svg><a href="https://www.instagram.com/tonan_tudoinomori/" target="_blank" rel="noopener">公式インスタグラム @tonan_tudoinomori</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Copyright (C) （公財）盛岡市都南自治振興公社 All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+var navMain = document.getElementById('mainNav');
+var menuToggle = document.getElementById('menuToggle');
+menuToggle.addEventListener('click', function(){
+  var open = navMain.classList.toggle('open');
+  menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+</script>
+<script src="js/nav.js?v=20261211"></script>
+</body>
+</html>
